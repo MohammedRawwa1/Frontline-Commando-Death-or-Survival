@@ -1,0 +1,1467 @@
+/* ════════════════════════════════════════════════════════════════════════
+   FRONTLINE COMMANDO — 4D IMMERSIVE UI SYSTEM
+   ════════════════════════════════════════════════════════════════════════
+   Holographic glass panels, neon edge animations, parallax depth layers,
+   tactical overlay grids, and dynamic depth-based UI effects.
+   Inspired by PUBG Mobile, Call of Duty: Mobile, and Warzone Mobile.
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Holographic Glass Panel ─────────────────────────────────────────── */
+
+.holo-glass {
+  background: rgba(10, 14, 24, 0.70);
+  backdrop-filter: blur(20px) saturate(1.4);
+  -webkit-backdrop-filter: blur(20px) saturate(1.4);
+  border: 1px solid rgba(100, 180, 255, 0.12);
+  box-shadow:
+    0 8px 40px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04),
+    0 0 30px rgba(74, 158, 255, 0.04);
+  position: relative;
+  overflow: hidden;
+}
+
+.holo-glass::before {
+  content: '';
+  position: absolute;
+  top: -50%;
+  left: -50%;
+  width: 200%;
+  height: 200%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(74, 158, 255, 0.02) 60deg,
+    transparent 120deg,
+    rgba(224, 86, 58, 0.02) 180deg,
+    transparent 240deg,
+    rgba(74, 158, 255, 0.02) 300deg,
+    transparent 360deg
+  );
+  animation: holoRotate 12s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes holoRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.holo-glass::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    180deg,
+    transparent 0%,
+    rgba(74, 158, 255, 0.02) 50%,
+    transparent 100%
+  );
+  animation: holoSweep 4s ease-in-out infinite;
+  pointer-events: none;
+}
+
+@keyframes holoSweep {
+  0%, 100% { opacity: 0; transform: translateY(-100%); }
+  50% { opacity: 1; transform: translateY(100%); }
+}
+
+/* ─── Neon Edge Glow ──────────────────────────────────────────────────── */
+
+.neon-edge {
+  position: relative;
+}
+
+.neon-edge::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  right: -1px; bottom: -1px;
+  border-radius: inherit;
+  background: linear-gradient(
+    45deg,
+    rgba(224, 86, 58, 0.3),
+    rgba(74, 158, 255, 0.1),
+    rgba(212, 168, 68, 0.3),
+    rgba(74, 158, 255, 0.1),
+    rgba(224, 86, 58, 0.3)
+  );
+  background-size: 400% 400%;
+  animation: neonBorder 4s ease-in-out infinite;
+  z-index: -1;
+  filter: blur(1px);
+}
+
+@keyframes neonBorder {
+  0%, 100% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+}
+
+/* ─── Parallax Depth Layers ───────────────────────────────────────────── */
+
+.parallax-layer {
+  will-change: transform;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.parallax-deep   { transform: translateZ(-20px) scale(0.92); opacity: 0.85; }
+.parallax-mid    { transform: translateZ(0px); }
+.parallax-close  { transform: translateZ(20px) scale(1.05); }
+.parallax-hud    { transform: translateZ(40px) scale(1.08); filter: drop-shadow(0 4px 12px rgba(0,0,0,0.3)); }
+
+/* ─── Tactical Grid Overlay ────────────────────────────────────────────── */
+
+.tactical-grid {
+  position: relative;
+}
+
+.tactical-grid::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background-image:
+    linear-gradient(rgba(74, 158, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(74, 158, 255, 0.03) 1px, transparent 1px);
+  background-size: 24px 24px;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ─── Tactical Compass Ring ────────────────────────────────────────────── */
+
+.tactical-compass {
+  position: absolute;
+  top: 64px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 320px;
+  height: 28px;
+  background: rgba(0, 0, 0, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 14px;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 305;
+}
+
+.tactical-compass .compass-tick {
+  position: absolute;
+  top: 0;
+  width: 1px;
+  height: 100%;
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.tactical-compass .compass-tick.major {
+  width: 2px;
+  background: rgba(255, 255, 255, 0.35);
+}
+
+.tactical-compass .compass-label {
+  position: absolute;
+  top: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  color: rgba(200, 212, 227, 0.4);
+  letter-spacing: 1px;
+  transform: translateX(-50%);
+}
+
+.tactical-compass .compass-north {
+  color: #e03a3a;
+  font-weight: 700;
+}
+
+/* ─── Context Wheel ────────────────────────────────────────────────────── */
+
+.context-wheel-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 500;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+}
+
+.context-wheel-overlay.active {
+  display: flex;
+}
+
+.context-wheel {
+  position: relative;
+  width: 280px;
+  height: 280px;
+  pointer-events: none;
+}
+
+.context-wheel .wheel-ring {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  border: 2px solid rgba(100, 180, 255, 0.15);
+  border-radius: 50%;
+  animation: wheelPulse 2s ease-in-out infinite;
+}
+
+@keyframes wheelPulse {
+  0%, 100% { box-shadow: 0 0 20px rgba(74, 158, 255, 0.05); }
+  50% { box-shadow: 0 0 40px rgba(74, 158, 255, 0.12); }
+}
+
+.context-wheel .wheel-center {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 30px; height: 30px;
+  border-radius: 50%;
+  background: rgba(74, 158, 255, 0.2);
+  border: 2px solid rgba(74, 158, 255, 0.4);
+}
+
+.context-wheel .wheel-segment {
+  position: absolute;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(10, 14, 24, 0.75);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 10px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(200, 212, 227, 0.6);
+  transition: all 0.2s;
+  pointer-events: auto;
+  cursor: pointer;
+}
+
+.context-wheel .wheel-segment:hover {
+  background: rgba(74, 158, 255, 0.15);
+  border-color: rgba(74, 158, 255, 0.3);
+  transform: scale(1.1);
+}
+
+.context-wheel .wheel-segment .seg-icon {
+  font-size: 20px;
+  margin-bottom: 2px;
+}
+
+/* ─── Health Pulse Animations ──────────────────────────────────────────── */
+
+@keyframes healthPulse {
+  0%, 100% { filter: brightness(1); }
+  50% { filter: brightness(1.15); }
+}
+
+@keyframes healthCritical {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 0 transparent); }
+  50% { filter: brightness(1.3) drop-shadow(0 0 8px rgba(224, 58, 58, 0.6)); }
+}
+
+.health-critical {
+  animation: healthCritical 0.8s ease-in-out infinite;
+}
+
+.health-low {
+  animation: healthPulse 1.2s ease-in-out infinite;
+}
+
+/* ─── Radar Sweep ──────────────────────────────────────────────────────── */
+
+@keyframes radarSweep {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+.radar-sweep {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  animation: radarSweep 3s linear infinite;
+  pointer-events: none;
+}
+
+.radar-sweep::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 50%;
+  width: 50%; height: 50%;
+  background: linear-gradient(
+    135deg,
+    rgba(74, 158, 255, 0.08) 0%,
+    transparent 100%
+  );
+  transform-origin: 0% 100%;
+  border-radius: 0 0 0 100%;
+}
+
+/* ─── Kill Feed Entry Animation ────────────────────────────────────────── */
+
+@keyframes killFeedSlideIn {
+  from {
+    opacity: 0;
+    transform: translateX(40px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes killFeedFadeOut {
+  from { opacity: 1; }
+  to   { opacity: 0; }
+}
+
+.kill-feed-entry {
+  animation: killFeedSlideIn 0.25s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.kill-feed-entry.fading {
+  animation: killFeedFadeOut 0.4s ease-in forwards;
+}
+
+/* ─── Proximity Alert ──────────────────────────────────────────────────── */
+
+@keyframes proximityPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+.proximity-alert {
+  position: absolute;
+  pointer-events: none;
+  animation: proximityPulse 0.5s ease-in-out infinite;
+}
+
+/* ─── Screen Transition ────────────────────────────────────────────────── */
+
+@keyframes tacticalFadeIn {
+  from {
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+  to {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+
+@keyframes tacticalFadeOut {
+  from {
+    opacity: 1;
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    opacity: 0;
+    clip-path: polygon(0 0, 100% 0, 100% 0, 0 0);
+  }
+}
+
+.tactical-transition-in {
+  animation: tacticalFadeIn 0.35s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+}
+
+.tactical-transition-out {
+  animation: tacticalFadeOut 0.25s ease-in forwards;
+}
+
+/* ─── Weapon Showcase ──────────────────────────────────────────────────── */
+
+@keyframes weaponFloat {
+  0%, 100% { transform: translateY(0) rotate(-1deg); }
+  50% { transform: translateY(-4px) rotate(1deg); }
+}
+
+.weapon-showcase {
+  animation: weaponFloat 4s ease-in-out infinite;
+}
+
+/* ─── HUD Element Depth Shadows ────────────────────────────────────────── */
+
+.hud-depth {
+  filter: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.3));
+}
+
+.hud-depth-close {
+  filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.5));
+}
+
+/* ─── Dynamic Stat Bars ────────────────────────────────────────────────── */
+
+.stat-bar {
+  position: relative;
+  height: 4px;
+  background: rgba(0, 0, 0, 0.4);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.stat-bar-fill {
+  height: 100%;
+  border-radius: 2px;
+  transition: width 0.3s ease;
+  position: relative;
+}
+
+.stat-bar-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(255, 255, 255, 0.2) 50%,
+    transparent 100%
+  );
+  animation: barShimmer 2s ease-in-out infinite;
+}
+
+@keyframes barShimmer {
+  0%, 100% { transform: translateX(-100%); }
+  50% { transform: translateX(100%); }
+}
+
+/* ─── Premium Card Rarity Frame ────────────────────────────────────────── */
+
+.rarity-frame {
+  position: relative;
+}
+
+.rarity-frame.common    { border-color: rgba(200, 212, 227, 0.15); }
+.rarity-frame.uncommon  { border-color: rgba(76, 175, 125, 0.25); }
+.rarity-frame.rare      { border-color: rgba(74, 158, 255, 0.25); }
+.rarity-frame.epic      { border-color: rgba(168, 85, 247, 0.25); }
+.rarity-frame.legendary { border-color: rgba(212, 168, 68, 0.25); }
+
+.rarity-frame.rare::before,
+.rarity-frame.epic::before,
+.rarity-frame.legendary::before {
+  content: '';
+  position: absolute;
+  top: -1px; left: -1px;
+  right: -1px; bottom: -1px;
+  border-radius: inherit;
+  animation: rarityGlow 3s ease-in-out infinite;
+  z-index: -1;
+  filter: blur(3px);
+}
+
+.rarity-frame.rare::before      { background: linear-gradient(45deg, #4a9eff, transparent, #4a9eff); }
+.rarity-frame.epic::before      { background: linear-gradient(45deg, #a855f7, transparent, #a855f7); }
+.rarity-frame.legendary::before { background: linear-gradient(45deg, #d4a844, transparent, #d4a844); }
+
+@keyframes rarityGlow {
+  0%, 100% { opacity: 0.3; }
+  50% { opacity: 0.6; }
+}
+
+/* ─── Minimap Enhancements ─────────────────────────────────────────────── */
+
+.minimap-holo {
+  border: 1px solid rgba(74, 158, 255, 0.15) !important;
+  box-shadow:
+    0 0 20px rgba(74, 158, 255, 0.06),
+    inset 0 0 20px rgba(74, 158, 255, 0.03);
+}
+
+/* ─── Scoreboard Premium ───────────────────────────────────────────────── */
+
+.scoreboard-premium {
+  background: rgba(10, 14, 24, 0.88) !important;
+  backdrop-filter: blur(24px) saturate(1.3) !important;
+  -webkit-backdrop-filter: blur(24px) saturate(1.3) !important;
+  border: 1px solid rgba(255, 255, 255, 0.06) !important;
+}
+
+.scoreboard-premium th {
+  font-family: 'Orbitron', monospace;
+  font-size: 9px;
+  letter-spacing: 2px;
+  color: rgba(200, 212, 227, 0.4);
+  text-transform: uppercase;
+  padding-bottom: 8px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+/* ─── Tactical Button ──────────────────────────────────────────────────── */
+
+.btn-tactical {
+  background: rgba(10, 14, 24, 0.7);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: rgba(200, 212, 227, 0.7);
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  cursor: pointer;
+  transition: all 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  text-transform: uppercase;
+}
+
+.btn-tactical:hover {
+  background: rgba(74, 158, 255, 0.12);
+  border-color: rgba(74, 158, 255, 0.25);
+  color: #fff;
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px rgba(74, 158, 255, 0.1);
+}
+
+.btn-tactical:active {
+  transform: translateY(0);
+}
+
+/* ─── Ambient HUD Noise ────────────────────────────────────────────────── */
+
+@keyframes hudNoise {
+  0%, 100% { opacity: 0.015; }
+  50% { opacity: 0.03; }
+}
+
+.hud-noise-overlay {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 309;
+  pointer-events: none;
+  opacity: 0.02;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+  animation: hudNoise 0.5s steps(4) infinite;
+}
+
+/* ─── Responsive 4D ────────────────────────────────────────────────────── */
+
+@media (max-width: 768px) {
+  .context-wheel { width: 200px; height: 200px; }
+  .context-wheel .wheel-segment { width: 50px; height: 50px; font-size: 8px; }
+  .context-wheel .wheel-segment .seg-icon { font-size: 16px; }
+  .tactical-compass { width: 240px; height: 24px; }
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   3D WEAPON PREVIEW CARD (Arsenal)
+   ════════════════════════════════════════════════════════════════════════ */
+
+.weapon-3d-container {
+  width: 100%;
+  max-width: 340px;
+  margin: 0 auto;
+  perspective: 800px;
+  position: relative;
+}
+
+.weapon-3d-inner {
+  position: relative;
+  padding: 32px 24px 20px;
+  background: rgba(14, 18, 28, 0.85);
+  backdrop-filter: blur(20px) saturate(1.3);
+  -webkit-backdrop-filter: blur(20px) saturate(1.3);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 16px;
+  overflow: hidden;
+  transition: transform 0.15s cubic-bezier(0.34, 1.56, 0.64, 1);
+  will-change: transform;
+  box-shadow:
+    0 12px 48px rgba(0, 0, 0, 0.5),
+    0 0 30px var(--rarity-glow, transparent);
+  text-align: center;
+}
+
+.weapon-3d-bg {
+  position: absolute;
+  top: -50%; left: -50%;
+  width: 200%; height: 200%;
+  background: conic-gradient(
+    from 0deg at 50% 50%,
+    transparent 0deg,
+    rgba(74, 158, 255, 0.03) 60deg,
+    transparent 120deg,
+    rgba(224, 86, 58, 0.03) 180deg,
+    transparent 240deg,
+    rgba(74, 158, 255, 0.03) 300deg,
+    transparent 360deg
+  );
+  animation: holoRotate 12s linear infinite;
+  pointer-events: none;
+}
+
+.weapon-3d-glow {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  opacity: 0.5;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.weapon-3d-reflection {
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  pointer-events: none;
+}
+
+.weapon-3d-icon {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 12px;
+  filter: drop-shadow(0 4px 16px var(--rarity-glow, transparent));
+}
+
+.weapon-3d-header {
+  position: relative;
+  z-index: 2;
+  margin-bottom: 16px;
+}
+
+.weapon-3d-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 18px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-shadow: 0 0 20px currentColor;
+}
+
+.weapon-3d-type {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 3px;
+  color: rgba(200, 212, 227, 0.4);
+  text-transform: uppercase;
+  margin-top: 4px;
+}
+
+.weapon-3d-rarity {
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin-top: 6px;
+  text-transform: uppercase;
+}
+
+.weapon-3d-stats {
+  position: relative;
+  z-index: 2;
+  margin: 16px 0;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 8px;
+}
+
+.ws-row {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 0;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 12px;
+}
+
+.ws-label {
+  color: rgba(200, 212, 227, 0.5);
+  min-width: 32px;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.ws-bars {
+  flex: 1;
+  text-align: left;
+  font-size: 14px;
+  letter-spacing: 1px;
+}
+
+.ws-val {
+  color: rgba(200, 212, 227, 0.7);
+  min-width: 40px;
+  text-align: right;
+  font-size: 11px;
+}
+
+.weapon-3d-danger {
+  position: relative;
+  z-index: 2;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  letter-spacing: 2px;
+  margin: 8px 0;
+}
+
+.weapon-3d-footer {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  justify-content: space-between;
+  margin-top: 12px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.04);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 8px;
+  color: rgba(200, 212, 227, 0.25);
+  letter-spacing: 1px;
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   CAMPAIGN BROWSER — Mission Tree & Act Progression
+   ════════════════════════════════════════════════════════════════════════ */
+
+/* ─── Campaign Summary Stats ───────────────────────────────────────── */
+
+.campaign-summary {
+  display: flex;
+  gap: 12px;
+  margin: 12px 0 16px;
+  padding: 0 4px;
+}
+
+.cs-stat {
+  flex: 1;
+  background: rgba(10, 14, 24, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 8px;
+  padding: 10px 12px;
+  text-align: center;
+  transition: all 0.25s ease;
+}
+
+.cs-stat:hover {
+  border-color: rgba(74, 158, 255, 0.2);
+  background: rgba(74, 158, 255, 0.05);
+}
+
+.cs-value {
+  font-family: 'Orbitron', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.cs-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: rgba(200, 212, 227, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+  margin-top: 4px;
+}
+
+/* ─── Campaign Progress Bar ────────────────────────────────────────── */
+
+#campaign-progress {
+  text-align: center;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(200, 212, 227, 0.5);
+  margin-bottom: 6px;
+  letter-spacing: 1px;
+}
+
+.campaign-progress-bar {
+  height: 4px;
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 2px;
+  overflow: hidden;
+  margin: 0 4px 16px;
+}
+
+#campaign-progress-fill {
+  height: 100%;
+  background: linear-gradient(90deg, #4a9eff, #6ab0ff);
+  border-radius: 2px;
+  transition: width 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+  position: relative;
+}
+
+#campaign-progress-fill::after {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+  animation: progressShimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes progressShimmer {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(100%); }
+}
+
+/* ─── Act Tabs ─────────────────────────────────────────────────────── */
+
+#campaign-act-tabs {
+  display: flex;
+  gap: 6px;
+  padding: 0 4px;
+  margin-bottom: 16px;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+#campaign-act-tabs::-webkit-scrollbar { display: none; }
+
+#campaign-act-tabs .tab {
+  flex-shrink: 0;
+  padding: 6px 14px;
+  background: rgba(10, 14, 24, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(200, 212, 227, 0.5);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+#campaign-act-tabs .tab:hover {
+  border-color: rgba(74, 158, 255, 0.2);
+  color: rgba(200, 212, 227, 0.8);
+  background: rgba(74, 158, 255, 0.05);
+}
+
+#campaign-act-tabs .tab.active {
+  border-color: rgba(74, 158, 255, 0.3);
+  color: #fff;
+  background: rgba(74, 158, 255, 0.1);
+  box-shadow: 0 0 12px rgba(74, 158, 255, 0.08);
+}
+
+/* ─── Act Cards ────────────────────────────────────────────────────── */
+
+.act-card {
+  background: rgba(10, 14, 24, 0.4);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 10px;
+  margin-bottom: 10px;
+  overflow: hidden;
+  transition: all 0.3s ease;
+}
+
+.act-card:hover {
+  border-color: rgba(74, 158, 255, 0.1);
+}
+
+.act-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 16px;
+  cursor: pointer;
+  transition: background 0.2s ease;
+  user-select: none;
+}
+
+.act-card-header:hover {
+  background: rgba(74, 158, 255, 0.03);
+}
+
+.act-card-header .act-name {
+  font-family: 'Orbitron', monospace;
+  font-size: 13px;
+  font-weight: 700;
+  color: rgba(200, 212, 227, 0.9);
+  letter-spacing: 1px;
+}
+
+.act-card-header .act-progress {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(200, 212, 227, 0.35);
+  letter-spacing: 0.5px;
+}
+
+.act-card-header .act-toggle-icon {
+  font-size: 14px;
+  color: rgba(200, 212, 227, 0.3);
+  transition: transform 0.3s ease;
+}
+
+.act-card.expanded .act-toggle-icon {
+  transform: rotate(180deg);
+}
+
+.act-card:not(.expanded) .mission-card {
+  display: none;
+}
+
+.act-card .act-complete-badge {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 9px;
+  color: #4caf7d;
+  letter-spacing: 1px;
+  padding: 2px 8px;
+  background: rgba(76, 175, 125, 0.1);
+  border: 1px solid rgba(76, 175, 125, 0.2);
+  border-radius: 4px;
+}
+
+/* ─── Mission Cards ────────────────────────────────────────────────── */
+
+.mission-card {
+  padding: 12px 16px 12px 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.03);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.mission-card::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 3px;
+  background: transparent;
+  transition: background 0.2s ease;
+}
+
+.mission-card:hover {
+  background: rgba(74, 158, 255, 0.04);
+}
+
+.mission-card:hover::before {
+  background: rgba(74, 158, 255, 0.3);
+}
+
+.mission-card.visited {
+  opacity: 0.6;
+}
+
+.mission-card.visited::before {
+  background: rgba(76, 175, 125, 0.4);
+}
+
+.mission-card.current::before {
+  background: #4a9eff;
+  box-shadow: 0 0 8px rgba(74, 158, 255, 0.3);
+}
+
+.mission-card.current {
+  background: rgba(74, 158, 255, 0.06);
+}
+
+/* ─── Mission Card Elements ────────────────────────────────────────── */
+
+.mc-title {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  color: rgba(200, 212, 227, 0.9);
+  margin-bottom: 4px;
+  letter-spacing: 0.3px;
+}
+
+.mc-type {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(200, 212, 227, 0.3);
+  margin-bottom: 6px;
+  letter-spacing: 0.5px;
+}
+
+.mc-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 6px;
+}
+
+.mc-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 3px 8px;
+  border-radius: 4px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.5px;
+}
+
+.mc-badge.encounter {
+  background: rgba(224, 58, 58, 0.1);
+  border: 1px solid rgba(224, 58, 58, 0.2);
+  color: #e03a3a;
+}
+
+.mc-badge.weapon {
+  background: rgba(212, 168, 68, 0.1);
+  border: 1px solid rgba(212, 168, 68, 0.2);
+  color: #d4a844;
+}
+
+.mc-badge.weapon.premium {
+  background: rgba(168, 85, 247, 0.1);
+  border: 1px solid rgba(168, 85, 247, 0.25);
+  color: #a855f7;
+}
+
+.mc-badge.intel {
+  background: rgba(74, 158, 255, 0.08);
+  border: 1px solid rgba(74, 158, 255, 0.15);
+  color: #4a9eff;
+}
+
+.mc-visit {
+  margin-top: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(76, 175, 125, 0.5);
+  letter-spacing: 0.5px;
+}
+
+/* ─── Campaign Content Area ────────────────────────────────────────── */
+
+#campaign-content {
+  max-height: 400px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  scrollbar-color: rgba(255,255,255,0.05) transparent;
+}
+
+#campaign-content::-webkit-scrollbar {
+  width: 4px;
+}
+
+#campaign-content::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+#campaign-content::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+#campaign-content::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ════════════════════════════════════════════════════════════════════════
+   STORY MODAL — Campaign Narrative & Encounter Interface
+   ════════════════════════════════════════════════════════════════════════ */
+
+#story:not([hidden]) {
+  display: block !important;
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 92%;
+  max-width: 620px;
+  max-height: 80vh;
+  overflow-y: auto;
+  z-index: 400;
+  background: rgba(10, 14, 24, 0.95);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 16px;
+  padding: 28px 32px;
+  box-shadow:
+    0 24px 80px rgba(0, 0, 0, 0.6),
+    0 0 40px rgba(74, 158, 255, 0.04);
+  scrollbar-width: thin;
+}
+
+/* Backdrop overlay when story modal is visible */
+#story:not([hidden])::before {
+  content: '';
+  position: fixed;
+  top: 0; left: 0;
+  width: 100vw; height: 100vh;
+  background: rgba(0, 0, 0, 0.7);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  z-index: -1;
+}
+
+#story::-webkit-scrollbar {
+  width: 4px;
+}
+
+#story::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 2px;
+}
+
+#story-close-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 32px;
+  height: 32px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 6px;
+  color: rgba(200, 212, 227, 0.4);
+  font-size: 16px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+#story-close-btn::after {
+  content: '✕';
+}
+
+#story-close-btn:hover {
+  background: rgba(224, 58, 58, 0.15);
+  border-color: rgba(224, 58, 58, 0.3);
+  color: #e03a3a;
+}
+
+#story-title {
+  font-family: 'Orbitron', monospace;
+  font-size: 20px;
+  font-weight: 700;
+  color: #fff;
+  letter-spacing: 2px;
+  margin-bottom: 4px;
+}
+
+#story-act {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(74, 158, 255, 0.6);
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 16px;
+}
+
+#story-briefing {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 15px;
+  line-height: 1.6;
+  color: rgba(200, 212, 227, 0.8);
+  margin-bottom: 20px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border-left: 3px solid rgba(74, 158, 255, 0.2);
+}
+
+/* ─── Story Events (inside #story modal) ─────────────────────────── */
+
+#story-events {
+  margin-bottom: 20px;
+}
+
+.story-event {
+  padding: 12px 16px;
+  margin-bottom: 8px;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 8px;
+  border-left: 3px solid rgba(74, 158, 255, 0.15);
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  line-height: 1.5;
+  color: rgba(200, 212, 227, 0.8);
+}
+
+.story-event.combat {
+  border-left-color: rgba(224, 58, 58, 0.3);
+  background: rgba(224, 58, 58, 0.05);
+}
+
+.story-event.intel {
+  border-left-color: rgba(74, 158, 255, 0.3);
+  background: rgba(74, 158, 255, 0.04);
+}
+
+.story-event.reward {
+  border-left-color: rgba(212, 168, 68, 0.3);
+  background: rgba(212, 168, 68, 0.04);
+}
+
+/* ─── Story Choices (inside #story modal) ──────────────────────────── */
+
+#story-choices {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.story-choice {
+  padding: 12px 16px;
+  background: rgba(74, 158, 255, 0.06);
+  border: 1px solid rgba(74, 158, 255, 0.1);
+  border-radius: 8px;
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 14px;
+  color: rgba(200, 212, 227, 0.8);
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-align: left;
+}
+
+.story-choice:hover {
+  background: rgba(74, 158, 255, 0.12);
+  border-color: rgba(74, 158, 255, 0.25);
+  color: #fff;
+  transform: translateX(4px);
+}
+
+.story-choice:active {
+  transform: translateX(2px);
+}
+
+/* ─── Story Timer ──────────────────────────────────────────────────── */
+
+#story-timer {
+  margin-top: 16px;
+  padding: 12px 16px;
+  background: rgba(0, 0, 0, 0.3);
+  border-radius: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.04);
+}
+
+#story-timer-label {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(200, 212, 227, 0.4);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+#story-timer-fill {
+  height: 4px;
+  background: rgba(74, 158, 255, 0.15);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+#story-timer-fill > div {
+  height: 100%;
+  background: linear-gradient(90deg, #4a9eff, #6ab0ff);
+  border-radius: 2px;
+  transition: width 1s linear;
+}
+
+/* ─── Story Squad ──────────────────────────────────────────────────── */
+
+#story-squad {
+  display: flex;
+  gap: 8px;
+  margin-top: 12px;
+  flex-wrap: wrap;
+}
+
+.squad-member {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.3);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(200, 212, 227, 0.6);
+}
+
+.squad-member .member-avatar {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: rgba(74, 158, 255, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+
+/* ─── Story Intel ──────────────────────────────────────────────────── */
+
+#story-intel {
+  margin-top: 12px;
+  padding: 10px 14px;
+  background: rgba(74, 158, 255, 0.05);
+  border: 1px solid rgba(74, 158, 255, 0.1);
+  border-radius: 8px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  color: rgba(74, 158, 255, 0.6);
+  letter-spacing: 0.5px;
+}
+
+#story-difficulty {
+  margin-top: 12px;
+  padding: 8px 12px;
+  background: rgba(224, 58, 58, 0.05);
+  border: 1px solid rgba(224, 58, 58, 0.1);
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 10px;
+  color: rgba(224, 58, 58, 0.5);
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+/* ─── Encounter Deploy Button ──────────────────────────────────────── */
+
+/* story.js controls visibility via style.display, not hidden attribute */
+#encounter-deploy-btn {
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 12px 24px;
+  background: linear-gradient(135deg, rgba(224, 58, 58, 0.2), rgba(224, 58, 58, 0.1));
+  border: 1px solid rgba(224, 58, 58, 0.25);
+  border-radius: 8px;
+  font-family: 'Orbitron', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  color: #e03a3a;
+  letter-spacing: 2px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+  text-transform: uppercase;
+}
+
+#encounter-deploy-btn:hover {
+  background: linear-gradient(135deg, rgba(224, 58, 58, 0.3), rgba(224, 58, 58, 0.15));
+  border-color: rgba(224, 58, 58, 0.4);
+  box-shadow: 0 0 20px rgba(224, 58, 58, 0.1);
+  transform: translateY(-1px);
+}
+
+/* ─── Encounter HUD ───────────────────────────────────────────────── */
+
+#encounter-hud {
+  margin-top: 16px;
+  padding: 16px;
+  background: rgba(0, 0, 0, 0.35);
+  border: 1px solid rgba(224, 58, 58, 0.15);
+  border-radius: 10px;
+  border-left: 3px solid rgba(224, 58, 58, 0.3);
+}
+
+#encounter-phase {
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  letter-spacing: 1px;
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+#encounter-phase.patrol   { color: rgba(200, 212, 227, 0.5); }
+#encounter-phase.suspicious { color: #f0a030; }
+#encounter-phase.alert    { color: #f06030; }
+#encounter-phase.combat   { color: #e03a3a; }
+#encounter-phase.resolved { color: #4caf7d; }
+
+#encounter-dialogue {
+  font-family: 'Rajdhani', sans-serif;
+  font-size: 13px;
+  font-style: italic;
+  color: rgba(200, 212, 227, 0.6);
+  margin-bottom: 10px;
+  padding: 8px 12px;
+  background: rgba(0, 0, 0, 0.2);
+  border-radius: 6px;
+  min-height: 20px;
+}
+
+#encounter-alarm {
+  display: flex !important;
+  align-items: center;
+  gap: 6px;
+  margin-bottom: 10px;
+  padding: 6px 10px;
+  background: rgba(224, 58, 58, 0.1);
+  border: 1px solid rgba(224, 58, 58, 0.2);
+  border-radius: 4px;
+  font-family: 'Orbitron', monospace;
+  font-size: 10px;
+  color: #e03a3a;
+  letter-spacing: 2px;
+  animation: alarmPulse 0.8s ease-in-out infinite;
+}
+
+@keyframes alarmPulse {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+
+#encounter-enemies {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.enemy-tag {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: rgba(0, 0, 0, 0.25);
+  border: 1px solid rgba(255, 255, 255, 0.04);
+  border-radius: 6px;
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 11px;
+  transition: all 0.2s ease;
+}
+
+.enemy-tag .name {
+  color: rgba(200, 212, 227, 0.8);
+  font-weight: 600;
+  flex: 1;
+}
+
+.enemy-tag .hp {
+  color: rgba(200, 212, 227, 0.35);
+  font-size: 10px;
+}
+
+.enemy-tag .status {
+  font-size: 9px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.enemy-tag.detected .status { color: #f0a030; }
+.enemy-tag.enemy-type-grunt        { border-left: 3px solid rgba(200, 212, 227, 0.15); }
+.enemy-tag.enemy-type-heavy        { border-left: 3px solid rgba(224, 58, 58, 0.3); }
+.enemy-tag.enemy-type-special      { border-left: 3px solid rgba(168, 85, 247, 0.3); }
+.enemy-tag.enemy-type-elite        { border-left: 3px solid rgba(212, 168, 68, 0.3); }
+.enemy-tag.dead {
+  opacity: 0.4;
+  text-decoration: line-through;
+}
+
+.enemy-tag.dead .status { color: rgba(76, 175, 125, 0.5); }
+
+/* ─── Disable animations for reduced motion ─────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+  .holo-glass::before,
+  .holo-glass::after,
+  .neon-edge::before,
+  .radar-sweep,
+  .kill-feed-entry,
+  .context-wheel .wheel-ring,
+  .weapon-3d-inner,
+  .weapon-3d-bg {
+    animation: none !important;
+  }
+}

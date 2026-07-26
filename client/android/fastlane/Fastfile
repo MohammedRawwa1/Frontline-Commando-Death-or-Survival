@@ -1,0 +1,19 @@
+# Mobile DevOps lanes per GitLab Play Store integration.
+# Signing keys come from GitLab Secure Files - never committed.
+default_platform(:android)
+
+platform :android do
+  desc "Build a signed release AAB + APK"
+  lane :build do
+    gradle(tasks: ["clean", "assembleRelease", "bundleRelease"])
+  end
+
+  desc "Upload to Google Play internal track (staged rollout entry point)"
+  lane :beta do
+    upload_to_play_store(
+      track: "internal",
+      aab: "app/build/outputs/bundle/release/app-release.aab",
+      release_status: "draft"
+    )
+  end
+end

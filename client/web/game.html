@@ -1,0 +1,1059 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>Frontline Commando — Tactical Ops</title>
+<style>
+  :root {
+    --bg: #0a0e14;
+    --panel: #121820;
+    --border: #1e2a3a;
+    --accent: #e0563a;
+    --green: #4caf7d;
+    --red: #e05a5a;
+    --blue: #1e88e5;
+    --text: #c9d4e3;
+    --dim: #5a6a7e;
+    --amber: #ffb300;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Consolas', 'Menlo', monospace;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    user-select: none;
+  }
+
+  #game-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    background: var(--panel);
+    border-bottom: 1px solid var(--border);
+    height: 44px;
+    flex-shrink: 0;
+  }
+  #game-header .title {
+    font-size: 13px;
+    letter-spacing: 3px;
+    color: var(--accent);
+    font-weight: bold;
+  }
+  #game-header .status {
+    font-size: 10px;
+    letter-spacing: 2px;
+    padding: 4px 10px;
+    border-radius: 3px;
+  }
+  .status.connected { color: var(--green); border: 1px solid var(--green); }
+  .status.disconnected { color: var(--red); border: 1px solid var(--red); }
+  .status.connecting { color: var(--amber); border: 1px solid var(--amber); }
+  #game-header .session-info {
+    font-size: 10px;
+    color: var(--dim);
+    letter-spacing: 1px;
+  }
+
+  #canvas-wrapper {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+    background: #0a0e14;
+  }
+
+  canvas#game-canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    cursor: crosshair;
+  }
+
+  /* ─── HUD Overlay ───────────────────────────────────────────── */
+  #hud {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    pointer-events: none;
+  }
+
+  #hud-top-left {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+  }
+  #hud-health-bar {
+    width: 200px;
+    height: 10px;
+    background: #1a1a2e;
+    border: 1px solid var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  #hud-health-fill {
+    height: 100%;
+    width: 100%;
+    background: linear-gradient(90deg, var(--red), var(--green));
+    transition: width 0.3s ease;
+  }
+  #hud-health-text {
+    font-size: 11px;
+    letter-spacing: 1px;
+    margin-top: 4px;
+    color: var(--text);
+  }
+  #hud-weapon {
+    font-size: 10px;
+    letter-spacing: 1px;
+    color: var(--dim);
+    margin-top: 6px;
+  }
+
+  #hud-top-right {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+    text-align: right;
+  }
+  #hud-stats {
+    font-size: 11px;
+    letter-spacing: 1px;
+    line-height: 1.6;
+  }
+  #hud-stats .stat-kills { color: var(--green); }
+  #hud-stats .stat-deaths { color: var(--red); }
+  #hud-stats .stat-score { color: var(--amber); }
+
+  #hud-kill-feed {
+    position: absolute;
+    top: 80px;
+    right: 12px;
+    width: 240px;
+    max-height: 200px;
+    overflow: hidden;
+  }
+  .kill-entry {
+    font-size: 10px;
+    letter-spacing: 1px;
+    padding: 4px 8px;
+    margin-bottom: 3px;
+    background: rgba(10, 14, 20, 0.8);
+    border-left: 2px solid var(--accent);
+    animation: fadeIn 0.3s ease, fadeOut 2s ease 3s forwards;
+    color: var(--text);
+  }
+  @keyframes fadeIn { from { opacity: 0; transform: translateX(20px); } to { opacity: 1; transform: translateX(0); } }
+  @keyframes fadeOut { to { opacity: 0; } }
+
+  #hud-bottom {
+    position: absolute;
+    bottom: 12px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    text-align: center;
+  }
+
+  #hud-tutorial {
+    position: absolute;
+    bottom: 40px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10px;
+    letter-spacing: 2px;
+    color: var(--dim);
+    background: rgba(10, 14, 20, 0.8);
+    padding: 8px 16px;
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    animation: pulse 2s infinite;
+  }
+  @keyframes pulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+
+  /* ─── Login Required Overlay ───────────────────────────────── */
+  #login-overlay {
+    position: absolute;
+    inset: 0;
+    background: rgba(10, 14, 20, 0.95);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    pointer-events: all;
+    z-index: 10;
+  }
+  #login-overlay h1 {
+    font-size: 22px;
+    letter-spacing: 6px;
+    color: var(--accent);
+    margin-bottom: 4px;
+  }
+  #login-overlay p {
+    font-size: 11px;
+    color: var(--dim);
+    letter-spacing: 3px;
+    margin-bottom: 24px;
+  }
+  #login-overlay input, #login-overlay select {
+    width: 280px;
+    padding: 10px;
+    margin-bottom: 10px;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    color: var(--text);
+    font-family: inherit;
+    font-size: 13px;
+    letter-spacing: 1px;
+    outline: none;
+  }
+  #login-overlay input:focus { border-color: var(--accent); }
+  #login-overlay button {
+    width: 280px;
+    padding: 10px;
+    margin-bottom: 6px;
+    background: var(--accent);
+    border: none;
+    border-radius: 4px;
+    color: #fff;
+    font-family: inherit;
+    font-size: 12px;
+    letter-spacing: 3px;
+    cursor: pointer;
+    text-transform: uppercase;
+  }
+  #login-overlay button.secondary {
+    background: var(--border);
+  }
+  #login-overlay .error {
+    color: var(--red);
+    font-size: 10px;
+    margin-top: 6px;
+    letter-spacing: 1px;
+  }
+  #login-overlay.hidden { display: none; }
+</style>
+</head>
+<body>
+
+<div id="game-header">
+  <div class="title">&#9876; FRONTLINE COMMANDO</div>
+  <div class="session-info" id="session-info">LOBBY</div>
+  <div class="status disconnected" id="connection-status">DISCONNECTED</div>
+</div>
+
+<div id="canvas-wrapper">
+  <canvas id="game-canvas"></canvas>
+
+  <!-- HUD Overlay -->
+  <div id="hud" class="hidden">
+    <div id="hud-top-left">
+      <div id="hud-health-bar"><div id="hud-health-fill"></div></div>
+      <div id="hud-health-text">100 / 100 HP</div>
+      <div id="hud-weapon">M4 CARBINE</div>
+    </div>
+    <div id="hud-top-right">
+      <div id="hud-stats">
+        <div class="stat-kills">KILLS: 0</div>
+        <div class="stat-deaths">DEATHS: 0</div>
+        <div class="stat-score">SCORE: 0</div>
+      </div>
+    </div>
+    <div id="hud-kill-feed"></div>
+    <div id="hud-bottom" class="hidden">
+      <div id="hud-tutorial">LEFT CLICK: MOVE &middot; CLICK ENEMY: SHOOT &middot; [1-3]: WEAPONS</div>
+    </div>
+  </div>
+
+  <!-- Login Overlay -->
+  <div id="login-overlay">
+    <h1>&#9876; FRONTLINE COMMANDO</h1>
+    <p>TACTICAL OPS — REAL-TIME PVP</p>
+    <input type="text" id="login-user" placeholder="CALLSIGN" maxlength="32" autocomplete="off">
+    <input type="password" id="login-pass" placeholder="PASSPHRASE" autocomplete="off">
+    <select id="login-faction">
+      <option value="iron_wolves">IRON WOLVES</option>
+      <option value="shadow_syndicate">SHADOW SYNDICATE</option>
+      <option value="crimson_dawn">CRIMSON DAWN</option>
+      <option value="unaligned" selected>UNALIGNED</option>
+    </select>
+    <button id="login-btn">DEPLOY</button>
+    <button id="register-btn" class="secondary">ENLIST</button>
+    <div class="error" id="login-error"></div>
+  </div>
+</div>
+
+<script>
+// ═══════════════════════════════════════════════════════════════════════
+//  FRONTLINE COMMANDO — Canvas Game Client
+//  Top-down shooter renderer + WebSocket real-time PvP
+// ═══════════════════════════════════════════════════════════════════════
+
+const API_URL = window.FRONTLINE_API_URL || '/api';
+const WS_URL = window.FRONTLINE_WS_URL || '/ws';
+const MAP_SIZE = 1000;
+const TILE_SIZE = 50;
+
+// ─── DOM References ───────────────────────────────────────────────
+const canvas = document.getElementById('game-canvas');
+const ctx = canvas.getContext('2d');
+const loginOverlay = document.getElementById('login-overlay');
+const loginUser = document.getElementById('login-user');
+const loginPass = document.getElementById('login-pass');
+const loginFaction = document.getElementById('login-faction');
+const loginBtn = document.getElementById('login-btn');
+const registerBtn = document.getElementById('register-btn');
+const loginError = document.getElementById('login-error');
+const connStatus = document.getElementById('connection-status');
+const sessionInfo = document.getElementById('session-info');
+const hud = document.getElementById('hud');
+const hudHealthFill = document.getElementById('hud-health-fill');
+const hudHealthText = document.getElementById('hud-health-text');
+const hudWeapon = document.getElementById('hud-weapon');
+const hudStats = document.getElementById('hud-stats');
+const hudKillFeed = document.getElementById('hud-kill-feed');
+const hudTutorial = document.getElementById('hud-tutorial');
+
+// ─── Auth State ───────────────────────────────────────────────────
+let authToken = sessionStorage.getItem('fc_token') || null;
+let myPlayerID = null;
+let myUsername = '';
+
+// ─── Game State ───────────────────────────────────────────────────
+const state = {
+  sessionID: null,
+  players: new Map(),     // playerID -> Player
+  tick: 0,
+  status: 'idle',
+  myPlayer: null,
+  camera: { x: 0, y: 0 },
+  mapID: 'crossfire',
+  teamCount: 2,
+  mouseWorld: { x: 0, y: 0 },
+  mouseTarget: null,       // playerID hovered
+};
+
+// ─── Player class ─────────────────────────────────────────────────
+class Player {
+  constructor(data) {
+    this.id = data.player_id;
+    this.username = data.username || 'Unknown';
+    this.team = data.team || 0;
+    this.health = data.health || 100;
+    this.maxHealth = data.max_health || 100;
+    this.shield = data.shield || 0;
+    this.maxShield = data.max_shield || 0;
+    this.x = data.position ? data.position[0] : Math.random() * MAP_SIZE;
+    this.y = data.position ? data.position[1] : Math.random() * MAP_SIZE;
+    this.alive = data.alive !== undefined ? data.alive : true;
+    this.score = data.score || 0;
+    this.kills = data.kills || 0;
+    this.deaths = data.deaths || 0;
+    this.weapon = data.weapon || 'pist_glock';
+    this.targetX = this.x;
+    this.targetY = this.y;
+    this.moveSpeed = 3;
+  }
+
+  update(data) {
+    this.health = data.health ?? this.health;
+    this.maxHealth = data.max_health ?? this.maxHealth;
+    this.shield = data.shield ?? this.shield;
+    this.alive = data.alive ?? this.alive;
+    this.score = data.score ?? this.score;
+    this.kills = data.kills ?? this.kills;
+    this.deaths = data.deaths ?? this.deaths;
+    this.weapon = data.weapon ?? this.weapon;
+    if (data.position) {
+      this.targetX = data.position[0];
+      this.targetY = data.position[1];
+    }
+    if (data.team !== undefined) this.team = data.team;
+  }
+
+  // Smooth interpolation toward server position
+  lerp() {
+    const speed = 0.15;
+    this.x += (this.targetX - this.x) * speed;
+    this.y += (this.targetY - this.y) * speed;
+  }
+
+  get teamColor() {
+    const colors = ['#e0563a', '#1e88e5', '#4caf7d', '#ffb300'];
+    return colors[this.team % colors.length];
+  }
+
+  get teamColorLight() {
+    const colors = ['rgba(224,86,58,0.6)', 'rgba(30,136,229,0.6)', 'rgba(76,175,125,0.6)', 'rgba(255,179,0,0.6)'];
+    return colors[this.team % colors.length];
+  }
+
+  get weaponName() {
+    const names = {
+      'ar_m4': 'M4 CARBINE', 'ar_hk416': 'HK416', 'ar_beowulf': 'BEOWULF AR',
+      'smg_mp5': 'MP5', 'smg_vector': 'VECTOR .45',
+      'shot_mossberg': 'MOSSBERG 500', 'shot_aa12': 'AA-12',
+      'sniper_l96': 'L96 ARCTIC', 'sniper_amr': 'AMR .50 CAL',
+      'pist_glock': 'GLOCK 17', 'pist_desert': 'DESERT EAGLE',
+      'rpg_rpg7': 'RPG-7', 'melee_combat': 'COMBAT KNIFE',
+    };
+    return names[this.weapon] || this.weapon.toUpperCase();
+  }
+}
+
+// ─── Rendering ────────────────────────────────────────────────────
+const renderer = {
+  gridVisible: true,
+
+  draw() {
+    const W = canvas.width, H = canvas.height;
+    const cam = state.camera;
+
+    // Clear
+    ctx.fillStyle = '#0a0e14';
+    ctx.fillRect(0, 0, W, H);
+
+    // Grid
+    if (this.gridVisible) {
+      ctx.strokeStyle = 'rgba(30,42,58,0.4)';
+      ctx.lineWidth = 1;
+      const startX = -(cam.x % TILE_SIZE);
+      const startY = -(cam.y % TILE_SIZE);
+      for (let x = startX; x < W; x += TILE_SIZE) {
+        ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, H); ctx.stroke();
+      }
+      for (let y = startY; y < H; y += TILE_SIZE) {
+        ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke();
+      }
+    }
+
+    // Map border
+    const mx = -cam.x, my = -cam.y;
+    ctx.strokeStyle = '#e0563a';
+    ctx.lineWidth = 2;
+    ctx.strokeRect(mx, my, MAP_SIZE, MAP_SIZE);
+
+    // Spawn zone markers
+    this.drawSpawnZones(cam);
+
+    // Players (sorted by Y for depth)
+    const players = Array.from(state.players.values()).sort((a, b) => a.y - b.y);
+    for (const p of players) {
+      this.drawPlayer(p, cam);
+    }
+
+    // Minimap
+    this.drawMinimap(W, H);
+
+    // Crosshair
+    this.drawCrosshair();
+  },
+
+  drawSpawnZones(cam) {
+    // Team 0 spawn (top-left)
+    ctx.fillStyle = 'rgba(224,86,58,0.08)';
+    ctx.fillRect(-cam.x, -cam.y, 120, 120);
+
+    // Team 1 spawn (bottom-right)
+    ctx.fillStyle = 'rgba(30,136,229,0.08)';
+    ctx.fillRect(-cam.x + MAP_SIZE - 120, -cam.y + MAP_SIZE - 120, 120, 120);
+  },
+
+  drawPlayer(p, cam) {
+    if (!p.alive) return;
+    const sx = p.x - cam.x;
+    const sy = p.y - cam.y;
+
+    // Skip if off screen
+    if (sx < -50 || sx > canvas.width + 50 || sy < -50 || sy > canvas.height + 50) return;
+
+    const radius = p.id === myPlayerID ? 16 : 14;
+
+    // Shadow
+    ctx.beginPath();
+    ctx.arc(sx + 2, sy + 2, radius, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(0,0,0,0.4)';
+    ctx.fill();
+
+    // Body
+    const gradient = ctx.createRadialGradient(sx - 4, sy - 4, 2, sx, sy, radius);
+    gradient.addColorStop(0, p.teamColorLight);
+    gradient.addColorStop(1, p.teamColor);
+    ctx.beginPath();
+    ctx.arc(sx, sy, radius, 0, Math.PI * 2);
+    ctx.fillStyle = gradient;
+    ctx.fill();
+    ctx.strokeStyle = p.id === myPlayerID ? '#ffffff' : 'rgba(255,255,255,0.3)';
+    ctx.lineWidth = p.id === myPlayerID ? 2 : 1;
+    ctx.stroke();
+
+    // Direction indicator (aiming line)
+    ctx.beginPath();
+    ctx.moveTo(sx, sy);
+    ctx.lineTo(sx + 20, sy - 10);
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 1;
+    ctx.stroke();
+
+    // Health bar background
+    const barW = 32, barH = 4;
+    const barX = sx - barW / 2;
+    const barY = sy - radius - 10;
+    ctx.fillStyle = '#1a1a2e';
+    ctx.fillRect(barX, barY, barW, barH);
+
+    // Health bar fill
+    const healthPct = p.health / p.maxHealth;
+    const barColor = healthPct > 0.6 ? '#4caf7d' : healthPct > 0.3 ? '#ffb300' : '#e05a5a';
+    ctx.fillStyle = barColor;
+    ctx.fillRect(barX, barY, barW * healthPct, barH);
+
+    // Shield bar (if any)
+    if (p.maxShield > 0 && p.shield > 0) {
+      const shieldPct = p.shield / p.maxShield;
+      ctx.fillStyle = '#1e88e5';
+      ctx.fillRect(barX, barY + barH + 1, barW * shieldPct, 2);
+    }
+
+    // Name tag
+    ctx.fillStyle = p.id === myPlayerID ? '#ffffff' : 'rgba(201,212,227,0.8)';
+    ctx.font = '9px Consolas, monospace';
+    ctx.textAlign = 'center';
+    ctx.fillText(p.username.toUpperCase(), sx, barY - 4);
+
+    // Mouse hover highlight
+    if (state.mouseTarget === p.id) {
+      ctx.beginPath();
+      ctx.arc(sx, sy, radius + 6, 0, Math.PI * 2);
+      ctx.strokeStyle = 'rgba(255,255,255,0.3)';
+      ctx.lineWidth = 1;
+      ctx.setLineDash([4, 4]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+    }
+  },
+
+  drawMinimap(W, H) {
+    const mmSize = 150;
+    const mmX = W - mmSize - 12;
+    const mmY = H - mmSize - 12;
+    const scale = mmSize / MAP_SIZE;
+
+    // Background
+    ctx.fillStyle = 'rgba(10,14,20,0.9)';
+    ctx.fillRect(mmX, mmY, mmSize, mmSize);
+    ctx.strokeStyle = 'rgba(30,42,58,0.6)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(mmX, mmY, mmSize, mmSize);
+
+    // Map border
+    ctx.strokeStyle = 'rgba(224,86,58,0.3)';
+    ctx.lineWidth = 1;
+    ctx.strokeRect(mmX, mmY, mmSize, mmSize);
+
+    // Players on minimap
+    for (const p of state.players.values()) {
+      if (!p.alive) continue;
+      const px = mmX + p.x * scale;
+      const py = mmY + p.y * scale;
+      const dotSize = p.id === myPlayerID ? 4 : 3;
+
+      ctx.beginPath();
+      ctx.arc(px, py, dotSize, 0, Math.PI * 2);
+      ctx.fillStyle = p.id === myPlayerID ? '#ffffff' : p.teamColor;
+      ctx.fill();
+
+      if (p.id === myPlayerID) {
+        ctx.strokeStyle = '#ffffff';
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    // Label
+    ctx.fillStyle = 'rgba(90,106,126,0.6)';
+    ctx.font = '8px Consolas, monospace';
+    ctx.textAlign = 'left';
+    ctx.fillText('MINIMAP', mmX + 4, mmY + 12);
+  },
+
+  drawCrosshair() {
+    const cx = canvas.width / 2, cy = canvas.height / 2;
+    const size = 8;
+
+    ctx.strokeStyle = 'rgba(255,255,255,0.15)';
+    ctx.lineWidth = 1;
+
+    // Cross lines
+    ctx.beginPath();
+    ctx.moveTo(cx - size, cy); ctx.lineTo(cx + size, cy);
+    ctx.moveTo(cx, cy - size); ctx.lineTo(cx, cy + size);
+    ctx.stroke();
+
+    // Center dot
+    ctx.beginPath();
+    ctx.arc(cx, cy, 1.5, 0, Math.PI * 2);
+    ctx.fillStyle = 'rgba(255,255,255,0.3)';
+    ctx.fill();
+  },
+};
+
+// ─── WebSocket Game Client ────────────────────────────────────────
+class GameClient {
+  constructor() {
+    this.ws = null;
+    this.reconnectTimer = null;
+    this.connected = false;
+    this.lastSentMove = { x: 0, y: 0 };
+    this.moveThrottle = 50; // ms between move updates
+    this.lastMoveTime = 0;
+  }
+
+  connect(token) {
+    if (this.ws) this.ws.close();
+    this.setStatus('connecting');
+
+    const url = `${WS_URL}?token=${encodeURIComponent(token)}`;
+    this.ws = new WebSocket(url);
+
+    this.ws.onopen = () => {
+      this.connected = true;
+      this.setStatus('connected');
+      this.hideLogin();
+
+      // Send join/create session
+      this.send({ type: 'join_session', session_id: 0 }); // 0 = create new
+    };
+
+    this.ws.onmessage = (event) => {
+      try {
+        const msg = JSON.parse(event.data);
+        this.handleMessage(msg);
+      } catch (e) {
+        console.warn('WS parse error:', e);
+      }
+    };
+
+    this.ws.onclose = () => {
+      this.connected = false;
+      this.setStatus('disconnected');
+      // Auto-reconnect after 3s (clear any previous timer to prevent stacking)
+      clearTimeout(this.reconnectTimer);
+      this.reconnectTimer = setTimeout(() => {
+        if (authToken) this.connect(authToken);
+      }, 3000);
+    };
+
+    this.ws.onerror = () => {
+      this.setStatus('disconnected');
+    };
+  }
+
+  disconnect() {
+    if (this.ws) this.ws.close();
+    this.ws = null;
+    this.connected = false;
+    this.setStatus('disconnected');
+  }
+
+  send(data) {
+    if (this.ws && this.ws.readyState === WebSocket.OPEN) {
+      this.ws.send(JSON.stringify(data));
+    }
+  }
+
+  handleMessage(msg) {
+    switch (msg.type) {
+      case 'game_state':
+        this.handleGameState(msg.payload);
+        break;
+      case 'error':
+        console.warn('Server error:', msg.payload);
+        break;
+    }
+  }
+
+  handleGameState(payload) {
+    state.sessionID = payload.session_id;
+    state.status = payload.status;
+    state.tick = payload.tick || 0;
+
+    // Update/remove players
+    if (payload.players) {
+      const receivedIDs = new Set();
+
+      for (const [idStr, data] of Object.entries(payload.players)) {
+        const id = parseInt(idStr);
+        receivedIDs.add(id);
+
+        if (state.players.has(id)) {
+          state.players.get(id).update(data);
+        } else {
+          const p = new Player(data);
+          state.players.set(id, p);
+        }
+
+        // Check if this is us
+        if (id === myPlayerID) {
+          state.myPlayer = state.players.get(id);
+        }
+      }
+
+      // Remove disconnected players
+      for (const [id, _] of state.players) {
+        if (!receivedIDs.has(id)) {
+          state.players.delete(id);
+        }
+      }
+    }
+
+    // If we still don't know our player, try to find by health matching
+    if (!state.myPlayer && myPlayerID && state.players.has(myPlayerID)) {
+      state.myPlayer = state.players.get(myPlayerID);
+    }
+
+    // Update HUD
+    this.updateHUD();
+    this.updateSessionInfo(payload);
+
+    // Track kills for kill feed
+    if (payload.events) {
+      for (const e of payload.events) {
+        if (e.type === 'kill') {
+          this.addKillFeed(e);
+        }
+      }
+    }
+  }
+
+  sendMove(worldX, worldY) {
+    const now = Date.now();
+    if (now - this.lastMoveTime < this.moveThrottle) return;
+    this.lastMoveTime = now;
+    this.lastSentMove = { x: worldX, y: worldY };
+
+    this.send({
+      type: 'move',
+      payload: { target_x: worldX, target_y: worldY },
+    });
+  }
+
+  sendShoot(targetPlayerID) {
+    this.send({
+      type: 'shoot',
+      payload: {
+        target_player_id: targetPlayerID,
+        weapon_id: state.myPlayer?.weapon || 'pist_glock',
+        distance: this.calcDistance(targetPlayerID),
+      },
+    });
+  }
+
+  calcDistance(targetID) {
+    const me = state.myPlayer;
+    const target = state.players.get(targetID);
+    if (!me || !target) return 100;
+    const dx = me.x - target.x;
+    const dy = me.y - target.y;
+    return Math.round(Math.sqrt(dx * dx + dy * dy));
+  }
+
+  setStatus(status) {
+    connStatus.textContent = status.toUpperCase();
+    connStatus.className = 'status ' + status;
+  }
+
+  updateHUD() {
+    const me = state.myPlayer;
+    if (!me) {
+      hud.classList.add('hidden');
+      return;
+    }
+
+    hud.classList.remove('hidden');
+
+    // Health
+    const healthPct = Math.max(0, (me.health / me.maxHealth) * 100);
+    hudHealthFill.style.width = healthPct + '%';
+    hudHealthText.textContent = `${me.health} / ${me.maxHealth} HP`;
+
+    // Weapon
+    hudWeapon.textContent = me.weaponName;
+
+    // Stats
+    hudStats.innerHTML = `
+      <div class="stat-kills">KILLS: ${me.kills}</div>
+      <div class="stat-deaths">DEATHS: ${me.deaths}</div>
+      <div class="stat-score">SCORE: ${me.score}</div>
+    `;
+
+    // Show tutorial briefly
+    if (state.tick < 100) {
+      hudTutorial.parentElement.classList.remove('hidden');
+    } else {
+      hudTutorial.parentElement.classList.add('hidden');
+    }
+  }
+
+  updateSessionInfo(payload) {
+    const mapNames = { crossfire: 'CROSSFIRE', dust: 'DUST II' };
+    const mapName = mapNames[state.mapID] || state.mapID.toUpperCase();
+    const playerCount = payload.players ? Object.keys(payload.players).length : 0;
+    sessionInfo.textContent = `${mapName}  |  TICK ${state.tick}  |  ${playerCount} OPERATIVES`;
+  }
+
+  addKillFeed(event) {
+    const entry = document.createElement('div');
+    entry.className = 'kill-entry';
+    entry.textContent = `${event.killer}  ⚔  ${event.victim}`;
+    hudKillFeed.prepend(entry);
+
+    // Limit feed size
+    while (hudKillFeed.children.length > 8) {
+      hudKillFeed.removeChild(hudKillFeed.lastChild);
+    }
+  }
+
+  hideLogin() {
+    loginOverlay.classList.add('hidden');
+  }
+  showLogin() {
+    loginOverlay.classList.remove('hidden');
+  }
+}
+
+// ─── Input Handling ───────────────────────────────────────────────
+const input = {
+  init() {
+    canvas.addEventListener('mousemove', (e) => {
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const canvasX = (e.clientX - rect.left) * scaleX;
+      const canvasY = (e.clientY - rect.top) * scaleY;
+      state.mouseWorld = {
+        x: canvasX + state.camera.x,
+        y: canvasY + state.camera.y,
+      };
+
+      // Check hover over players
+      state.mouseTarget = null;
+      for (const p of state.players.values()) {
+        if (!p.alive || p.id === myPlayerID) continue;
+        const sx = p.x - state.camera.x;
+        const sy = p.y - state.camera.y;
+        const dist = Math.sqrt((canvasX - sx) ** 2 + (canvasY - sy) ** 2);
+        if (dist < 20) {
+          state.mouseTarget = p.id;
+          canvas.style.cursor = 'pointer';
+          break;
+        }
+        canvas.style.cursor = 'crosshair';
+      }
+    });
+
+    canvas.addEventListener('click', (e) => {
+      if (!gameClient.connected) return;
+
+      if (state.mouseTarget) {
+        // Shoot at targeted player
+        gameClient.sendShoot(state.mouseTarget);
+      } else {
+        // Move to clicked position
+        gameClient.sendMove(state.mouseWorld.x, state.mouseWorld.y);
+      }
+    });
+
+    // Touch support for mobile
+    canvas.addEventListener('touchstart', (e) => {
+      e.preventDefault();
+      const touch = e.touches[0];
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const canvasX = (touch.clientX - rect.left) * scaleX;
+      const canvasY = (touch.clientY - rect.top) * scaleY;
+      const worldX = canvasX + state.camera.x;
+      const worldY = canvasY + state.camera.y;
+
+      // Check if touching a player
+      let hitPlayer = null;
+      for (const p of state.players.values()) {
+        if (!p.alive || p.id === myPlayerID) continue;
+        const sx = p.x - state.camera.x;
+        const sy = p.y - state.camera.y;
+        const dist = Math.sqrt((canvasX - sx) ** 2 + (canvasY - sy) ** 2);
+        if (dist < 30) { hitPlayer = p.id; break; }
+      }
+
+      if (hitPlayer) {
+        gameClient.sendShoot(hitPlayer);
+      } else {
+        gameClient.sendMove(worldX, worldY);
+      }
+    });
+
+    // Keyboard shortcuts
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 't') {
+        renderer.gridVisible = !renderer.gridVisible;
+      }
+    });
+
+    // Resize handler
+    window.addEventListener('resize', () => this.resizeCanvas());
+    this.resizeCanvas();
+  },
+
+  resizeCanvas() {
+    const wrapper = document.getElementById('canvas-wrapper');
+    canvas.width = wrapper.clientWidth;
+    canvas.height = wrapper.clientHeight;
+  },
+};
+
+// ─── API Client ───────────────────────────────────────────────────
+async function apiLogin(username, password) {
+  const form = new URLSearchParams({ username, password });
+  const res = await fetch(`${API_URL}/auth/token`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+    body: form,
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'login failed' }));
+    throw new Error(err.detail || 'login failed');
+  }
+  const data = await res.json();
+  return data.access_token;
+}
+
+async function apiRegister(username, password, faction) {
+  const res = await fetch(`${API_URL}/auth/register`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ username, password, faction }),
+  });
+  if (!res.ok) {
+    const err = await res.json().catch(() => ({ detail: 'registration failed' }));
+    throw new Error(err.detail || 'registration failed');
+  }
+}
+
+async function apiMe(token) {
+  const res = await fetch(`${API_URL}/players/me`, {
+    headers: { 'Authorization': `Bearer ${token}` },
+  });
+  if (!res.ok) throw new Error('failed to get profile');
+  return res.json();
+}
+
+// ─── Game Loop ────────────────────────────────────────────────────
+let gameClient = null;
+
+function gameLoop(timestamp) {
+  // Lerp player positions toward server state
+  for (const p of state.players.values()) {
+    p.lerp();
+  }
+
+  // Update camera to follow our player
+  if (state.myPlayer && state.myPlayer.alive) {
+    const targetX = state.myPlayer.x - canvas.width / 2;
+    const targetY = state.myPlayer.y - canvas.height / 2;
+    state.camera.x += (targetX - state.camera.x) * 0.1;
+    state.camera.y += (targetY - state.camera.y) * 0.1;
+  }
+
+  // Clamp camera
+  state.camera.x = Math.max(0, Math.min(state.camera.x, MAP_SIZE - canvas.width));
+  state.camera.y = Math.max(0, Math.min(state.camera.y, MAP_SIZE - canvas.height));
+  if (canvas.width > MAP_SIZE) state.camera.x = 0;
+  if (canvas.height > MAP_SIZE) state.camera.y = 0;
+
+  // Render
+  renderer.draw();
+
+  requestAnimationFrame(gameLoop);
+}
+
+// ─── Login Flow ───────────────────────────────────────────────────
+loginBtn.addEventListener('click', async () => {
+  const user = loginUser.value.trim();
+  const pass = loginPass.value;
+  if (!user || pass.length < 12) {
+    loginError.textContent = 'Callsign required, passphrase 12+ chars';
+    return;
+  }
+  loginError.textContent = '';
+  loginBtn.disabled = true;
+  try {
+    const token = await apiLogin(user, pass);
+    authToken = token;
+    sessionStorage.setItem('fc_token', token);
+    const profile = await apiMe(token);
+    myPlayerID = profile.id;
+    myUsername = profile.username;
+    startGame(token);
+  } catch (e) {
+    loginError.textContent = e.message;
+    loginBtn.disabled = false;
+  }
+});
+
+registerBtn.addEventListener('click', async () => {
+  const user = loginUser.value.trim();
+  const pass = loginPass.value;
+  const faction = loginFaction.value;
+  if (!user || pass.length < 12) {
+    loginError.textContent = 'Callsign required, passphrase 12+ chars';
+    return;
+  }
+  loginError.textContent = '';
+  registerBtn.disabled = true;
+  try {
+    await apiRegister(user, pass, faction);
+    loginError.textContent = 'Enlisted! Deploy now.';
+    registerBtn.disabled = false;
+  } catch (e) {
+    loginError.textContent = e.message;
+    registerBtn.disabled = false;
+  }
+});
+
+function startGame(token) {
+  input.init();
+  gameClient = new GameClient();
+  gameClient.connect(token);
+  requestAnimationFrame(gameLoop);
+}
+
+// ─── Auto-login if token exists ──────────────────────────────────
+(async function init() {
+  if (authToken) {
+    try {
+      const profile = await apiMe(authToken);
+      myPlayerID = profile.id;
+      myUsername = profile.username;
+      startGame(authToken);
+    } catch {
+      sessionStorage.removeItem('fc_token');
+      authToken = null;
+    }
+  }
+})().catch(() => {});
+</script>
+</body>
+</html>

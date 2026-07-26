@@ -1,0 +1,66 @@
+services:
+  api:
+    build: ./server
+    ports:
+      - "8080:8080"
+    environment:
+      APP_ENV: development
+      DATABASE_URL: postgres://frontline:frontline@postgres:5432/frontline?sslmode=disable
+      REDIS_URL: redis://redis:6379/0
+      APP_ADDR: ":8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_started
+    restart: unless-stopped
+    networks:
+      - frontline-net
+
+  web:
+    image: nginx:alpine
+    ports:
+      - "8081:80"
+    volumes:
+      - ./client/web:/usr/share/nginx/html:ro
+      - ./docker/nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+    restart: unless-stopped
+    networks:
+      - frontline-net
+
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: frontline
+      POSTGRES_PASSWORD: frontline
+      POSTGRES_DB: frontline
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U frontline"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    restart: unless-stopped
+    networks:
+      - frontline-net
+
+  redis:
+    image: redis:7-alpine
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 3s
+      retries: 5
+    restart: unless-stopped
+    networks:
+      - frontline-net
+
+volumes:
+  pgdata:
+
+networks:
+  frontline-net:
+    driver: bridge

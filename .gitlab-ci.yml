@@ -1,0 +1,231 @@
+# Frontline Commando - Death or Survival: delivery pipeline.
+#
+# Flow: build -> test (unit/integration/fuzz + SAST/IaC/dependency/container scans)
+#       -> secret-detection -> deploy (staging -> beta -> production, staged rollout)
+#       -> release (tag pipelines).
+#
+# Governance applied outside this file (project settings):
+# - main is a protected branch (no direct pushes)
+# - Secret Push Protection enabled
+# - production is a protected environment with deployment approvals
+# - secrets live in masked + hidden + protected CI/CD variables only
+
+stages:
+- build
+- test
+- secret-detection
+- deploy
+- release
+
+include:
+- template: Security/SAST.gitlab-ci.yml
+- template: Security/Secret-Detection.gitlab-ci.yml
+- template: Jobs/Dependency-Scanning.v2.gitlab-ci.yml
+- template: Jobs/SAST-IaC.gitlab-ci.yml
+- template: Jobs/Container-Scanning.gitlab-ci.yml
+
+variables:
+  SECRET_DETECTION_ENABLED: 'true'
+
+# ---------------- build ----------------
+
+go-build:
+  stage: build
+  image: golang:1.23
+  script:
+  - cd server
+  - go mod tidy
+  - go vet ./...
+  - CGO_ENABLED=0 go build ./...
+  # Dependency graph export: required for Go dependency scanning.
+  - go mod graph > go.graph
+  artifacts:
+    paths:
+    - server/go.graph
+    - server/go.sum
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+build-image:
+  stage: build
+  image: docker:27
+  services:
+  - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  before_script:
+  - docker login -u "$CI_REGISTRY_USER" -p "$CI_REGISTRY_PASSWORD" "$CI_REGISTRY"
+  script:
+  - |
+    if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+      IMAGE="$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+    else
+      IMAGE="$CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA"
+    fi
+  - docker build -t "$IMAGE" server
+  - docker push "$IMAGE"
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# ---------------- test ----------------
+
+sast:
+  stage: test
+
+backend-tests:
+  stage: test
+  image: golang:1.23
+  services:
+  - name: postgres:16-alpine
+    alias: postgres
+  - name: redis:7-alpine
+    alias: redis
+  variables:
+    POSTGRES_USER: frontline
+    POSTGRES_PASSWORD: frontline
+    POSTGRES_DB: frontline_test
+    TEST_DATABASE_URL: postgres://frontline:frontline@postgres:5432/frontline_test?sslmode=disable
+    TEST_REDIS_URL: redis://redis:6379/0
+  before_script:
+  - cd server
+  - go mod tidy
+  script:
+  - go test ./... -count=1
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    changes:
+    - server/**/*
+    - .gitlab-ci.yml
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+web-tests:
+  stage: test
+  image: node:22-slim
+  script:
+  - node --test client/web/tests/*.test.mjs
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    changes:
+    - client/**/*
+    - .gitlab-ci.yml
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+# Short synchronous fuzz on MRs; crash inputs become regression seeds.
+fuzz-smoke:
+  stage: test
+  image: golang:1.23
+  script:
+  - cd server
+  - go mod tidy
+  - go test -run=^$ -fuzz=FuzzVerifyPassword -fuzztime=30s ./internal/auth
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "merge_request_event"
+    changes:
+    - server/**/*
+    - .gitlab-ci.yml
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+container_scanning:
+  variables:
+    CS_DEFAULT_BRANCH_IMAGE: $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA
+  before_script:
+  - export CS_IMAGE="$CI_REGISTRY_IMAGE/$CI_COMMIT_REF_SLUG:$CI_COMMIT_SHA"
+  - |
+    if [ "$CI_COMMIT_BRANCH" = "$CI_DEFAULT_BRANCH" ]; then
+      export CS_IMAGE="$CI_REGISTRY_IMAGE:$CI_COMMIT_SHA"
+    fi
+
+secret_detection:
+  stage: secret-detection
+
+# Chaos resilience check: kill the API container and assert recovery.
+# Runs on schedules and on demand from the default branch.
+resilience-check:
+  stage: test
+  image: docker:27
+  services:
+  - docker:27-dind
+  variables:
+    DOCKER_TLS_CERTDIR: "/certs"
+  script:
+  - apk add --no-cache curl
+  - docker compose up -d --build
+  - sleep 15
+  - curl -fsS http://docker:8080/health
+  - echo "CHAOS - killing the api container"
+  - docker compose kill api
+  - docker compose up -d api
+  - sleep 10
+  - curl -fsS http://docker:8080/health
+  - echo "API recovered after chaos kill"
+  rules:
+  - if: $CI_PIPELINE_SOURCE == "schedule"
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    when: manual
+  allow_failure: true
+
+# ---------------- deploy: staged rollout ----------------
+
+.deploy-base:
+  stage: deploy
+  image: alpine:3.20
+  script:
+  - echo "Deploying image $CI_REGISTRY_IMAGE:$CI_COMMIT_SHA to $CI_ENVIRONMENT_NAME"
+  # Real deployment (Kubernetes/Cloud Run/etc.) plugs in here; the API
+  # self-migrates its database schema on boot.
+
+deploy-staging:
+  extends: .deploy-base
+  environment:
+    name: staging
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+
+deploy-beta:
+  extends: .deploy-base
+  environment:
+    name: beta
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    when: manual
+  allow_failure: true
+
+# production is a protected environment with deployment approvals;
+# this job stays blocked until approvals are granted.
+deploy-production:
+  extends: .deploy-base
+  environment:
+    name: production
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    when: manual
+  allow_failure: true
+
+# Google Play internal track via fastlane (signing keys from Secure Files
+# and the Google Play integration - configured in project settings).
+android-play-internal:
+  stage: deploy
+  image: fabernovel/android:api-33-v1.7.0
+  script:
+  - cd client/android
+  - fastlane beta
+  rules:
+  - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH
+    when: manual
+  allow_failure: true
+
+# ---------------- release ----------------
+
+release-tag:
+  stage: release
+  image: registry.gitlab.com/gitlab-org/release-cli:latest
+  script:
+  - echo "Creating release for $CI_COMMIT_TAG"
+  release:
+    tag_name: $CI_COMMIT_TAG
+    name: "Frontline Commando $CI_COMMIT_TAG"
+    description: "Automated release for $CI_COMMIT_TAG."
+  rules:
+  - if: $CI_COMMIT_TAG

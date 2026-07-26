@@ -1,0 +1,301 @@
+/* ═════════════════════════════════════════════════════════════════════
+   FRONTLINE COMMANDO — MOBILE TOUCH CONTROLS
+   ═════════════════════════════════════════════════════════════════════
+   Full-screen touch overlay for mobile gameplay.
+   Designed for 6.5"+ phone screens with thumbs-reach zones.
+   ═════════════════════════════════════════════════════════════════════ */
+
+#mobile-controls-overlay {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 302; pointer-events: none;
+  display: none; /* hidden by default, shown on touch devices */
+}
+#mobile-controls-overlay.active { display: block; }
+
+/* ─── Left Virtual Joystick ────────────────────────────────────────── */
+/* Semi-transparent zone at bottom-left thumb reach */
+
+.joystick-zone {
+  position: absolute;
+  bottom: 80px; left: 30px;
+  width: 140px; height: 140px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 2px solid rgba(255,255,255,0.08);
+  touch-action: none;
+}
+
+.joystick-knob {
+  position: absolute;
+  top: 50%; left: 50%;
+  width: 50px; height: 50px;
+  margin: -25px 0 0 -25px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,255,255,0.25), rgba(255,255,255,0.08));
+  border: 2px solid rgba(255,255,255,0.2);
+  pointer-events: none;
+  transition: none;
+}
+
+/* ─── Right Aim Zone ────────────────────────────────────────────────── */
+/* Covers the right half of screen for swipe-to-aim */
+
+.aim-zone {
+  position: absolute;
+  top: 0; right: 0;
+  width: 60%; height: 100%;
+  pointer-events: auto;
+  touch-action: none;
+  background: transparent;
+}
+
+/* ─── Fire Button ──────────────────────────────────────────────────── */
+.fire-btn {
+  position: absolute;
+  bottom: 40px; right: 30px;
+  width: 72px; height: 72px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(224,86,58,0.35), rgba(224,86,58,0.12));
+  border: 3px solid rgba(224,86,58,0.5);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 28px;
+  color: rgba(255,255,255,0.6);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.1s, background 0.1s;
+}
+.fire-btn:active,
+.fire-btn.pressed {
+  transform: scale(0.85);
+  background: radial-gradient(circle, rgba(224,86,58,0.6), rgba(224,86,58,0.25));
+  border-color: rgba(224,86,58,0.8);
+}
+
+/* ─── ADS Button ────────────────────────────────────────────────────── */
+.ads-btn {
+  position: absolute;
+  bottom: 130px; right: 30px;
+  width: 52px; height: 52px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(74,158,255,0.2), rgba(74,158,255,0.08));
+  border: 2px solid rgba(74,158,255,0.35);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: rgba(255,255,255,0.5);
+  user-select: none;
+  -webkit-user-select: none;
+  transition: transform 0.1s, background 0.1s;
+}
+.ads-btn:active,
+.ads-btn.pressed {
+  transform: scale(0.85);
+  background: radial-gradient(circle, rgba(74,158,255,0.4), rgba(74,158,255,0.15));
+  border-color: rgba(74,158,255,0.6);
+}
+
+/* ─── Reload Button ────────────────────────────────────────────────── */
+.reload-btn {
+  position: absolute;
+  top: 100px; left: 16px;
+  width: 48px; height: 48px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.reload-btn:active { background: rgba(255,255,255,0.12); }
+
+/* ─── Weapon Switch Buttons ─────────────────────────────────────────── */
+.weapon-switch {
+  position: absolute;
+  top: 100px; right: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  pointer-events: none;
+}
+.weapon-switch button {
+  width: 44px; height: 44px;
+  pointer-events: auto;
+  border-radius: 8px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.weapon-switch button.active {
+  background: rgba(224,86,58,0.2);
+  border-color: rgba(224,86,58,0.4);
+  color: #fff;
+}
+.weapon-switch button:active { background: rgba(255,255,255,0.12); }
+
+/* ─── Interact / Context Button ─────────────────────────────────────── */
+.interact-btn {
+  position: absolute;
+  bottom: 80px; right: 50%;
+  transform: translateX(50%);
+  width: 56px; height: 56px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.12);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 20px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.interact-btn:active { background: rgba(255,255,255,0.12); }
+
+/* ─── Gyro Toggle ──────────────────────────────────────────────────── */
+.gyro-btn {
+  position: absolute;
+  top: 60px; right: 16px;
+  width: 40px; height: 40px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.08);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: rgba(255,255,255,0.3);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.gyro-btn.active {
+  background: rgba(74,158,255,0.2);
+  border-color: rgba(74,158,255,0.4);
+  color: rgba(74,158,255,0.6);
+}
+
+/* ─── Crouch / Prone Buttons ───────────────────────────────────────── */
+.stance-btns {
+  position: absolute;
+  bottom: 160px; left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 8px;
+  pointer-events: none;
+}
+.stance-btns button {
+  width: 44px; height: 44px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.stance-btns button:active { background: rgba(255,255,255,0.12); }
+.stance-btns button.active {
+  background: rgba(74,158,255,0.15);
+  border-color: rgba(74,158,255,0.3);
+  color: #fff;
+}
+
+/* ─── Grenade / Tactical Button ─────────────────────────────────────── */
+.tactical-btn {
+  position: absolute;
+  bottom: 40px; left: 190px;
+  width: 48px; height: 48px;
+  pointer-events: auto;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.tactical-btn:active { background: rgba(255,255,255,0.12); }
+
+/* ─── Jump Button ───────────────────────────────────────────────────── */
+.jump-btn {
+  position: absolute;
+  bottom: 150px; left: 190px;
+  width: 48px; height: 48px;
+  pointer-events: auto;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(255,255,255,0.1);
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  color: rgba(255,255,255,0.4);
+  user-select: none;
+  -webkit-user-select: none;
+}
+.jump-btn:active { background: rgba(255,255,255,0.12); }
+
+/* ─── Mobile Control Hints ─────────────────────────────────────────── */
+.mobile-hint {
+  position: fixed;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 310;
+  color: rgba(255,255,255,0.3);
+  font-family: 'Share Tech Mono', monospace;
+  font-size: 13px;
+  text-align: center;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.8s;
+}
+.mobile-hint.visible { opacity: 1; }
+
+/* ─── Hide on Landscape Tablets (optional) ──────────────────────────── */
+@media (min-width: 1024px) and (orientation: landscape) {
+  #mobile-controls-overlay.active {
+    /* Keep visible for tablets — many users play on iPads */
+  }
+}
+
+/* ─── Dark overlay when mobile controls active ─────────────────────── */
+#mobile-controls-bg {
+  position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+  z-index: 301;
+  pointer-events: none;
+  background: transparent;
+}

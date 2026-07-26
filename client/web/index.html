@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<title>Frontline Commando - Death or Survival</title>
+<link rel="stylesheet" href="css/4d-ui.css">
+<link rel="stylesheet" href="css/mobile.css">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Share+Tech+Mono&family=Rajdhani:wght@400;600;700&display=swap');
+
+  :root {
+    --bg-primary: #080b12;
+    --bg-panel: rgba(14,18,28,0.92);
+    --bg-card: rgba(20,26,38,0.85);
+    --bg-hover: rgba(26,34,50,0.9);
+    --accent: #e0563a;
+    --accent-glow: rgba(224,86,58,0.35);
+    --accent-dark: #b8402a;
+    --gold: #d4a844;
+    --gold-glow: rgba(212,168,68,0.35);
+    --cyan: #4a9eff;
+    --cyan-glow: rgba(74,158,255,0.35);
+    --green: #4caf7d;
+    --green-glow: rgba(76,175,125,0.35);
+    --red: #e03a3a;
+    --red-glow: rgba(224,58,58,0.35);
+    --purple: #a855f7;
+    --purple-glow: rgba(168,85,247,0.35);
+    --text: #d0dae8;
+    --text-dim: #5a6a7c;
+    --text-bright: #f0f4ff;
+    --border: rgba(30,42,58,0.6);
+    --border-accent: rgba(58,42,34,0.6);
+    --glass-bg: rgba(14,18,28,0.75);
+    --glass-border: rgba(255,255,255,0.06);
+    --glass-shadow: 0 8px 32px rgba(0,0,0,0.4);
+    --radius: 10px;
+    --radius-sm: 6px;
+    --radius-lg: 16px;
+    --transition: 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--bg-primary);
+    color: var(--text);
+    font-family: 'Rajdhani', sans-serif;
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+  }
+
+  /* ─── Animated Background ──────────────────────────────────────── */
+
+  #bg-canvas { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
+
+  .bg-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+    background: radial-gradient(ellipse at 20% 50%, rgba(224,86,58,0.08) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 50%, rgba(74,158,255,0.06) 0%, transparent 50%),
+                radial-gradient(ellipse at 50% 100%, rgba(0,0,0,0.4) 0%, transparent 60%);
+  }
+
+  .scanlines {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; pointer-events: none;
+    background: repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0,0,0,0.04) 2px, rgba(0,0,0,0.04) 4px);
+  }
+
+  /* ─── Glass Panel ─────────────────────────────────────────────── */
+  .glass { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); box-shadow: var(--glass-shadow); }
+  .glass-strong { background: rgba(14,18,28,0.88); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); border: 1px solid rgba(255,255,255,0.08); box-shadow: 0 8px 40px rgba(0,0,0,0.5); }
+  .glow-accent { box-shadow: 0 0 20px var(--accent-glow); }
+  .glow-gold { box-shadow: 0 0 20px var(--gold-glow); }
+  .glow-cyan { box-shadow: 0 0 20px var(--cyan-glow); }
+
+  /* ─── Login ───────────────────────────────────────────────────── */
+  #login-panel { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 100; background: var(--bg-primary); transition: opacity 0.5s, transform 0.5s; }
+  #login-panel.hidden { opacity: 0; transform: scale(1.05); pointer-events: none; }
+  .login-container { width: 420px; padding: 44px; background: rgba(14,18,28,0.85); backdrop-filter: blur(24px); border: 1px solid rgba(255,255,255,0.07); border-radius: var(--radius-lg); box-shadow: var(--glass-shadow), 0 0 60px rgba(224,86,58,0.08); position: relative; overflow: hidden; }
+  .login-container::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, transparent, var(--accent), transparent); }
+  .login-logo { text-align: center; margin-bottom: 30px; }
+  .login-logo .icon { font-size: 48px; margin-bottom: 8px; }
+  .login-logo h1 { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 22px; color: var(--accent); letter-spacing: 6px; text-shadow: 0 0 30px var(--accent-glow); }
+  .login-logo small { display: block; font-family: 'Share Tech Mono', monospace; font-size: 10px; color: var(--text-dim); letter-spacing: 8px; margin-top: 4px; }
+
+  /* ─── Layout ───────────────────────────────────────────────────── */
+  #app { position: relative; z-index: 2; height: 100vh; display: flex; flex-direction: column; }
+  .top-bar { display: flex; align-items: center; justify-content: space-between; padding: 8px 24px; background: rgba(10,13,20,0.88); backdrop-filter: blur(16px); border-bottom: 1px solid var(--glass-border); min-height: 56px; flex-shrink: 0; position: relative; z-index: 10; }
+  .top-bar .brand { display: flex; align-items: center; gap: 12px; }
+  .top-bar .brand .logo { font-family: 'Orbitron', monospace; font-weight: 900; font-size: 16px; color: var(--accent); letter-spacing: 4px; text-shadow: 0 0 20px var(--accent-glow); }
+  .top-bar .brand .logo small { display: block; font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text-dim); letter-spacing: 6px; font-weight: 400; }
+  .top-bar .player-info { display: flex; align-items: center; gap: 16px; font-size: 13px; }
+  .top-bar .player-info .currency { display: flex; align-items: center; gap: 6px; padding: 4px 10px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: var(--radius-sm); font-size: 12px; font-family: 'Share Tech Mono', monospace; }
+  .top-bar .player-info .currency.coins { color: var(--gold); border-color: rgba(212,168,68,0.3); }
+  .top-bar .player-info .currency.diamonds { color: var(--cyan); border-color: rgba(74,158,255,0.3); }
+  .top-bar .player-info .level-badge { padding: 2px 10px; background: var(--accent); color: white; border-radius: var(--radius-sm); font-family: 'Orbitron', monospace; font-size: 11px; font-weight: 700; letter-spacing: 1px; }
+  .top-bar .player-info .player-name { color: var(--text-bright); font-weight: 600; letter-spacing: 1px; }
+  .top-bar .audio-controls { display: flex; align-items: center; gap: 6px; }
+  .top-bar .logout-btn { background: none; border: 1px solid var(--border-accent); color: var(--red); padding: 4px 12px; border-radius: var(--radius-sm); cursor: pointer; font-family: 'Share Tech Mono', monospace; font-size: 11px; letter-spacing: 1px; transition: all 0.2s; }
+  .top-bar .logout-btn:hover { background: rgba(224,58,58,0.1); border-color: var(--red); }
+
+  .main-content { flex: 1; display: flex; overflow: hidden; position: relative; }
+
+  /* ─── Navigation ───────────────────────────────────────────────── */
+  .nav-sidebar { width: 200px; background: rgba(10,13,20,0.85); backdrop-filter: blur(12px); border-right: 1px solid var(--glass-border); padding: 16px 0; flex-shrink: 0; display: flex; flex-direction: column; }
+  .nav-sidebar .nav-item { display: flex; align-items: center; gap: 12px; padding: 12px 20px; color: var(--text-dim); cursor: pointer; transition: all 0.2s; border-left: 3px solid transparent; font-size: 14px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .nav-sidebar .nav-item:hover { color: var(--text); background: rgba(255,255,255,0.03); border-left-color: var(--text-dim); }
+  .nav-sidebar .nav-item.active { color: var(--accent); background: rgba(224,86,58,0.05); border-left-color: var(--accent); }
+  .nav-sidebar .nav-item .icon { font-size: 18px; width: 24px; text-align: center; }
+  .nav-sidebar .nav-divider { border: none; border-top: 1px solid var(--border); margin: 8px 16px; }
+  .nav-sidebar .nav-footer { margin-top: auto; padding: 12px 20px; font-size: 10px; color: var(--text-dim); letter-spacing: 1px; opacity: 0.5; }
+
+  /* ─── Panels ───────────────────────────────────────────────────── */
+  .panel { flex: 1; padding: 24px 32px; overflow-y: auto; display: none; }
+  .panel.active { display: block; }
+  .panel-header { margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px solid var(--glass-border); }
+  .panel-header h2 { font-family: 'Orbitron', monospace; font-size: 20px; color: var(--text-bright); letter-spacing: 4px; text-transform: uppercase; text-shadow: 0 0 30px var(--accent-glow); }
+  .panel-header .subtitle { font-size: 11px; color: var(--text-dim); letter-spacing: 2px; margin-top: 6px; font-family: 'Share Tech Mono', monospace; }
+
+  /* ─── Form Elements ────────────────────────────────────────────── */
+  .form-group { margin-bottom: 16px; }
+  .form-group label { display: block; font-size: 11px; text-transform: uppercase; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 6px; }
+  .form-group input, .form-group select { width: 100%; padding: 10px 14px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: var(--radius-sm); color: var(--text); font-family: 'Share Tech Mono', monospace; font-size: 14px; outline: none; transition: border-color 0.2s; }
+  .form-group input:focus, .form-group select:focus { border-color: var(--accent); box-shadow: 0 0 10px var(--accent-glow); }
+  .form-group select option { background: var(--bg-panel); color: var(--text); }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+  .login-error { font-size: 12px; color: var(--red); margin-top: 8px; text-align: center; min-height: 1.2em; }
+
+  /* ─── Buttons ──────────────────────────────────────────────────── */
+  .btn { padding: 10px 20px; border: none; border-radius: var(--radius-sm); cursor: pointer; font-family: 'Rajdhani', sans-serif; font-weight: 700; font-size: 14px; letter-spacing: 2px; text-transform: uppercase; transition: all 0.2s; }
+  .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: white; box-shadow: 0 4px 15px var(--accent-glow); }
+  .btn-primary:hover { filter: brightness(1.15); transform: translateY(-1px); box-shadow: 0 6px 20px var(--accent-glow); }
+  .btn-secondary { background: var(--bg-card); color: var(--text); border: 1px solid var(--border); }
+  .btn-secondary:hover { background: var(--bg-hover); border-color: var(--text-dim); }
+  .btn-gold { background: linear-gradient(135deg, var(--gold), #b89330); color: #1a1400; box-shadow: 0 4px 15px var(--gold-glow); }
+  .btn-gold:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-cyan { background: linear-gradient(135deg, var(--cyan), #2a6fb8); color: white; box-shadow: 0 4px 15px var(--cyan-glow); }
+  .btn-cyan:hover { filter: brightness(1.1); transform: translateY(-1px); }
+  .btn-sm { padding: 6px 12px; font-size: 11px; }
+  .btn-danger { background: var(--red); color: white; }
+  .btn-danger:hover { filter: brightness(1.2); }
+
+  /* ─── Ops Cards ────────────────────────────────────────────────── */
+  .ops-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+  .ops-card { background: rgba(20,26,38,0.75); backdrop-filter: blur(8px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 24px; cursor: pointer; transition: all var(--transition); position: relative; overflow: hidden; }
+  .ops-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; opacity: 0; transition: opacity var(--transition); }
+  .ops-card:hover { border-color: rgba(255,255,255,0.12); background: rgba(26,34,50,0.85); transform: translateY(-3px); box-shadow: 0 12px 40px rgba(0,0,0,0.4); }
+  .ops-card:hover::before { opacity: 1; }
+  .ops-card.ops-pvp::before { background: linear-gradient(90deg, var(--accent), var(--accent-dark)); }
+  .ops-card.ops-survival::before { background: linear-gradient(90deg, var(--green), #2d8a5a); }
+  .ops-card.ops-campaign::before { background: linear-gradient(90deg, var(--gold), #b89330); }
+  .ops-card.ops-ranked::before { background: linear-gradient(90deg, var(--cyan), #2a6fb8); }
+  .ops-card .card-icon { font-size: 42px; margin-bottom: 10px; }
+  .ops-card .card-title { font-size: 17px; font-weight: 700; letter-spacing: 2px; color: var(--text-bright); }
+  .ops-card .card-desc { font-size: 12px; color: var(--text-dim); margin-top: 6px; line-height: 1.5; }
+  .ops-card .card-meta { font-size: 11px; color: var(--green); margin-top: 10px; font-family: 'Share Tech Mono', monospace; }
+
+  /* ─── Weapon Grid ──────────────────────────────────────────────── */
+  .weapon-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 12px; }
+  .weapon-card { background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 18px; text-align: center; transition: all var(--transition); cursor: pointer; position: relative; overflow: hidden; }
+  .weapon-card:hover { border-color: rgba(255,255,255,0.12); background: rgba(26,34,50,0.85); transform: translateY(-3px) scale(1.02); box-shadow: 0 12px 35px rgba(0,0,0,0.4); }
+  .weapon-card .weapon-icon { font-size: 32px; margin-bottom: 8px; }
+  .weapon-card .weapon-name { font-size: 13px; font-weight: 700; color: var(--text-bright); letter-spacing: 1px; }
+  .weapon-card .weapon-type { font-size: 10px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; }
+  .weapon-card .weapon-stats { display: grid; grid-template-columns: 1fr 1fr; gap: 4px; margin-top: 8px; font-size: 10px; font-family: 'Share Tech Mono', monospace; }
+  .weapon-card .weapon-stats .stat-label { color: var(--text-dim); }
+  .weapon-card .weapon-stats .stat-value { color: var(--text-bright); }
+  .weapon-card .weapon-rarity { font-size: 10px; margin-top: 6px; letter-spacing: 1px; }
+  .weapon-card .rarity-common { color: var(--text-dim); }
+  .weapon-card .rarity-uncommon { color: var(--green); }
+  .weapon-card .rarity-rare { color: var(--cyan); }
+  .weapon-card .rarity-epic { color: #a855f7; }
+  .weapon-card .rarity-legendary { color: var(--gold); }
+
+  /* ─── Rating Bars (5-segment laser) ─────────────────────────────── */
+  .rating-bars { font-size: 14px; letter-spacing: 2px; line-height: 1; display: inline-block; vertical-align: middle; }
+  .weapon-card .rating-row { display: flex; align-items: center; justify-content: space-between; padding: 2px 0; gap: 4px; }
+  .weapon-card .rating-row .r-label { font-size: 8px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; min-width: 28px; text-align: left; }
+  .weapon-card .rating-row .r-bars { flex: 1; text-align: right; }
+  .weapon-card .rating-row .r-val { font-family: 'Share Tech Mono', monospace; font-size: 9px; color: var(--text-dim); min-width: 16px; text-align: right; }
+  .weapon-card .danger-label { font-family: 'Orbitron', monospace; font-size: 9px; letter-spacing: 2px; margin-top: 6px; padding: 2px 0; }
+
+  /* ─── Campaign ─────────────────────────────────────────────────── */
+  .campaign-summary { display: flex; gap: 12px; margin-bottom: 12px; }
+  .campaign-stat { flex: 1; background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 14px; text-align: center; }
+  .campaign-stat .cs-value { font-family: 'Orbitron', monospace; font-size: 24px; font-weight: 900; color: var(--text-bright); display: block; }
+  .campaign-stat .cs-label { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+  .campaign-progress-bar { height: 6px; background: rgba(0,0,0,0.3); border: 1px solid var(--border); border-radius: 3px; margin-bottom: 16px; overflow: hidden; }
+  .campaign-progress-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); border-radius: 3px; transition: width 0.5s ease; }
+  .act-card { background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); margin-bottom: 12px; overflow: hidden; }
+  .act-card:hover { border-color: rgba(255,255,255,0.1); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+  .act-card-header { display: flex; justify-content: space-between; align-items: center; padding: 14px 18px; cursor: pointer; background: linear-gradient(135deg, rgba(10,13,20,0.5), rgba(17,22,32,0.3)); border-bottom: 1px solid transparent; }
+  .act-card-header .act-name { font-family: 'Orbitron', monospace; font-size: 12px; font-weight: 700; color: var(--text-bright); letter-spacing: 1px; }
+  .act-card-header .act-status { font-family: 'Share Tech Mono', monospace; font-size: 11px; color: var(--text-dim); }
+  .act-card-header .act-status .done { color: var(--green); }
+  .act-card-body { display: none; padding: 12px 16px; }
+  .act-card.expanded .act-card-body { display: block; }
+  .act-card.expanded .act-card-header { border-bottom-color: var(--border); }
+  .mission-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px, 1fr)); gap: 8px; }
+  .mission-card { background: rgba(0,0,0,0.35); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 12px; cursor: pointer; transition: all var(--transition); }
+  .mission-card:hover { border-color: rgba(255,255,255,0.12); background: rgba(26,34,50,0.85); transform: translateY(-2px); }
+  .mission-card.visited { border-left: 3px solid var(--green); }
+  .mission-card.current { border-color: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+  .mission-card .mc-title { font-size: 12px; font-weight: 600; color: var(--text-bright); letter-spacing: 0.5px; }
+  .mission-card .mc-type { font-size: 9px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+  .mission-card .mc-badges { display: flex; flex-wrap: wrap; gap: 3px; margin-top: 6px; }
+  .mission-card .mc-badge { font-size: 8px; padding: 1px 5px; border-radius: 2px; text-transform: uppercase; letter-spacing: 0.5px; font-weight: 600; }
+
+  /* ─── Shop ──────────────────────────────────────────────────────── */
+  .shop-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+  .shop-item { background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 18px; transition: all var(--transition); cursor: pointer; position: relative; overflow: hidden; }
+  .shop-item:hover { border-color: rgba(255,255,255,0.12); background: rgba(26,34,50,0.85); transform: translateY(-3px); box-shadow: 0 12px 35px rgba(0,0,0,0.4); }
+  .shop-item .item-icon { font-size: 28px; text-align: center; margin-bottom: 8px; }
+  .shop-item .item-name { font-size: 13px; font-weight: 700; color: var(--text-bright); }
+  .shop-item .item-desc { font-size: 11px; color: var(--text-dim); margin-top: 4px; line-height: 1.3; }
+  .shop-item .item-price { display: flex; justify-content: space-between; align-items: center; margin-top: 10px; padding-top: 10px; border-top: 1px solid var(--border); }
+  .shop-item .item-price .price { font-family: 'Share Tech Mono', monospace; font-size: 14px; }
+  .shop-item .item-price .price.cn { color: var(--gold); }
+  .shop-item .item-price .price.dia { color: var(--cyan); }
+  .shop-item .item-rarity { font-size: 10px; margin-top: 4px; letter-spacing: 1px; }
+  .shop-item .discount-badge { position: absolute; top: 8px; right: 8px; background: var(--accent); color: white; padding: 2px 6px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 700; font-family: 'Orbitron', monospace; }
+  .shop-item .trial-badge { position: absolute; top: 8px; left: 8px; background: var(--cyan); color: #000; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 9px; font-weight: 700; font-family: 'Orbitron', monospace; letter-spacing: 1px; text-transform: uppercase; }
+  .shop-item .trial-label { font-size: 10px; color: var(--cyan); margin-top: 4px; font-family: 'Share Tech Mono', monospace; letter-spacing: 1px; padding: 2px 6px; background: rgba(74,158,255,0.08); border-radius: var(--radius-sm); border: 1px solid rgba(74,158,255,0.2); }
+
+  /* ─── Battle Pass ───────────────────────────────────────────────── */
+  .bp-progress { background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 24px; margin-bottom: 20px; }
+  .bp-progress .bp-tier { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .bp-progress .bp-tier .bp-label { font-family: 'Orbitron', monospace; font-size: 14px; color: var(--text-bright); letter-spacing: 2px; }
+  .bp-progress .bp-tier .bp-level { font-family: 'Share Tech Mono', monospace; font-size: 24px; color: var(--gold); }
+  .bp-progress .bp-bar { height: 8px; background: var(--bg-primary); border-radius: 4px; overflow: hidden; }
+  .bp-progress .bp-bar-fill { height: 100%; background: linear-gradient(90deg, var(--gold), var(--accent)); border-radius: 4px; transition: width 0.5s; }
+  .bp-tiers { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 8px; }
+  .bp-tier-box { background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius-sm); padding: 14px 10px; text-align: center; opacity: 0.6; cursor: pointer; }
+  .bp-tier-box.unlocked { opacity: 1; border-color: var(--gold); box-shadow: 0 0 10px var(--gold-glow); }
+  .bp-tier-box.claimed { border-color: var(--green); opacity: 0.7; }
+
+  /* ─── Stats Grid ────────────────────────────────────────────────── */
+  .stats-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 12px; }
+  .stat-card { background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 20px; text-align: center; }
+  .stat-card .stat-value { font-family: 'Orbitron', monospace; font-size: 28px; font-weight: 900; color: var(--text-bright); }
+  .stat-card .stat-label { font-size: 11px; color: var(--text-dim); text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; }
+  .stat-card .stat-accent { color: var(--accent); }
+
+  /* ─── Game Overlay ───────────────────────────────────────────────── */
+  /* ─── Operator Selection ─────────────────────────────────────── */
+  .op-panel { display: none; }
+  .op-panel.active { display: block; }
+  .op-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+  .op-header h3 { font-family: 'Orbitron', monospace; font-size: 14px; color: var(--text-bright); letter-spacing: 3px; }
+  .op-toggle { display: flex; gap: 8px; }
+  .op-toggle button { padding: 4px 14px; font-size: 11px; letter-spacing: 1px; font-weight: 700; border: 1px solid var(--border); border-radius: var(--radius-sm); background: transparent; color: var(--text-dim); cursor: pointer; transition: all 0.2s; font-family: 'Rajdhani', sans-serif; text-transform: uppercase; }
+  .op-toggle button.active { color: var(--text-bright); border-color: var(--accent); background: rgba(224,86,58,0.15); }
+  .op-toggle button.defender.active { border-color: var(--cyan); background: rgba(74,158,255,0.15); }
+  .op-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 8px; }
+  .op-card { background: rgba(20,26,38,0.7); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 14px; cursor: pointer; transition: all var(--transition); text-align: center; position: relative; overflow: hidden; }
+  .op-card:hover { border-color: rgba(255,255,255,0.12); transform: translateY(-2px); box-shadow: 0 8px 25px rgba(0,0,0,0.3); }
+  .op-card.selected { border-color: var(--accent); box-shadow: 0 0 15px var(--accent-glow); }
+  .op-card.defender.selected { border-color: var(--cyan); box-shadow: 0 0 15px var(--cyan-glow); }
+  .op-card .op-icon { font-size: 32px; margin-bottom: 6px; }
+  .op-card .op-name { font-size: 13px; font-weight: 700; color: var(--text-bright); letter-spacing: 1px; }
+  .op-card .op-gadget { font-size: 10px; color: var(--text-dim); margin-top: 4px; }
+  .op-card .op-role { font-size: 9px; text-transform: uppercase; letter-spacing: 2px; margin-top: 4px; padding: 2px 6px; display: inline-block; border-radius: 2px; }
+  .op-card .op-role.atk { background: rgba(224,86,58,0.15); color: var(--accent); }
+  .op-card .op-role.def { background: rgba(74,158,255,0.15); color: var(--cyan); }
+  .op-card .op-stats { display: flex; justify-content: center; gap: 12px; margin-top: 8px; font-size: 10px; font-family: 'Share Tech Mono', monospace; }
+  .op-card .op-stats span { color: var(--text-dim); }
+  .op-card .op-stats .val { color: var(--text-bright); }
+  .op-confirm { text-align: center; margin-top: 16px; }
+
+  #game-mode-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 200; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; }
+  #game-mode-overlay.active { display: flex; }
+  .mode-select-modal { width: 640px; max-height: 85vh; background: rgba(14,18,28,0.92); backdrop-filter: blur(24px); border: 1px solid var(--glass-border); border-radius: var(--radius-lg); padding: 36px; overflow-y: auto; box-shadow: var(--glass-shadow); }
+  .mode-select-modal h2 { font-family: 'Orbitron', monospace; font-size: 18px; color: var(--text-bright); letter-spacing: 4px; text-align: center; margin-bottom: 20px; }
+  .mode-select-modal .mode-option { display: flex; align-items: center; gap: 18px; padding: 18px; background: rgba(20,26,38,0.7); backdrop-filter: blur(6px); border: 1px solid var(--glass-border); border-radius: var(--radius); margin-bottom: 12px; cursor: pointer; transition: all var(--transition); }
+  .mode-select-modal .mode-option:hover { border-color: var(--accent); background: rgba(26,34,50,0.9); transform: translateX(6px); }
+  .mode-select-modal .mode-option .mode-icon { font-size: 36px; width: 60px; text-align: center; }
+  .mode-select-modal .mode-option .mode-info { flex: 1; }
+  .mode-select-modal .mode-option .mode-info .mode-name { font-size: 16px; font-weight: 700; color: var(--text-bright); letter-spacing: 1px; }
+  .mode-select-modal .mode-option .mode-info .mode-desc { font-size: 12px; color: var(--text-dim); margin-top: 2px; }
+
+  /* ─── In-Game ───────────────────────────────────────────────────── */
+  #game-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 300; background: var(--bg-primary); display: none; }
+  #game-container.active { display: block; }
+  #game-canvas { width: 100%; height: 100%; display: block; cursor: crosshair; }
+  #game-hud-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 301; pointer-events: none; }
+
+  /* ─── Console Log / Kill Feed ───────────────────────────────────── */
+  .console-log { background: rgba(0,0,0,0.6); border: 1px solid var(--glass-border); border-radius: var(--radius); padding: 14px; max-height: 200px; overflow-y: auto; font-family: 'Share Tech Mono', monospace; font-size: 12px; margin-top: 16px; }
+  .console-log .entry { padding: 2px 0; color: var(--text-dim); }
+  .console-log .entry.ok { color: var(--green); }
+  .console-log .entry.err { color: var(--red); }
+  .console-log .entry.info { color: var(--cyan); }
+
+  /* ─── Faction Badges ────────────────────────────────────────────── */
+  .faction-badge { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border-radius: var(--radius-sm); font-size: 10px; font-weight: 600; letter-spacing: 1px; text-transform: uppercase; }
+  .faction-badge.iron_wolves { background: rgba(74,158,255,0.15); color: #4a9eff; border: 1px solid rgba(74,158,255,0.3); }
+  .faction-badge.shadow_syndicate { background: rgba(168,85,247,0.15); color: #a855f7; border: 1px solid rgba(168,85,247,0.3); }
+  .faction-badge.unaligned { background: rgba(200,212,227,0.1); color: var(--text-dim); border: 1px solid var(--border); }
+
+  /* ─── Tabs ──────────────────────────────────────────────────────── */
+  .tab-bar { display: flex; gap: 4px; margin-bottom: 16px; border-bottom: 1px solid var(--border); padding-bottom: 0; }
+  .tab-bar .tab { padding: 8px 16px; font-size: 12px; color: var(--text-dim); cursor: pointer; border-bottom: 2px solid transparent; transition: all 0.2s; text-transform: uppercase; letter-spacing: 1px; font-weight: 600; }
+  .tab-bar .tab:hover { color: var(--text); }
+  .tab-bar .tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ─── Reward Popup ──────────────────────────────────────────────── */
+  .reward-popup { position: fixed; top: 72px; right: 24px; z-index: 450; padding: 12px 20px; background: linear-gradient(135deg, rgba(10,13,20,0.95), rgba(17,22,32,0.85)); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: 0 8px 30px rgba(0,0,0,0.5); transform: translateX(120%); transition: transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); pointer-events: none; font-family: 'Rajdhani', sans-serif; min-width: 180px; text-align: right; }
+  .reward-popup.visible { transform: translateX(0); }
+  .reward-popup .reward-label { font-family: 'Orbitron', monospace; font-size: 10px; letter-spacing: 2px; color: var(--text-dim); margin-bottom: 4px; text-transform: uppercase; }
+  .reward-popup .reward-items { font-family: 'Share Tech Mono', monospace; font-size: 16px; letter-spacing: 1px; display: flex; gap: 10px; justify-content: flex-end; }
+
+  /* ─── Tutorial Overlay ──────────────────────────────────────────── */
+  #tutorial-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 500; background: rgba(0,0,0,0.85); display: none; align-items: center; justify-content: center; }
+  #tutorial-overlay.active { display: flex; }
+  .tutorial-modal { width: 640px; max-height: 80vh; background: var(--bg-panel); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 32px; overflow-y: auto; position: relative; }
+  .tutorial-modal::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: linear-gradient(90deg, var(--accent), var(--gold), var(--cyan)); }
+  .tutorial-step { display: none; }
+  .tutorial-step.active { display: block; }
+  .tutorial-step h3 { font-family: 'Orbitron', monospace; font-size: 18px; color: var(--text-bright); letter-spacing: 2px; text-align: center; margin-bottom: 8px; }
+  .tutorial-step .tut-desc { font-size: 14px; color: var(--text); line-height: 1.6; text-align: center; margin-bottom: 16px; }
+  .tutorial-step .tut-tip { background: rgba(74,158,255,0.1); border: 1px solid rgba(74,158,255,0.3); border-radius: var(--radius); padding: 12px 16px; margin-bottom: 16px; font-size: 12px; color: var(--cyan); line-height: 1.5; }
+  .tutorial-step .tut-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 12px 0; }
+  .tutorial-step .tut-grid .tut-card { background: var(--bg-card); border: 1px solid var(--border); border-radius: var(--radius); padding: 12px; text-align: center; }
+  .tutorial-step .tut-grid .tut-card .key { display: inline-block; padding: 2px 8px; background: rgba(255,255,255,0.06); border: 1px solid var(--border); border-radius: 3px; font-family: 'Share Tech Mono', monospace; font-size: 12px; color: var(--text-bright); }
+
+  /* ─── Lobby Map Voting ─────────────────────────────────────────── */
+  .lobby-map-grid { display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+  .lobby-map-btn { display:flex; align-items:center; gap:8px; padding:10px 12px; background:var(--bg-primary); border:1px solid var(--border); border-radius:var(--radius-sm); cursor:pointer; text-align:left; transition:all 0.2s; font-family:'Rajdhani',sans-serif; font-size:13px; color:var(--text); }
+  .lobby-map-btn:hover { background:var(--bg-hover); border-color:var(--text-dim); }
+  .lobby-map-btn.selected { border-color:var(--cyan); background:rgba(74,158,255,0.1); box-shadow:0 0 10px var(--cyan-glow); }
+  .lobby-map-btn .map-icon { font-size:20px; }
+  .lobby-map-btn .map-info { flex:1; }
+  .lobby-map-btn .map-name { font-size:12px; font-weight:600; color:var(--text-bright); }
+  .lobby-map-btn .map-meta { font-size:10px; color:var(--text-dim); font-family:'Share Tech Mono',monospace; }
+  .lobby-map-btn .map-votes { font-size:10px; color:var(--cyan); font-family:'Share Tech Mono',monospace; text-align:right; min-width:36px; }
+  .lobby-vote-bar { width:40px; height:4px; background:var(--bg-primary); border-radius:2px; overflow:hidden; flex-shrink:0; }
+  .lobby-vote-bar-fill { height:100%; background:var(--cyan); border-radius:2px; transition:width 0.3s; }
+
+  /* ─── Player Row ───────────────────────────────────────────────── */
+  .lobby-player-row { display:flex; align-items:center; gap:10px; padding:8px 12px; background:var(--bg-card); border:1px solid var(--border); border-radius:var(--radius-sm); transition:all 0.2s; }
+  .lobby-player-row.is-me { background:rgba(224,86,58,0.08); border-color:var(--accent); }
+  .lobby-player-row .player-role { font-size:14px; width:24px; text-align:center; }
+  .lobby-player-row .player-name { flex:1; font-size:13px; color:var(--text-bright); font-weight:600; }
+  .lobby-player-row .player-status { font-size:10px; text-transform:uppercase; letter-spacing:1px; padding:2px 8px; border-radius:2px; }
+  .lobby-player-row .player-status.ready { background:rgba(76,175,125,0.15); color:var(--green); }
+  .lobby-player-row .player-status.waiting { background:rgba(90,106,124,0.15); color:var(--text-dim); }
+
+  /* ─── Team Column ──────────────────────────────────────────────── */
+  .lobby-team-col { flex:1; min-width:200px; }
+  .lobby-team-header { display:flex; align-items:center; gap:8px; margin-bottom:6px; padding-bottom:4px; border-bottom:1px solid var(--border); }
+  .lobby-team-header .team-dot { width:10px; height:10px; border-radius:50%; }
+  .lobby-team-header .team-name { font-size:12px; font-weight:700; text-transform:uppercase; letter-spacing:2px; }
+  .lobby-team-header .team-count { font-size:10px; color:var(--text-dim); font-family:'Share Tech Mono',monospace; }
+
+  /* ─── Scollbar ──────────────────────────────────────────────────── */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-dim); }
+
+  /* ─── Wallet Animations ─────────────────────────────────────────── */
+  @keyframes walletGain {
+    0% { color: #fff; transform: scale(1); }
+    15% { color: #4caf7d; transform: scale(1.25); text-shadow: 0 0 12px rgba(76,175,125,0.6); }
+    100% { color: inherit; transform: scale(1); text-shadow: none; }
+  }
+  @keyframes walletSpend {
+    0% { color: #fff; transform: scale(1); }
+    15% { color: #e03a3a; transform: scale(0.85); text-shadow: 0 0 12px rgba(224,58,58,0.6); }
+    100% { color: inherit; transform: scale(1); text-shadow: none; }
+  }
+  .wallet-gain { animation: walletGain 0.8s ease-out forwards; }
+  .wallet-spend { animation: walletSpend 0.8s ease-out forwards; }
+
+  /* ─── Weapon Detail Panel ───────────────────────────────────────── */
+  /* ─── Lobby Panel ─────────────────────────────────────────────── */
+  #lobby-container { display:flex; flex-direction:column; gap:16px; }
+  #lobby-browser-list { display:flex; flex-direction:column; gap:6px; }
+  #lobby-room-section { display:none; }
+  .lobby-controls { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; }
+  .lobby-controls input[type="text"] { flex:1; min-width:120px; padding:8px 12px; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:'Share Tech Mono',monospace; font-size:13px; outline:none; }
+  .lobby-controls input[type="text"]:focus { border-color:var(--accent); box-shadow:0 0 8px var(--accent-glow); }
+  .lobby-controls select { padding:6px 10px; background:rgba(0,0,0,0.3); border:1px solid var(--border); border-radius:var(--radius-sm); color:var(--text); font-family:'Share Tech Mono',monospace; font-size:12px; outline:none; }
+  .lobby-controls select:focus { border-color:var(--accent); }
+  .lobby-controls select option { background:var(--bg-panel); color:var(--text); }
+  .lobby-card { transition:all 0.2s; }
+  .lobby-card:hover { border-color:rgba(255,255,255,0.12); background:rgba(26,34,50,0.9); transform:translateY(-1px); box-shadow:0 8px 25px rgba(0,0,0,0.3); }
+  .lobby-error { font-size:11px; color:var(--red); padding:6px 10px; border-radius:var(--radius-sm); background:rgba(224,58,58,0.1); border:1px solid rgba(224,58,58,0.3); display:none; margin-bottom:8px; }
+  @keyframes lobbyPulse {
+    0%,100% { opacity:0.6; }
+    50% { opacity:1; }
+  }
+  .lobby-waiting { animation: lobbyPulse 1.5s infinite; }
+
+  #weapon-detail-panel { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: 400; display: none; align-items: center; justify-content: flex-end; }
+  #weapon-detail-panel.active { display: flex; }
+  #weapon-detail-card { position: relative; z-index: 1; width: 420px; max-height: 100vh; overflow-y: auto; background: linear-gradient(180deg, var(--bg-panel) 0%, rgba(10,13,20,0.95) 100%); border-left: 1px solid var(--border); padding: 24px; box-shadow: -10px 0 40px rgba(0,0,0,0.5); }
+
+  /* ─── Achievement-specific ─────────────────────────────────────── */
+  .ach-card { text-align:left; }
+  .ach-card .ach-header { display:flex;align-items:center;gap:10px;margin-bottom:8px; }
+  .ach-card .ach-icon { font-size:28px; }
+  .ach-card .ach-name { font-size:13px;font-weight:700;color:var(--text-bright);letter-spacing:1px; }
+  .ach-card .ach-tier { font-size:9px;text-transform:uppercase;letter-spacing:2px;font-weight:600; }
+  .ach-card .ach-desc { font-size:10px;color:var(--text-dim);margin-bottom:6px;line-height:1.4; }
+  .ach-card .ach-progress { height:4px;background:var(--bg-primary);border-radius:2px;overflow:hidden;margin-bottom:4px; }
+  .ach-card .ach-progress-fill { height:100%;border-radius:2px;transition:width 0.5s; }
+  .ach-card .ach-progress-text { font-size:9px;color:var(--text-dim);font-family:'Share Tech Mono',monospace; }
+  .ach-card .ach-rewards { font-size:10px;color:var(--gold);margin-top:4px; }
+  .ach-card .ach-check { font-size:18px; }
+  .ach-card.locked { opacity:0.5; }
+
+  /* ─── Daily Calendar ─────────────────────────────────────────── */
+  .cal-day { background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);padding:8px 4px;text-align:center;font-size:10px;transition:all 0.2s; }
+  .cal-day:hover { border-color:var(--text-dim);transform:translateY(-2px); }
+  .cal-day.claimed { background:rgba(76,175,125,0.1);border-color:var(--green); }
+  .cal-day.today { background:rgba(212,168,68,0.1);border-color:var(--gold);box-shadow:0 0 8px var(--gold-glow); }
+  .cal-day .cal-num { font-weight:700;color:var(--text-bright);margin-bottom:2px;font-size:11px; }
+  .cal-day .cal-coins { color:var(--gold);font-size:10px; }
+  .cal-day .cal-diamonds { color:var(--cyan);font-size:10px; }
+  .cal-day .cal-check { font-size:12px;margin-top:2px; }
+  .cal-day .cal-special { color:#a855f7;font-size:8px; }
+
+  /* ─── Clan War Specific ──────────────────────────────────────── */
+  .cw-score { font-family:'Orbitron',monospace;font-size:32px;color:var(--text-bright); }
+  .cw-vs { font-family:'Orbitron',monospace;font-size:24px;color:var(--text-dim); }
+  .cw-rating { font-family:'Orbitron',monospace;font-size:24px;color:var(--gold); }
+  .cw-tier { font-family:'Orbitron',monospace;font-size:18px;color:var(--cyan); }
+  .cw-record { font-size:16px;color:var(--text-bright); }
+  .cw-row { display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius-sm);margin-bottom:4px;transition:all 0.2s; }
+  .cw-row:hover { border-color:rgba(255,255,255,0.12);background:var(--bg-hover); }
+  .cw-row .cw-rank { font-family:'Orbitron',monospace;font-size:14px;font-weight:700;min-width:28px; }
+  .cw-row .cw-rank.gold { color:var(--gold); }
+  .cw-row .cw-clan { flex:1;font-size:13px;font-weight:600;color:var(--text-bright); }
+  .cw-row .cw-rating { text-align:right;font-family:'Orbitron',monospace;font-size:14px;color:var(--gold); }
+  .cw-row .cw-tier { text-align:right;font-size:9px;color:var(--cyan);display:block; }
+  .cw-row .cw-record { text-align:right;font-size:10px;color:var(--text-dim); }
+  .cw-row .cw-streak { font-size:10px; }
+
+  /* ─── Zombie Mode Styles ────────────────────────────────────────── */
+  .zombie-type-badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 6px 12px; background: var(--bg-card);
+    border: 1px solid var(--border); border-radius: var(--radius-sm);
+    font-size: 12px; cursor: default;
+    transition: all 0.2s;
+  }
+  .zombie-type-badge:hover {
+    border-color: rgba(255,255,255,0.12);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+  }
+  .zombie-type-badge.walker { border-left: 3px solid var(--text-dim); }
+  .zombie-type-badge.runner { border-left: 3px solid var(--cyan); }
+  .zombie-type-badge.bomber { border-left: 3px solid var(--red); }
+  .zombie-type-badge.spitter { border-left: 3px solid var(--green); }
+  .zombie-type-badge.brute { border-left: 3px solid var(--purple); }
+  .zombie-type-badge.screamer { border-left: 3px solid var(--gold); }
+
+  @keyframes zombieAlert {
+    0%, 100% { box-shadow: 0 0 8px var(--red-glow); }
+    50% { box-shadow: 0 0 24px var(--red-glow); }
+  }
+  .zombie-alert {
+    animation: zombieAlert 1.5s infinite;
+    border-color: var(--red) !important;
+  }
+
+  @keyframes mutationPulse {
+    0%, 100% { opacity: 0.7; }
+    50% { opacity: 1; }
+  }
+  .mutation-active {
+    animation: mutationPulse 1s infinite;
+    color: var(--purple);
+  }
+
+  /* ─── Auto-resolution ───────────────────────────────────────────── */
+  @media (max-width: 768px) {
+    .nav-sidebar { width: 60px; }
+    .nav-sidebar .nav-item span { display: none; }
+    .panel { padding: 16px; }
+    .ops-grid { grid-template-columns: 1fr; }
+    .shop-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
+    .weapon-grid { grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); }
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- LOGIN PANEL -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div id="login-panel">
+    <div class="login-container">
+      <div class="login-logo">
+        <div class="icon">⚔</div>
+        <h1>FRONTLINE COMMANDO</h1>
+        <small>DEATH OR SURVIVAL</small>
+      </div>
+      <form id="login-form">
+        <div class="form-group">
+          <label for="username">CALLSIGN</label>
+          <input type="text" id="username" placeholder="OPERATIVE" maxlength="32" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="password">PASSPHRASE</label>
+          <input type="password" id="password" placeholder="••••••••••••" autocomplete="off">
+        </div>
+        <div class="form-group">
+          <label for="player-faction">FACTION</label>
+          <select id="player-faction">
+            <option value="iron_wolves">IRON WOLVES</option>
+            <option value="shadow_syndicate">SHADOW SYNDICATE</option>
+            <option value="crimson_dawn">CRIMSON DAWN</option>
+            <option value="unaligned" selected>UNALIGNED</option>
+          </select>
+        </div>
+        <div class="login-error" id="login-error"></div>
+        <div class="form-row">
+          <button type="submit" class="btn btn-primary" id="login-btn">DEPLOY</button>
+          <button type="button" class="btn btn-secondary" id="register-btn">ENLIST</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- TOP BAR -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="top-bar" id="top-bar">
+    <div class="brand">
+      <span class="logo">
+        ⚔ FRONTLINE
+        <small>COMMANDO</small>
+      </span>
+    </div>
+    <div class="player-info">
+      <span class="level-badge" id="lvl-badge">LVL 1</span>
+      <span class="player-name" id="player-name">OPERATIVE</span>
+      <span id="player-faction-display"></span>
+      <span class="currency coins" id="coin-balance">🪙 0</span>
+      <span class="currency diamonds" id="diamond-balance">💎 0</span>
+      <button class="btn btn-sm btn-secondary" id="tutorial-btn" title="Tutorial">📖</button>
+      <div class="audio-controls">
+        <button class="btn btn-sm btn-secondary" id="audio-mute-btn">🔊</button>
+        <input type="range" id="audio-volume-slider" min="0" max="100" value="75" style="width:60px;height:4px;">
+      </div>
+      <button class="logout-btn" id="logout-btn">✕ EXIT</button>
+    </div>
+  </div>
+
+  <!-- ════════════════════════════════════════════════ -->
+  <!-- MAIN CONTENT -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div class="main-content" id="main-content">
+
+    <!-- ─── Sidebar ────────────────────────────────── -->
+    <nav class="nav-sidebar" id="nav-sidebar">
+      <div class="nav-item active" data-panel="ops">
+        <span class="icon">⚔</span><span>Operations</span>
+      </div>
+      <div class="nav-item" data-panel="console">
+        <span class="icon">📋</span><span>Console</span>
+      </div>
+      <hr class="nav-divider">
+      <div class="nav-item" data-panel="arsenal">
+        <span class="icon">🔫</span><span>Arsenal</span>
+      </div>
+      <div class="nav-item" data-panel="shop">
+        <span class="icon">🏪</span><span>Shop</span>
+      </div>
+      <div class="nav-item" data-panel="camos">
+        <span class="icon">🎨</span><span>Camos</span>
+      </div>
+      <div class="nav-item" data-panel="battlepass">
+        <span class="icon">🎖️</span><span>Battle Pass</span>
+      </div>
+      <hr class="nav-divider">
+      <div class="nav-item" data-panel="social">
+        <span class="icon">👥</span><span>Social</span>
+      </div>
+      <div class="nav-item" data-panel="leaderboard">
+        <span class="icon">🏆</span><span>Leaderboard</span>
+      </div>
+      <div class="nav-item" data-panel="operators">
+        <span class="icon">🎭</span><span>Operators</span>
+      </div>
+      <div class="nav-item" data-panel="achievements">
+        <span class="icon">🏅</span><span>Achievements</span>
+      </div>
+      <div class="nav-item" data-panel="lobby">
+        <span class="icon">🚪</span><span>Game Lobby</span>
+      </div>
+      <hr class="nav-divider">
+      <div class="nav-item" data-panel="campaign">
+        <span class="icon">📜</span><span>Campaign</span>
+      </div>
+      <div class="nav-item" data-panel="specops">
+        <span class="icon">☢️</span><span>Spec Ops</span>
+      </div>
+      <div class="nav-item" data-panel="ranked">
+        <span class="icon">🏁</span><span>Ranked</span>
+      </div>
+      <div class="nav-footer">v2.0 // FRONTLINE OPS</div>
+    </nav>
+
+    <!-- ─── Panel: Console / Log ──────────────────── -->
+    <div class="panel active" id="panel-console">
+      <div class="panel-header">
+        <h2>📋 COMMAND CONSOLE</h2>
+        <div class="subtitle">Mission log &amp; system messages</div>
+      </div>
+      <div class="console-log" id="console-log">
+        <div class="entry">System initialized. Awaiting deployment orders.</div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Operations ─────────────────────── -->
+    <div class="panel" id="panel-ops">
+      <div class="panel-header">
+        <h2>⚔ OPERATIONS</h2>
+        <div class="subtitle">Select a combat operation</div>
+      </div>
+      <div class="ops-grid">
+        <div class="ops-card ops-pvp" id="card-pvp">
+          <div class="card-icon">💀</div>
+          <div class="card-title">PvP BATTLE</div>
+          <div class="card-desc">Real-time tactical PvP. Eliminate the enemy team in classic deathmatch.</div>
+          <div class="card-meta">🔴 16 PLAYERS · TEAM DEATHMATCH</div>
+        </div>
+        <div class="ops-card ops-survival" id="card-survival">
+          <div class="card-icon">☢️</div>
+          <div class="card-title">SURVIVAL</div>
+          <div class="card-desc">Endless waves of hostiles. How long can you hold the line?</div>
+          <div class="card-meta">🟢 PvE · WAVE-BASED</div>
+        </div>
+        <div class="ops-card ops-campaign" id="card-campaign">
+          <div class="card-icon">📜</div>
+          <div class="card-title">CAMPAIGN</div>
+          <div class="card-desc">Story-driven operations across global hotspots. Complete objectives to advance.</div>
+          <div class="card-meta">🟡 NARRATIVE · REWARDS</div>
+        </div>
+        <div class="ops-card ops-ranked" id="card-ranked">
+          <div class="card-icon">🏁</div>
+          <div class="card-title">RANKED</div>
+          <div class="card-desc">Competitive ranked mode. Climb the leaderboard and earn exclusive rewards.</div>
+          <div class="card-meta">🔵 SEASONAL · COMPETITIVE</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Arsenal ────────────────────────── -->
+    <div class="panel" id="panel-arsenal">
+      <div class="panel-header">
+        <h2>🔫 ARSENAL</h2>
+        <div class="subtitle">Weapons, attachments &amp; inventory</div>
+      </div>
+      <div class="tab-bar" id="arsenal-tabs">
+        <span class="tab active" data-tab="weapons">Weapons</span>
+        <span class="tab" data-tab="attachments">Attachments</span>
+        <span class="tab" data-tab="inventory">Inventory</span>
+        <span class="tab" data-tab="tuning">Tuning</span>
+        <span class="tab" data-tab="camos">Camos</span>
+      </div>
+      <!-- Loadout slots -->
+      <div id="loadout-slots" class="loadout-slots" style="display:none;">
+        <div class="loadout-slot" data-slot="primary">
+          <span class="slot-label">PRIMARY</span>
+          <span class="loadout-weapon">🔫 M4 Carbine</span>
+        </div>
+        <div class="loadout-slot" data-slot="secondary">
+          <span class="slot-label">SECONDARY</span>
+          <span class="loadout-weapon">🔫 Glock 17</span>
+        </div>
+        <div class="loadout-slot" data-slot="melee">
+          <span class="slot-label">MELEE</span>
+          <span class="loadout-weapon">🔪 Combat Knife</span>
+        </div>
+        <div class="loadout-slot" data-slot="tactical">
+          <span class="slot-label">TACTICAL</span>
+          <span class="loadout-weapon">💣 M67 Frag</span>
+        </div>
+      </div>
+      <!-- Weapon category tabs -->
+      <div class="tab-bar" id="weapon-category-tabs">
+        <span class="tab active" data-cat="all">All</span>
+        <span class="tab" data-cat="assault_rifle">AR</span>
+        <span class="tab" data-cat="smg">SMG</span>
+        <span class="tab" data-cat="shotgun">Shotgun</span>
+        <span class="tab" data-cat="sniper">Sniper</span>
+        <span class="tab" data-cat="pistol">Pistol</span>
+        <span class="tab" data-cat="rpg">RPG</span>
+        <span class="tab" data-cat="melee">Melee</span>
+        <span class="tab" data-cat="lmg">LMG</span>
+      </div>
+      <div class="tab-content active" id="arsenal-weapons">
+        <div class="weapon-grid" id="weapon-grid"></div>
+      </div>
+      <div class="tab-content" id="arsenal-attachments">
+        <div id="attachments-list"></div>
+      </div>
+      <div class="tab-content" id="arsenal-inventory">
+        <div id="inventory-list"></div>
+      </div>
+      <div class="tab-content" id="arsenal-tuning">
+        <div id="gunsmith-panel"></div>
+      </div>
+      <div class="tab-content" id="arsenal-camos">
+        <div id="camos-grid" class="weapon-grid"></div>
+        <div id="camos-equip-panel"></div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Shop ───────────────────────────── -->
+    <div class="panel" id="panel-shop">
+      <div class="panel-header">
+        <h2>🏪 ARMORY</h2>
+        <div class="subtitle">Weapons, vehicles, crates &amp; gear</div>
+      </div>
+      <div class="tab-bar" id="shop-tabs">
+        <span class="tab active" data-tab="featured">Featured</span>
+        <span class="tab" data-tab="daily">Daily Deals</span>
+        <span class="tab" data-tab="bundles">Bundles</span>
+        <span class="tab" data-tab="crates">Crates</span>
+        <span class="tab" data-tab="vehicles">🚗 Upgrades</span>
+      </div>
+      <div class="panel-content">
+        <div class="shop-grid" id="shop-grid"></div>
+        <div id="vehicle-upgrade-grid" style="display:none;"></div>
+        <div id="crate-history-panel" style="display:none;">
+          <div id="owned-crates-grid" class="shop-grid"></div>
+          <div id="crate-pity-cards" class="shop-grid"></div>
+          <div id="crate-history-table">
+            <table style="width:100%;border-collapse:collapse;font-size:12px;">
+              <thead>
+                <tr style="border-bottom:1px solid var(--border);">
+                  <th style="padding:8px;text-align:left;">Item</th>
+                  <th style="padding:8px;text-align:center;">Rarity</th>
+                  <th style="padding:8px;text-align:center;">Crate</th>
+                  <th style="padding:8px;text-align:right;">Time</th>
+                </tr>
+              </thead>
+              <tbody id="crate-history-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Social ─────────────────────────── -->
+    <div class="panel" id="panel-social">
+      <div class="panel-header">
+        <h2>👥 SOCIAL</h2>
+        <div class="subtitle">Clan, friends &amp; community</div>
+      </div>
+      <div class="tab-bar" id="social-tabs">
+        <span class="tab active" data-tab="friends">Friends</span>
+        <span class="tab" data-tab="clan">Clan</span>
+        <span class="tab" data-tab="leaderboard">Leaderboard</span>
+      </div>
+      <div id="social-friends" class="tab-content active"></div>
+      <div id="social-clan" class="tab-content"></div>
+      <div id="social-leaderboard" class="tab-content">
+        <div id="leaderboard-content"></div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Operators ──────────────────────── -->
+    <div class="panel" id="panel-operators">
+      <div class="panel-header">
+        <h2>🎭 OPERATORS</h2>
+        <div class="subtitle">Select your operative</div>
+      </div>
+      <div class="op-toggle" id="op-toggle">
+        <button class="active" data-side="attacker">ATTACKER</button>
+        <button class="defender" data-side="defender">DEFENDER</button>
+      </div>
+      <div class="op-grid" id="op-grid"></div>
+      <div class="op-confirm">
+        <button class="btn btn-primary" id="op-confirm-btn">CONFIRM OPERATOR</button>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Achievements ───────────────────── -->
+    <div class="panel" id="panel-achievements">
+      <div class="panel-header">
+        <h2>🏅 ACHIEVEMENTS</h2>
+        <div class="subtitle">Service record &amp; commendations</div>
+      </div>
+      <div class="stats-grid" id="stats-grid">
+        <div class="stat-card"><span class="stat-value stat-accent" id="stat-kills">0</span><div class="stat-label">KILLS</div></div>
+        <div class="stat-card"><span class="stat-value" id="stat-deaths">0</span><div class="stat-label">DEATHS</div></div>
+        <div class="stat-card"><span class="stat-value" id="stat-wins">0</span><div class="stat-label">WINS</div></div>
+        <div class="stat-card"><span class="stat-value" id="stat-losses">0</span><div class="stat-label">LOSSES</div></div>
+        <div class="stat-card"><span class="stat-value stat-accent" id="stat-kd">0.00</span><div class="stat-label">K/D</div></div>
+        <div class="stat-card"><span class="stat-value" id="stat-winrate">0%</span><div class="stat-label">WIN RATE</div></div>
+        <div class="stat-card"><span class="stat-value stat-accent" id="stat-prestige">0</span><div class="stat-label">PRESTIGE</div></div>
+        <div class="stat-card"><span class="stat-value" id="stat-best-wave">0</span><div class="stat-label">BEST WAVE</div></div>
+      </div>
+      <div style="margin-top:20px;">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--text-bright);letter-spacing:2px;margin-bottom:12px;">🏅 COMMENDATIONS</h3>
+        <div id="comms-grid" class="weapon-grid"></div>
+        <div id="comms-count" style="margin-top:8px;font-size:11px;color:var(--text-dim);"></div>
+      </div>
+      <div style="margin-top:20px;">
+        <h3 style="font-family:'Orbitron',monospace;font-size:14px;color:var(--text-bright);letter-spacing:2px;margin-bottom:12px;">📜 WAR CHRONICLE</h3>
+        <div id="war-chronicle"></div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Battle Pass ────────────────────── -->
+    <div class="panel" id="panel-battlepass">
+      <div class="panel-header">
+        <h2>🎖️ BATTLE PASS</h2>
+        <div class="subtitle">Seasonal rewards &amp; progression</div>
+      </div>
+      <div id="battlepass-content"></div>
+    </div>
+
+    <!-- ─── Panel: Campaign ───────────────────────── -->
+  <div class="panel" id="panel-campaign">
+    <div class="panel-header">
+      <h2>📜 CAMPAIGN</h2>
+      <div class="subtitle">Story-driven operations</div>
+    </div>
+    <div class="campaign-summary">
+      <div class="campaign-stat">
+        <span class="cs-value" id="cs-completed">0</span>
+        <span class="cs-label">COMPLETED</span>
+      </div>
+      <div class="campaign-stat">
+        <span class="cs-value" id="cs-total">0</span>
+        <span class="cs-label">TOTAL</span>
+      </div>
+      <div class="campaign-stat">
+        <span class="cs-value" id="cs-pct">0%</span>
+        <span class="cs-label">PROGRESS</span>
+      </div>
+      <div class="campaign-stat">
+        <span class="cs-value" id="cs-intel">0</span>
+        <span class="cs-label">INTEL</span>
+      </div>
+    </div>
+    <div id="campaign-progress" style="font-size:11px;color:var(--text-dim);text-align:center;margin-bottom:8px;font-family:'Share Tech Mono',monospace;">0/0</div>
+    <div class="campaign-progress-bar">
+      <div class="campaign-progress-fill" id="campaign-progress-fill" style="width:0%"></div>
+    </div>
+    <div class="tab-bar" id="campaign-act-tabs"></div>
+    <div id="campaign-content">
+      <div id="campaign-browser-content"></div>
+    </div>
+    <button id="story-btn" style="display:none"></button>
+  <div id="story" style="display:none">
+    <!-- Story modal elements -->
+    <div id="story-act"></div>
+    <div id="story-title"></div>
+    <div id="story-briefing"></div>
+    <div id="story-intel"></div>
+    <div id="story-squad"></div>
+    <div id="story-events"></div>
+    <div id="story-choices"></div>
+    <div id="story-difficulty"></div>
+    <div id="story-timer">
+      <div id="story-timer-label">TIME REMAINING</div>
+      <div id="story-timer-fill"><div style="width:100%"></div></div>
+    </div>
+    <div id="story-restart" style="display:none"></div>
+    <div id="story-close-btn"></div>
+    <!-- Encounter HUD elements -->
+    <div id="encounter-hud">
+      <div id="encounter-phase"></div>
+      <div id="encounter-dialogue"></div>
+      <div id="encounter-alarm"></div>
+      <div id="encounter-enemies"></div>
+    </div>
+  </div>
+  </div>
+
+    <!-- ─── Panel: Spec Ops ───────────────────────── -->
+  <div class="panel" id="panel-specops">
+    <div class="panel-header">
+      <h2>☢️ SPEC OPS</h2>
+      <div class="subtitle">Elite PvE operations</div>
+    </div>
+    <div id="specops">
+      <div id="specops-status">Standing by</div>
+      <div id="specops-wave">Wave 0</div>
+      <button id="specops-btn" style="display:none;">DEPLOY</button>
+    </div>
+    <div id="specops-content"></div>
+  </div>
+
+    <!-- ─── Panel: Ranked ─────────────────────────── -->
+    <div class="panel" id="panel-ranked">
+      <div class="panel-header">
+        <h2>🏁 RANKED</h2>
+        <div class="subtitle">Competitive ranked mode</div>
+      </div>
+      <div id="ranked-content"></div>
+    </div>
+
+    <!-- ─── Panel: Camos (standalone) ─────────────── -->
+    <div class="panel" id="panel-camos">
+      <div class="panel-header">
+        <h2>🎨 WEAPON CAMOS</h2>
+        <div class="subtitle">Unlock and equip custom camos</div>
+      </div>
+    <div id="camos-grid" class="weapon-grid"></div>
+    <div id="camos-equip-panel">
+      <div id="camos-equipped-list"></div>
+      <div id="camos-recent-banner" style="display:none;"></div>
+      <div id="camos-unlock-count">0</div>
+    </div>
+    </div>
+
+    <!-- ─── Panel: Lobby ──────────────────────────── -->
+    <div class="panel" id="panel-lobby">
+      <div class="panel-header">
+        <h2>🚪 GAME LOBBY</h2>
+        <div class="subtitle">Find or create a match</div>
+      </div>
+      <div id="lobby-container">
+        <div id="lobby-browser-list"></div>
+        <div id="lobby-room-section"></div>
+      </div>
+    </div>
+
+    <!-- ─── Panel: Leaderboard ────────────────────── -->
+    <div class="panel" id="panel-leaderboard">
+      <div class="panel-header">
+        <h2>🏆 LEADERBOARD</h2>
+        <div class="subtitle">Top operatives this season</div>
+      </div>
+      <div id="leaderboard-content"></div>
+    </div>
+
+    <!-- ─── Panel: Clan (standalone) ──────────────── -->
+    <div class="panel" id="panel-clan">
+      <div class="panel-header">
+        <h2>👥 CLAN</h2>
+        <div class="subtitle">Clan management &amp; wars</div>
+      </div>
+      <div id="clan-content"></div>
+    </div>
+
+    <!-- ─── Panel: Friends ────────────────────────── -->
+    <div class="panel" id="panel-friends">
+      <div class="panel-header">
+        <h2>🤝 FRIENDS</h2>
+        <div class="subtitle">Manage your friends list</div>
+      </div>
+      <div id="friends-content"></div>
+    </div>
+
+    <!-- ─── Panel: Daily / Zombie ─────────────────── -->
+    <div class="panel" id="panel-daily">
+      <div class="panel-header">
+        <h2>📅 DAILY LOGIN</h2>
+        <div class="subtitle">Daily rewards calendar</div>
+      </div>
+      <div id="daily-content"></div>
+    </div>
+    <div class="panel" id="panel-zombie">
+      <div class="panel-header">
+        <h2>🧟 ZOMBIE MODE</h2>
+        <div class="subtitle">Nuke-powered zombie survival</div>
+      </div>
+      <div id="zombie-content"></div>
+    </div>
+
+    <!-- ─── Panel: Settings ───────────────────────── -->
+    <div class="panel" id="panel-settings">
+      <div class="panel-header">
+        <h2>⚙️ SETTINGS</h2>
+        <div class="subtitle">Audio &amp; display configuration</div>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:12px;">
+        <div style="display:flex;align-items:center;gap:12px;">
+          <label style="font-size:13px;letter-spacing:1px;min-width:100px;">🔊 Master Volume</label>
+          <input type="range" id="settings-volume-slider" min="0" max="100" value="75" style="width:200px;">
+          <span id="vol-pct" style="font-family:'Share Tech Mono',monospace;font-size:12px;">75%</span>
+        </div>
+        <div style="display:flex;align-items:center;gap:12px;">
+          <button class="btn btn-sm btn-secondary" id="audio-mute-btn">🔊 MUTE</button>
+          <span style="font-size:11px;color:var(--text-dim);">Toggle sound effects</span>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- GAME MODE OVERLAY -->
+<!-- ════════════════════════════════════════════════ -->  <div id="game-mode-overlay">
+    <div class="mode-select-modal">
+      <div id="mode-step-select">
+        <h2>⚔ SELECT MISSION</h2>          <div class="mode-option" data-mode="pvp">
+          <div class="mode-icon">💀</div>
+          <div class="mode-info">
+            <div class="mode-name">TEAM DEATHMATCH</div>
+            <div class="mode-desc">Classic 8v8. First team to 75 kills wins.</div>
+          </div>
+        </div>
+        <div class="mode-option" data-mode="survival">
+          <div class="mode-icon">☢️</div>
+          <div class="mode-info">
+            <div class="mode-name">SURVIVAL</div>
+            <div class="mode-desc">Endless wave defense. Survive as long as possible.</div>
+          </div>
+        </div>          <div class="mode-option" data-mode="pve">
+          <div class="mode-icon">🎯</div>
+          <div class="mode-info">
+            <div class="mode-name">SPEC OPS</div>
+            <div class="mode-desc">Elite PvE operations with objectives.</div>
+          </div>
+        </div>          <div class="mode-option" data-mode="pvp" data-ranked="1">
+          <div class="mode-icon">🏁</div>
+          <div class="mode-info">
+            <div class="mode-name">RANKED</div>
+            <div class="mode-desc">Competitive matchmaking with seasonal ranks.</div>
+          </div>
+        </div>
+        <div style="text-align:center;margin-top:16px;">
+          <button class="btn btn-secondary" id="mode-overlay-back">← BACK</button>
+        </div>
+      </div>
+      <div id="mode-step-operator" class="op-panel">
+        <div class="op-header">
+          <h3>🎭 SELECT OPERATOR</h3>
+          <div class="op-toggle" id="mode-op-toggle">
+            <button class="active" data-side="attacker">ATTACK</button>
+            <button data-side="defender">DEFENSE</button>
+          </div>
+        </div>
+        <div class="op-grid" id="mode-op-grid"></div>
+        <div class="op-confirm">
+          <button class="btn btn-primary" id="mode-op-confirm-btn">CONFIRM &amp; DEPLOY</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- OPERATOR SELECTION (standalone) -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="op-selection-overlay" style="position:fixed;top:0;left:0;width:100%;height:100%;z-index:200;background:rgba(0,0,0,0.85);display:none;align-items:center;justify-content:center;">
+  <div style="width:700px;max-height:85vh;background:var(--bg-panel);border:1px solid var(--border);border-radius:var(--radius-lg);padding:28px;overflow-y:auto;">
+    <h2 style="font-family:'Orbitron',monospace;font-size:18px;color:var(--text-bright);letter-spacing:4px;text-align:center;margin-bottom:20px;">🎭 SELECT OPERATOR</h2>
+    <div class="op-toggle" style="justify-content:center;margin-bottom:16px;">
+      <button class="active" data-side="atk">ATTACKER</button>
+      <button class="defender" data-side="def">DEFENDER</button>
+    </div>
+    <div class="op-grid" id="op-selection-grid"></div>
+    <div style="text-align:center;margin-top:16px;">
+      <button class="btn btn-primary" id="op-selection-confirm">CONFIRM</button>
+      <button class="btn btn-secondary" id="op-selection-back" style="margin-left:8px;">BACK</button>
+    </div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- WEAPON DETAIL PANEL -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="weapon-detail-panel">
+  <div id="weapon-detail-backdrop" style="position:absolute;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,0.5);z-index:0;"></div>
+  <div id="weapon-detail-card">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:16px;">
+      <h3 style="font-family:'Orbitron',monospace;font-size:16px;color:var(--text-bright);letter-spacing:2px;">🔫 WEAPON DETAIL</h3>
+      <button class="btn btn-sm btn-secondary" id="weapon-detail-close">✕</button>
+    </div>
+    <div id="weapon-detail-content">
+      <div style="display:none;" id="wd-3d-preview"></div>
+      <span style="display:none;" id="wd-icon">🔫</span>
+      <span style="display:none;" id="wd-name">Weapon</span>
+      <span style="display:none;" id="wd-type">Assault Rifle</span>
+      <span style="display:none;" id="wd-rarity-badge">Common</span>
+      <span style="display:none;" id="wd-weight-val">2.5</span>
+      <div style="display:none;" id="wd-attach-stats"></div>
+      <div style="text-align:center;padding:40px;color:var(--text-dim);font-size:13px;">Select a weapon to inspect.</div>
+    </div>
+    <div id="weapon-3d-container" style="width:100%;height:200px;background:rgba(0,0,0,0.3);border-radius:var(--radius);margin-top:12px;"></div>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- REWARD POPUP -->
+<!-- ════════════════════════════════════════════════ -->
+<div class="reward-popup" id="reward-popup">
+  <div class="reward-label">REWARD EARNED</div>
+  <div class="reward-items" id="reward-items"></div>
+</div>
+
+<!-- ════════════════════════════════════════════════ -->
+<!-- TUTORIAL OVERLAY -->
+<!-- ════════════════════════════════════════════════ -->
+<div id="tutorial-overlay">
+  <div class="tutorial-modal">
+    <div class="tutorial-step active">
+      <h3>⚔ WELCOME, OPERATIVE</h3>
+      <div class="tut-desc">Frontline Commando is a top-down tactical shooter. Master the basics and dominate the battlefield.</div>
+      <div class="tut-tip">💡 Use the sidebar to navigate between panels. Start with Operations to deploy.</div>
+    </div>
+    <div class="tutorial-step">
+      <h3>🔫 COMBAT BASICS</h3>
+      <div class="tut-desc">Left-click to move, click enemies to shoot. Switch weapons with 1-3 keys.</div>
+      <div class="tut-grid">
+        <div class="tut-card"><span class="key">1-3</span><br>Weapons</div>
+        <div class="tut-card"><span class="key">G</span><br>Grenade</div>
+        <div class="tut-card"><span class="key">F</span><br>Interact</div>
+        <div class="tut-card"><span class="key">R</span><br>Reload</div>
+      </div>
+    </div>
+    <div class="tutorial-step">
+      <h3>🎯 ADVANCED TACTICS</h3>
+      <div class="tut-desc">Use vehicles, equipment, and operator abilities to gain the upper hand.</div>
+      <div class="tut-tip">💡 Press B for operator gadget, T for equipment cycle, X to repair vehicles.</div>
+    </div>
+    <div class="tutorial-step">
+      <h3>🏆 EARN REWARDS</h3>
+      <div class="tut-desc">Complete missions, open crates, and unlock new weapons and camos in the Shop.</div>
+      <div class="tut-tip">💡 Visit the Arsenal to equip your best loadout before deploying.</div>
+    </div>
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:20px;">
+      <button class="btn btn-sm btn-secondary" id="tut-prev" disabled>← PREV</button>
+      <div id="tut-dots" style="display:flex;gap:6px;"></div>
+      <button class="btn btn-sm btn-primary" id="tut-next">NEXT →</button>
+    </div>
+  </div>
+</div>  <div id="game-container">
+    <canvas id="game-canvas"></canvas>
+    <div id="game-hud-overlay">
+      <div id="game-status-dot" style="display:none;"></div>
+      <div id="game-status-text" style="display:none;"></div>
+      <button id="game-leave-btn" style="display:none;">LEAVE</button>
+    </div>
+  </div>
+
+<script>
+  // Set API URL via nginx proxy to avoid CORS issues
+  window.FRONTLINE_API_URL = "/api";
+  window.FRONTLINE_WS_URL = "/ws";
+</script>
+<script type="module">
+  import './js/validation.js?v=5';
+</script>
+<!-- R6 Siege + GTA V Hybrid Systems -->
+<script type="module" src="js/destruction.js?v=5"></script>
+<script type="module" src="js/operators.js?v=5"></script>
+<script type="module" src="js/vehicles.js?v=5"></script>
+<script type="module" src="js/wanted.js?v=5"></script>
+<script type="module" src="js/world.js?v=5"></script>
+<script type="module" src="js/weapon_sprites.js?v=5"></script>
+<script type="module" src="js/effects.js?v=5"></script>
+<script type="module" src="js/contextual_chat.js?v=5"></script>
+<script type="module" src="js/camera_system.js?v=5"></script>
+<script type="module" src="js/ui_layout.js?v=5"></script>
+<script type="module" src="js/camo-renderer.js?v=5"></script>
+<script type="module" src="js/audio.js?v=5"></script>
+<script type="module" src="js/renderer.js?v=5"></script>
+<script type="module" src="js/hud.js?v=5"></script>
+<script type="module" src="js/input.js?v=5"></script>
+<!-- game.js is imported by app.js -- no standalone tag -->
+<script type="module" src="js/api.js?v=5"></script>
+<script type="module" src="js/app.js?v=5"></script>
+<!-- ─── In-Game Chat Overlay ──────────────────────────────────────── -->
+<div id="game-chat-overlay" style="position:fixed;bottom:80px;left:16px;z-index:350;width:340px;max-height:200px;pointer-events:none;display:none;" class="game-chat-active">
+  <div id="game-chat-messages" style="
+    display:flex;flex-direction:column;gap:2px;padding:8px 10px;
+    background:rgba(0,0,0,0.6);border:1px solid rgba(255,255,255,0.06);
+    border-radius:var(--radius-sm);max-height:180px;overflow-y:auto;
+    font-family:'Share Tech Mono',monospace;font-size:11px;
+  "></div>
+  <div style="display:flex;gap:4px;margin-top:4px;pointer-events:auto;">
+    <input id="game-chat-input" type="text" placeholder="Chat..." maxlength="500"
+      style="flex:1;padding:6px 10px;background:rgba(0,0,0,0.7);border:1px solid var(--border);
+      border-radius:var(--radius-sm);color:var(--text);font-family:'Share Tech Mono',monospace;
+      font-size:11px;outline:none;">
+    <button id="game-chat-send" style="
+      padding:6px 12px;background:var(--accent);border:none;border-radius:var(--radius-sm);
+      color:#fff;font-family:'Share Tech Mono',monospace;font-size:11px;cursor:pointer;
+      letter-spacing:1px;">SEND</button>
+  </div>
+</div>
+
+<script type="module" src="js/cutscene.js?v=5"></script>
+<script type="module" src="js/story.js?v=5"></script>
+<script type="module" src="js/new_features_ui.js?v=5"></script>  <!-- ════════════════════════════════════════════════ -->
+  <!-- HIDDEN FALLBACK ELEMENTS for JS compatibility -->
+  <!-- ════════════════════════════════════════════════ -->
+  <div style="display:none" id="comms-count"></div>
+  <div style="display:none" id="comms-grid"></div>
+  <div style="display:none" id="owned-crates-grid"></div>
+  <div style="display:none" id="crate-pity-cards"></div>
+  <div style="display:none" id="vehicle-upgrade-grid"></div>
+  <div style="display:none" id="war-chronicle"></div>
+  <!-- Hidden fallback: encounter deploy btn (story.js controls via style.display) -->
+  <div style="display:none" id="encounter-deploy-btn"></div>
+  <!-- SpecOps additional elements (story.js) -->
+  <div style="display:none" id="specops-close-btn"></div>
+  <div style="display:none" id="specops-loadout"></div>
+  <div style="display:none" id="specops-log"></div>
+  <div style="display:none" id="specops-start"></div>
+</body>
+</html>
