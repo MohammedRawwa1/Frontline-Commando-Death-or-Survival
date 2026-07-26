@@ -1,0 +1,11 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_mag_extended]
+
+[resource]
+attachment_id = "mag_extended"
+display_name = "Extended Magazine"
+attachment_slot = 3
+compatible_categories = [1, 2, 6]
+description = "Increased capacity. Slower reload."
+magazine_multiplier = 1.4
+reload_time_multiplier = 1.15
+movement_speed_multiplier = 0.98

@@ -1,0 +1,59 @@
+[gd_resource type="EnemyData" load_steps=1 format=3 uid://uid_enemy_sentry]
+
+[resource]
+enemy_id = "sentry_gun"
+display_name = "Auto Sentry"
+type = 6
+health = 300
+armor = 100
+move_speed = 0.0
+run_speed = 0.0
+turn_speed = 120.0
+weapon_id = "lmg_m249"
+accuracy = 0.85
+reaction_time = 0.1
+engagement_range = 80.0
+preferred_range = 30.0
+burst_duration = 5.0
+burst_cooldown = 3.0
+default_behavior = 5
+detection_range = 60.0
+hearing_range = 0.0
+fov = 120.0
+can_flank = false
+can_suppress = true
+can_use_cover = false
+grenade_chance = 0.0
+grenade_cooldown = 0.0
+xp_reward = 100
+coin_reward = 20
+loot_table = ["sentry_parts", "ammo_556", "tech_scrap"]
+
+[resource]
+enemy_id = "sentry_heavy"
+display_name = "Heavy Sentry"
+type = 6
+health = 600
+armor = 300
+move_speed = 0.0
+run_speed = 0.0
+turn_speed = 90.0
+weapon_id = "cannon_25mm"
+accuracy = 0.8
+reaction_time = 0.15
+engagement_range = 150.0
+preferred_range = 50.0
+burst_duration = 4.0
+burst_cooldown = 4.0
+default_behavior = 5
+detection_range = 100.0
+hearing_range = 0.0
+fov = 100.0
+can_flank = false
+can_suppress = true
+can_use_cover = false
+grenade_chance = 0.0
+grenade_cooldown = 0.0
+xp_reward = 250
+coin_reward = 50
+loot_table = ["heavy_sentry_parts", "ammo_25mm", "titanium_plate"]

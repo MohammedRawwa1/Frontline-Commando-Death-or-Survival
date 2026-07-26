@@ -1,0 +1,90 @@
+[gd_scene load_steps=4 format=3 uid://uid_leaderboard]
+
+[node name="Leaderboard" type="PanelContainer" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="TextureRect" parent="Leaderboard"]
+anchors_preset = 15
+texture = ExtResource("ui_leaderboard_bg")
+modulate = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="MainContainer" type="VBoxContainer" parent="Leaderboard"]
+anchors_preset = 15
+offset_left = 40
+offset_top = 80
+offset_right = -40
+offset_bottom = -80
+separation = 20
+
+[node name="Header" type="HBoxContainer" parent="Leaderboard/MainContainer"]
+separation = 20
+
+[node name="Title" type="Label" parent="Leaderboard/MainContainer/Header"]
+text = "LEADERBOARDS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 28 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="ModeTabs" type="TabContainer" parent="Leaderboard/MainContainer/Header"]
+custom_minimum_size = Vector2(400, 40)
+
+[node name="SeasonInfo" type="HBoxContainer" parent="Leaderboard/MainContainer/Header"]
+alignment = 2
+
+[node name="SeasonLabel" type="Label" parent="Leaderboard/MainContainer/Header/SeasonInfo"]
+text = "SEASON 1: OPERATION IRON RESOLVE"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="TimeRemaining" type="Label" parent="Leaderboard/MainContainer/Header/SeasonInfo" name="%TimeRemaining"]
+text = "ENDS IN: 12D 06H 34M"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 0.6, 0.2, 1) }
+
+[node name="LeaderboardContainer" type="VBoxContainer" parent="Leaderboard/MainContainer"]
+size_flags_vertical = 3
+
+[node name="PlayerRank" type="PanelContainer" parent="Leaderboard/MainContainer/LeaderboardContainer"]
+custom_minimum_size = Vector2(0, 80)
+
+[node name="PlayerRankHeader" type="Label" parent="Leaderboard/MainContainer/LeaderboardContainer/PlayerRank"]
+text = "YOUR RANK"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="PlayerRankRow" type="HBoxContainer" parent="Leaderboard/MainContainer/LeaderboardContainer/PlayerRank" name="%PlayerRankRow"]
+separation = 20
+alignment = 2
+
+[node name="PlayerRankPosition" type="Label" parent="Leaderboard/MainContainer/LeaderboardContainer/PlayerRank/PlayerRankRow" name="%PlayerRankPosition"]
+text = "#1,234"
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="PlayerRankName" type="Label" parent="Leaderboard/MainContainer/LeaderboardContainer/PlayerRank/PlayerRankRow" name="%PlayerRankName"]
+text = "GHOST-7"
+theme_override_font_sizes = { "font_size": 20 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="PlayerRankSR" type="Label" parent="Leaderboard/MainContainer/LeaderboardContainer/PlayerRank/PlayerRankRow" name="%PlayerRankSR"]
+text = "SR: 2,450"
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(0.2, 1, 0.2, 1) }
+
+[node name="PlayerRankTier" type="Label" parent="Leaderboard/MainContainer/LeaderboardContainer/PlayerRank/PlayerRankRow" name="%PlayerRankTier"]
+text = "DIAMOND III"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 1, 1) }
+
+[node name="LeaderboardList" type="ItemList" parent="Leaderboard/MainContainer/LeaderboardContainer" name="%LeaderboardList"]
+custom_minimum_size = Vector2(0, 400)
+size_flags_vertical = 3
+select_mode = 0
+fixed_column_width = 800
+
+[node name="RefreshButton" type="Button" parent="Leaderboard/MainContainer" name="%RefreshButton"]
+text = "REFRESH"
+custom_minimum_size = Vector2(150, 45)
+theme_override_font_sizes = { "font_size": 18 }
+alignment = 2

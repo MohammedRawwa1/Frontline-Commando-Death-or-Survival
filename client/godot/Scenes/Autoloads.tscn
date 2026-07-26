@@ -1,0 +1,36 @@
+[gd_scene load_steps=3 format=3 uid://d4j5k6l7m8n9o]
+
+[ext_resource type="Script" path="res://Autoload/GameManager.cs" id="1_0"]
+[ext_resource type="Script" path="res://Autoload/NetworkManager.cs" id="1_1"]
+[ext_resource type="Script" path="res://Autoload/CampaignManager.cs" id="1_2"]
+[ext_resource type="Script" path="res://Autoload/PlayerData.cs" id="1_3"]
+[ext_resource type="Script" path="res://Autoload/UIManager.cs" id="1_4"]
+[ext_resource type="Script" path="res://Autoload/AudioManager.cs" id="1_5"]
+[ext_resource type="Script" path="res://Autoload/CutsceneManager.cs" id="1_6"]
+[ext_resource type="Script" path="res://Scripts/Encounters/EncounterSystem.cs" id="1_7"]
+
+[sub_resource type="PackedScene" id="PackedScene_1"]
+
+[node name="GameManager" type="Node" parent="."]
+script = ExtResource("1_0")
+
+[node name="NetworkManager" type="Node" parent="."]
+script = ExtResource("1_1")
+
+[node name="CampaignManager" type="Node" parent="."]
+script = ExtResource("1_2")
+
+[node name="PlayerData" type="Node" parent="."]
+script = ExtResource("1_3")
+
+[node name="UIManager" type="Node" parent="."]
+script = ExtResource("1_4")
+
+[node name="AudioManager" type="Node" parent="."]
+script = ExtResource("1_5")
+
+[node name="CutsceneManager" type="Node" parent="."]
+script = ExtResource("1_6")
+
+[node name="EncounterManager" type="Node" parent="."]
+script = ExtResource("1_7")

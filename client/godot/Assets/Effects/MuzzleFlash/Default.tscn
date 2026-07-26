@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid://uid_particle_muzzle_flash]
+
+[ext_resource type="Texture2D" path="res://Assets/Particles/muzzle_flash.png" id=1_tex]
+
+[node name="MuzzleFlash" type="GpuParticles3D" parent="."]
+emitting = false
+amount = 8
+lifetime = 0.05
+one_shot = true
+pre_process_time = 0.0
+explosiveness = 1.0
+randomness_ratio = 0.5
+speed_scale = 20.0
+speed_scale_curve = ExtResource("muzzle_speed_curve")
+spread = 15.0
+flatness = 0.5
+direction = Vector3(0, 0, -1)
+gravity = Vector3(0, 0, 0)
+initial_velocity = Vector3(0, 0, 0)
+angular_velocity = 0.0
+angular_velocity_random = 360.0
+linear_accel = Vector3(0, -5, 0)
+dampening = 0.5
+angle = 0.0
+scale = 0.8
+scale_curve = ExtResource("muzzle_scale_curve")
+color = Color(1, 0.7, 0.2, 1)
+color_ramp = ExtResource("muzzle_color_ramp")
+animation_speed = 0.0
+animation_loop = false
+draw_order = 0
+frame_count = 4
+frame_rate = 30.0
+frame_offset = 0.0
+fixed_fps = 0
+fractional_delta = false
+collision_enabled = false
+local_coords = true
+particle_flag_disable_z = false
+particle_flag_rotate_y = false
+particle_flag_rotate_z = true
+particle_flag_disable_damping = false
+texture = ExtResource("1_tex")

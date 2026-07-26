@@ -1,0 +1,11 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_optic_acog]
+
+[resource]
+attachment_id = "optic_acog"
+display_name = "ACOG 4x"
+attachment_slot = 0
+compatible_categories = [2, 4, 5]
+description = "4x magnification for medium range. Slower ADS."
+ads_speed_multiplier = 1.3
+ads_spread_multiplier = 0.7
+range_multiplier = 1.2

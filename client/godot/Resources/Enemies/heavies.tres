@@ -1,0 +1,59 @@
+[gd_resource type="EnemyData" load_steps=1 format=3 uid://uid_enemy_heavy]
+
+[resource]
+enemy_id = "heavy_gunner"
+display_name = "Dawn Heavy Gunner"
+type = 1
+health = 300
+armor = 150
+move_speed = 2.0
+run_speed = 3.5
+turn_speed = 3.0
+weapon_id = "lmg_m249"
+accuracy = 0.6
+reaction_time = 0.5
+engagement_range = 50.0
+preferred_range = 20.0
+burst_duration = 4.0
+burst_cooldown = 3.0
+default_behavior = 1
+detection_range = 25.0
+hearing_range = 15.0
+fov = 90.0
+can_flank = false
+can_suppress = true
+can_use_cover = true
+grenade_chance = 0.1
+grenade_cooldown = 18.0
+xp_reward = 150
+coin_reward = 30
+loot_table = ["ammo_762", "coin_medium", "armor_plate"]
+
+[resource]
+enemy_id = "juggernaut"
+display_name = "Dawn Juggernaut"
+type = 1
+health = 800
+armor = 400
+move_speed = 1.5
+run_speed = 2.5
+turn_speed = 2.0
+weapon_id = "lmg_m249"
+accuracy = 0.5
+reaction_time = 0.8
+engagement_range = 40.0
+preferred_range = 15.0
+burst_duration = 5.0
+burst_cooldown = 4.0
+default_behavior = 1
+detection_range = 30.0
+hearing_range = 20.0
+fov = 80.0
+can_flank = false
+can_suppress = true
+can_use_cover = false
+grenade_chance = 0.15
+grenade_cooldown = 15.0
+xp_reward = 500
+coin_reward = 100
+loot_table = ["heavy_ammo", "coin_large", "armor_plate", "juggernaut_core"]

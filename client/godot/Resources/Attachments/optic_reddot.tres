@@ -1,0 +1,10 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_optic_reddot]
+
+[resource]
+attachment_id = "optic_reddot"
+display_name = "Red Dot Sight"
+attachment_slot = 0
+compatible_categories = [0, 1, 2, 3, 5]
+description = "Reflex sight for fast target acquisition. Unmagnified."
+ads_speed_multiplier = 0.9
+hip_spread_multiplier = 0.95

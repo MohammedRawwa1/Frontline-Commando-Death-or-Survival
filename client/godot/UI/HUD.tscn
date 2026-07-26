@@ -1,0 +1,279 @@
+[gd_scene load_steps=15 format=3 uid://uidhqb2x5dj2fk]
+
+[ext_resource path="res://Autoload/UIManager.cs" type="Script" id=1]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_normal"]
+bg_color = Color(0.12, 0.12, 0.15, 0.9)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.2, 0.2, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_hover"]
+bg_color = Color(0.18, 0.18, 0.22, 0.95)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.4, 0.4, 0.5, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_button_pressed"]
+bg_color = Color(0.25, 0.25, 0.3, 1)
+border_width_bottom = 2
+border_width_top = 2
+border_width_left = 2
+border_width_right = 2
+border_color = Color(0.6, 0.5, 0.1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_panel_bg"]
+bg_color = Color(0.05, 0.05, 0.07, 0.85)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.15, 0.15, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_bg"]
+bg_color = Color(0, 0, 0, 0.6)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hud_element"]
+bg_color = Color(0.08, 0.08, 0.1, 0.7)
+border_width_bottom = 1
+border_width_top = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.2, 0.2, 0.25, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[node name="HUD" type="Control" layout_mode=3 anchors_preset=15]
+
+[node name="TopLeft" type="VBoxContainer" parent="HUD" layout_mode=3 anchor_left=0.02 anchor_top=0.02 anchor_right=0.3 anchor_bottom=0.2 name="%TopLeft"]
+theme_override_constants = { "separation": 5 }
+
+[node name="MissionInfo" type="PanelContainer" parent="HUD/TopLeft" name="%MissionInfo"]
+theme_override_styles = { "panel": SubResource("StyleBoxFlat_hud_element") }
+
+[node name="MissionContainer" type="VBoxContainer" parent="HUD/TopLeft/MissionInfo" layout_mode=3 anchors_preset=15 margin_left=12 margin_top=8 margin_right=12 margin_bottom=8]
+theme_override_constants = { "separation": 2 }
+
+[node name="MissionTitle" type="Label" parent="HUD/TopLeft/MissionInfo/MissionContainer" name="%MissionTitle"]
+text = "MISSION: COLD OPEN"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="MissionDescription" type="Label" parent="HUD/TopLeft/MissionInfo/MissionContainer" name="%MissionDescription"]
+text = "Secure the area and establish comms."
+theme_override_font_sizes = { "font_size": 13 }
+theme_override_colors = { "font_color": Color(0.8, 0.8, 0.85, 1) }
+autowrap_mode = 2
+
+[node name="TimerBar" type="ProgressBar" parent="HUD/TopLeft/MissionInfo/MissionContainer" name="%TimerBar"]
+custom_minimum_size = Vector2(0, 4)
+min_value = 0
+max_value = 60
+value = 60
+visible = false
+
+[node name="PlayerInfo" type="PanelContainer" parent="HUD/TopLeft" name="%PlayerInfo"]
+theme_override_styles = { "panel": SubResource("StyleBoxFlat_hud_element") }
+
+[node name="PlayerContainer" type="HBoxContainer" parent="HUD/TopLeft/PlayerInfo" layout_mode=3 anchors_preset=15 margin_left=12 margin_top=8 margin_right=12 margin_bottom=8]
+theme_override_constants = { "separation": 15 }
+
+[node name="LevelContainer" type="VBoxContainer" parent="HUD/TopLeft/PlayerInfo/PlayerContainer"]
+theme_override_constants = { "separation": 2 }
+
+[node name="LevelLabel" type="Label" parent="HUD/TopLeft/PlayerInfo/PlayerContainer/LevelContainer" name="%Level"]
+text = "LVL 1"
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="XPBar" type="ProgressBar" parent="HUD/TopLeft/PlayerInfo/PlayerContainer/LevelContainer" name="%XPBar"]
+custom_minimum_size = Vector2(120, 4)
+min_value = 0
+max_value = 1000
+value = 0
+
+[node name="CurrencyContainer" type="VBoxContainer" parent="HUD/TopLeft/PlayerInfo/PlayerContainer"]
+theme_override_constants = { "separation": 3 }
+
+[node name="CoinsLabel" type="Label" parent="HUD/TopLeft/PlayerInfo/PlayerContainer/CurrencyContainer" name="%Coins"]
+text = "1,250 WAR-CN"
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(1, 0.7, 0.1, 1) }
+
+[node name="DiamondsLabel" type="Label" parent="HUD/TopLeft/PlayerInfo/PlayerContainer/CurrencyContainer" name="%Diamonds"]
+text = "50 WAR-$$"
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 1, 1) }
+
+[node name="TopRight" type="VBoxContainer" parent="HUD" layout_mode=3 anchor_left=0.7 anchor_top=0.02 anchor_right=0.98 anchor_bottom=0.15 name="%TopRight"]
+theme_override_constants = { "separation": 5 }
+
+[node name="KillFeed" type="PanelContainer" parent="HUD/TopRight" name="%KillFeed"]
+theme_override_styles = { "panel": SubResource("StyleBoxFlat_hud_element") }
+
+[node name="FeedContainer" type="VBoxContainer" parent="HUD/TopRight/KillFeed" layout_mode=3 anchors_preset=15 margin_left=12 margin_top=8 margin_right=12 margin_bottom=8 name="%FeedContainer"]
+theme_override_constants = { "separation": 3 }
+
+[node name="BottomLeft" type="HBoxContainer" parent="HUD" layout_mode=3 anchor_left=0.02 anchor_top=0.85 anchor_right=0.4 anchor_bottom=0.98 name="%BottomLeft"]
+theme_override_constants = { "separation": 10 }
+
+[node name="HealthArmor" type="PanelContainer" parent="HUD/BottomLeft" name="%HealthArmor"]
+theme_override_styles = { "panel": SubResource("StyleBoxFlat_hud_bg") }
+
+[node name="HealthContainer" type="VBoxContainer" parent="HUD/BottomLeft/HealthArmor" layout_mode=3 anchors_preset=15 margin_left=15 margin_top=10 margin_right=15 margin_bottom=10]
+theme_override_constants = { "separation": 5 }
+
+[node name="HealthBar" type="ProgressBar" parent="HUD/BottomLeft/HealthArmor/HealthContainer" name="%HealthBar"]
+custom_minimum_size = Vector2(180, 12)
+min_value = 0
+max_value = 100
+value = 100
+theme_override_colors = { "font_color": Color(0.2, 0.8, 0.2, 1) }
+theme_override_styles = {
+"background": SubResource("StyleBoxFlat_health_bg"),
+"fill": SubResource("StyleBoxFlat_health_fill")
+}
+
+[node name="ArmorBar" type="ProgressBar" parent="HUD/BottomLeft/HealthArmor/HealthContainer" name="%ArmorBar"]
+custom_minimum_size = Vector2(180, 8)
+min_value = 0
+max_value = 100
+value = 0
+visible = false
+theme_override_colors = { "font_color": Color(0.2, 0.6, 1, 1) }
+theme_override_styles = {
+"background": SubResource("StyleBoxFlat_armor_bg"),
+"fill": SubResource("StyleBoxFlat_armor_fill")
+}
+
+[node name="AmmoContainer" type="VBoxContainer" parent="HUD/BottomLeft" layout_mode=3 anchor_left=0.22 anchor_top=0.85 anchor_right=0.4 anchor_bottom=0.98]
+theme_override_constants = { "separation": 2 }
+
+[node name="AmmoDisplay" type="Label" parent="HUD/BottomLeft/AmmoContainer" name="%AmmoDisplay"]
+text = "30 / 90"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 32 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="WeaponName" type="Label" parent="HUD/BottomLeft/AmmoContainer" name="%WeaponName"]
+text = "M4A1"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.8, 0.8, 0.85, 1) }
+
+[node name="FireMode" type="Label" parent="HUD/BottomLeft/AmmoContainer" name="%FireMode"]
+text = "AUTO"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 12 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+
+[node name="BottomRight" type="VBoxContainer" parent="HUD" layout_mode=3 anchor_left=0.6 anchor_top=0.8 anchor_right=0.98 anchor_bottom=0.98 name="%BottomRight"]
+theme_override_constants = { "separation": 5 }
+
+[node name="Grenades" type="PanelContainer" parent="HUD/BottomRight" name="%Grenades"]
+theme_override_styles = { "panel": SubResource("StyleBoxFlat_hud_element") }
+
+[node name="GrenadeContainer" type="HBoxContainer" parent="HUD/BottomRight/Grenades" layout_mode=3 anchors_preset=15 margin_left=12 margin_top=8 margin_right=12 margin_bottom=8]
+theme_override_constants = { "separation": 10 }
+
+[node name="LethalIcon" type="TextureRect" parent="HUD/BottomRight/Grenades/GrenadeContainer" name="%Lethal"]
+custom_minimum_size = Vector2(40, 40)
+stretch_mode = 2
+
+[node name="LethalCount" type="Label" parent="HUD/BottomRight/Grenades/GrenadeContainer"]
+text = "2"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="TacticalIcon" type="TextureRect" parent="HUD/BottomRight/Grenades/GrenadeContainer" name="%Tactical"]
+custom_minimum_size = Vector2(40, 40)
+stretch_mode = 2
+
+[node name="TacticalCount" type="Label" parent="HUD/BottomRight/Grenades/GrenadeContainer"]
+text = "2"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="Center" type="Control" parent="HUD" layout_mode=3 anchor_left=0.5 anchor_top=0.5 anchor_right=0.5 anchor_bottom=0.5 name="%Center"]
+
+[node name="Crosshair" type="TextureRect" parent="HUD/Center" name="%Crosshair"]
+custom_minimum_size = Vector2(48, 48)
+stretch_mode = 2
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -24
+offset_top = -24
+offset_right = 24
+offset_bottom = 24
+
+[node name="HitMarker" type="TextureRect" parent="HUD/Center" name="%HitMarker"]
+custom_minimum_size = Vector2(32, 32)
+stretch_mode = 2
+visible = false
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -16
+offset_top = -16
+offset_right = 16
+offset_bottom = 16
+
+[node name="Notifications" type="VBoxContainer" parent="HUD" layout_mode=3 anchor_left=0.35 anchor_top=0.15 anchor_right=0.65 anchor_bottom=0.3 name="%Notifications"]
+theme_override_constants = { "separation": 8 }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_bg"]
+bg_color = Color(0.3, 0.05, 0.05, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_health_fill"]
+bg_color = Color(0.2, 0.8, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_armor_bg"]
+bg_color = Color(0.05, 0.1, 0.3, 0.8)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_armor_fill"]
+bg_color = Color(0.2, 0.6, 1, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4

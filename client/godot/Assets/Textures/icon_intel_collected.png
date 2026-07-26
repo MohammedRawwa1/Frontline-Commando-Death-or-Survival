@@ -1,0 +1,8 @@
+[gd_resource type="Texture2D" load_steps=1 format=3 uid://uid_placeholder_ui]
+
+[resource]
+data = PackedByteArray(255, 217, 26, 255)
+width = 32
+height = 32
+format = 3
+mipmaps = false

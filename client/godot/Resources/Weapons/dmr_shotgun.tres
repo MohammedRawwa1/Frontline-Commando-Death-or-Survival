@@ -1,0 +1,179 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_m60]
+
+[resource]
+weapon_id = "lmg_m60"
+display_name = "M60E4"
+category = 6
+description = "Classic GPMG. 7.62mm belt-fed. Heavy, loud, reliable."
+damage = 40
+headshot_multiplier = 1.8
+fire_rate = 550.0
+range = 120.0
+magazine_size = 100
+reload_time = 5.0
+reload_time_empty = 6.0
+ammo_type = 3
+max_reserve_ammo = 200
+fire_mode = 1
+recoil_vertical = 0.65
+recoil_horizontal = 0.3
+recoil_recovery = 5.0
+recoil_kick = 0.35
+hip_spread = 4.5
+ads_spread = 0.35
+spread_increase = 0.7
+spread_decrease = 2.5
+max_spread = 14.0
+ads_speed_multiplier = 0.55
+sprint_to_fire_time = 0.4
+equip_time = 0.8
+compatible_optics = ["optic_reddot", "optic_holo", "optic_acog"]
+compatible_barrels = ["barrel_heavy", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_bipod"]
+compatible_magazines = ["mag_drum"]
+compatible_perks = ["perk_quickdraw"]
+compatible_ammunition = ["ammo_ap", "ammo_tracer", "ammo_incendiary"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_origin12]
+
+[resource]
+weapon_id = "shotgun_auto_origin"
+display_name = "Origin-12"
+category = 3
+description = "Mag-fed semi-auto shotgun. Fast reloads, drum mag option. Brutal CQB."
+damage = 16
+headshot_multiplier = 1.7
+fire_rate = 200.0
+range = 30.0
+magazine_size = 8
+reload_time = 1.5
+reload_time_empty = 2.0
+ammo_type = 6
+max_reserve_ammo = 40
+fire_mode = 0
+recoil_vertical = 1.2
+recoil_horizontal = 0.4
+recoil_recovery = 6.0
+recoil_kick = 0.6
+hip_spread = 4.0
+ads_spread = 2.0
+spread_increase = 0.0
+spread_decrease = 8.0
+max_spread = 8.0
+ads_speed_multiplier = 0.4
+sprint_to_fire_time = 0.2
+equip_time = 0.5
+compatible_optics = ["optic_reddot", "optic_holo"]
+compatible_barrels = ["barrel_choke", "barrel_long"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_slug", "ammo_dragon", "ammo_flechette"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_aa12]
+
+[resource]
+weapon_id = "shotgun_aa12"
+display_name = "AA-12"
+category = 3
+description = "Full-auto shotgun. 20-round drum. Uncontrollable, unforgettable."
+damage = 14
+headshot_multiplier = 1.6
+fire_rate = 300.0
+range = 25.0
+magazine_size = 20
+reload_time = 2.0
+reload_time_empty = 2.5
+ammo_type = 6
+max_reserve_ammo = 60
+fire_mode = 1
+recoil_vertical = 1.0
+recoil_horizontal = 0.35
+recoil_recovery = 7.0
+recoil_kick = 0.5
+hip_spread = 3.5
+ads_spread = 1.8
+spread_increase = 0.5
+spread_decrease = 6.0
+max_spread = 10.0
+ads_speed_multiplier = 0.45
+sprint_to_fire_time = 0.25
+equip_time = 0.6
+compatible_optics = ["optic_reddot"]
+compatible_barrels = ["barrel_choke", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_laser", "underbarrel_grip"]
+compatible_magazines = ["mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_slug", "ammo_dragon", "ammo_flechette"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_dmr_svds]
+
+[resource]
+weapon_id = "dmr_svds"
+display_name = "SVD Dragunov"
+category = 5
+description = "Semi-auto DMR. 7.62x54mmR. Fast follow-ups, decent precision."
+damage = 55
+headshot_multiplier = 2.3
+fire_rate = 150.0
+range = 180.0
+magazine_size = 10
+reload_time = 2.8
+reload_time_empty = 3.5
+ammo_type = 3
+max_reserve_ammo = 40
+fire_mode = 0
+recoil_vertical = 0.8
+recoil_horizontal = 0.15
+recoil_recovery = 7.0
+recoil_kick = 0.45
+hip_spread = 3.0
+ads_spread = 0.08
+spread_increase = 0.0
+spread_decrease = 3.0
+max_spread = 5.0
+ads_speed_multiplier = 0.42
+sprint_to_fire_time = 0.25
+equip_time = 0.55
+compatible_optics = ["optic_acog", "optic_sniper"]
+compatible_barrels = ["barrel_suppressor", "barrel_long"]
+compatible_underbarrels = ["underbarrel_bipod"]
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_quickdraw", "perk_steady"]
+compatible_ammunition = ["ammo_ap", "ammo_subsonic", "ammo_explosive"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_mk14]
+
+[resource]
+weapon_id = "dmr_mk14"
+display_name = "MK14 EBR"
+category = 5
+description = "Enhanced Battle Rifle. 7.62mm semi-auto. Precision meets volume."
+damage = 52
+headshot_multiplier = 2.2
+fire_rate = 200.0
+range = 160.0
+magazine_size = 20
+reload_time = 2.5
+reload_time_empty = 3.2
+ammo_type = 3
+max_reserve_ammo = 60
+fire_mode = 0
+recoil_vertical = 0.7
+recoil_horizontal = 0.18
+recoil_recovery = 8.0
+recoil_kick = 0.4
+hip_spread = 2.8
+ads_spread = 0.1
+spread_increase = 0.4
+spread_decrease = 4.0
+max_spread = 6.0
+ads_speed_multiplier = 0.4
+sprint_to_fire_time = 0.22
+equip_time = 0.5
+compatible_optics = ["optic_acog", "optic_sniper", "optic_magnifier"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator", "barrel_long"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_bipod"]
+compatible_magazines = ["mag_extended", "mag_fast"]
+compatible_perks = ["perk_quickdraw", "perk_steady"]
+compatible_ammunition = ["ammo_ap", "ammo_subsonic", "ammo_tracer"]

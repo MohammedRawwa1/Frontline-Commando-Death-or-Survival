@@ -1,0 +1,363 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_obsidian]
+
+[resource]
+weapon_id = "prem_obsidian"
+display_name = "OBSIDIAN VOID"
+category = 8
+description = "Prototype energy rifle. Void matter rounds pierce reality. Legendary."
+damage = 55
+headshot_multiplier = 2.5
+fire_rate = 600.0
+range = 100.0
+magazine_size = 30
+reload_time = 2.0
+reload_time_empty = 2.5
+ammo_type = 9
+max_reserve_ammo = 90
+fire_mode = 1
+recoil_vertical = 0.25
+recoil_horizontal = 0.08
+recoil_recovery = 15.0
+recoil_kick = 0.15
+hip_spread = 1.0
+ads_spread = 0.05
+spread_increase = 0.2
+spread_decrease = 10.0
+max_spread = 3.0
+ads_speed_multiplier = 0.25
+sprint_to_fire_time = 0.1
+equip_time = 0.3
+compatible_optics = ["optic_holo", "optic_acog", "optic_thermal"]
+compatible_barrels = ["barrel_suppressor", "barrel_heavy"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_bipod"]
+compatible_magazines = ["mag_extended", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_steady"]
+compatible_ammunition = ["ammo_void", "ammo_phase"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_valkyrie]
+
+[resource]
+weapon_id = "prem_valkyrie"
+display_name = "VALKYRIE TWINS"
+category = 8
+description = "Dual-wield burst pistols. Micro-missile payloads. Aerial dominance."
+damage = 40
+headshot_multiplier = 2.3
+fire_rate = 450.0
+range = 80.0
+magazine_size = 20
+reload_time = 1.8
+reload_time_empty = 2.2
+ammo_type = 9
+max_reserve_ammo = 80
+fire_mode = 2
+burst_count = 3
+burst_delay = 0.05
+recoil_vertical = 0.3
+recoil_horizontal = 0.12
+recoil_recovery = 12.0
+recoil_kick = 0.18
+hip_spread = 1.5
+ads_spread = 0.08
+spread_increase = 0.25
+spread_decrease = 8.0
+max_spread = 4.0
+ads_speed_multiplier = 0.28
+sprint_to_fire_time = 0.12
+equip_time = 0.35
+compatible_optics = ["optic_reddot", "optic_holo"]
+compatible_barrels = ["barrel_suppressor"]
+compatible_underbarrels = []
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_micro", "ammo_seeker"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_doombringer]
+
+[resource]
+weapon_id = "prem_doombringer"
+display_name = "DOOMBRINGER"
+category = 8
+description = "Heavy plasma cannon. Charged shots vaporize cover. Slow, unstoppable."
+damage = 120
+headshot_multiplier = 2.0
+fire_rate = 80.0
+range = 120.0
+magazine_size = 5
+reload_time = 3.5
+reload_time_empty = 4.2
+ammo_type = 9
+max_reserve_ammo = 20
+fire_mode = 4
+burst_count = 1
+burst_delay = 0.0
+recoil_vertical = 2.5
+recoil_horizontal = 0.5
+recoil_recovery = 2.0
+recoil_kick = 1.5
+hip_spread = 1.0
+ads_spread = 0.02
+spread_increase = 0.0
+spread_decrease = 1.0
+max_spread = 2.0
+ads_speed_multiplier = 0.6
+sprint_to_fire_time = 0.8
+equip_time = 1.0
+compatible_optics = ["optic_thermal", "optic_sniper"]
+compatible_barrels = ["barrel_heavy"]
+compatible_underbarrels = ["underbarrel_bipod"]
+compatible_magazines = []
+compatible_perks = ["perk_steady"]
+compatible_ammunition = ["ammo_plasma", "ammo_unstable"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_phoenix]
+
+[resource]
+weapon_id = "prem_phoenix"
+display_name = "PHOENIX RISE"
+category = 8
+description = "Incendiary auto-shotgun. Rounds ignite on impact. Burns through everything."
+damage = 22
+headshot_multiplier = 1.8
+fire_rate = 180.0
+range = 35.0
+magazine_size = 12
+reload_time = 2.2
+reload_time_empty = 2.8
+ammo_type = 9
+max_reserve_ammo = 48
+fire_mode = 1
+recoil_vertical = 0.8
+recoil_horizontal = 0.25
+recoil_recovery = 8.0
+recoil_kick = 0.45
+hip_spread = 2.5
+ads_spread = 1.2
+spread_increase = 0.3
+spread_decrease = 5.0
+max_spread = 8.0
+ads_speed_multiplier = 0.35
+sprint_to_fire_time = 0.2
+equip_time = 0.45
+compatible_optics = ["optic_reddot", "optic_holo", "optic_thermal"]
+compatible_barrels = ["barrel_choke", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_laser", "underbarrel_grip"]
+compatible_magazines = ["mag_extended", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_incendiary", "ammo_dragon", "ammo_phoenix"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_nightmare]
+
+[resource]
+weapon_id = "prem_nightmare"
+display_name = "NIGHTMARE"
+category = 8
+description = "Subsonic integral suppressor. Ghost rounds. Silent death."
+damage = 38
+headshot_multiplier = 2.8
+fire_rate = 650.0
+range = 60.0
+magazine_size = 30
+reload_time = 1.8
+reload_time_empty = 2.3
+ammo_type = 9
+max_reserve_ammo = 120
+fire_mode = 1
+recoil_vertical = 0.15
+recoil_horizontal = 0.05
+recoil_recovery = 20.0
+recoil_kick = 0.08
+hip_spread = 0.8
+ads_spread = 0.03
+spread_increase = 0.1
+spread_decrease = 15.0
+max_spread = 2.0
+ads_speed_multiplier = 0.2
+sprint_to_fire_time = 0.08
+equip_time = 0.25
+compatible_optics = ["optic_holo", "optic_thermal", "optic_nightvision"]
+compatible_barrels = ["barrel_suppressor_integral"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast"]
+compatible_perks = ["perk_quickdraw", "perk_stock", "perk_steady"]
+compatible_ammunition = ["ammo_subsonic", "ammo_void", "ammo_phantom"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_grenade_frag]
+
+[resource]
+weapon_id = "grenade_frag"
+display_name = "M67 Frag"
+category = 10
+description = "Standard fragmentation grenade. 5m kill radius. Cook before throw."
+damage = 150
+headshot_multiplier = 1.0
+fire_rate = 10.0
+range = 25.0
+magazine_size = 1
+reload_time = 0.5
+reload_time_empty = 0.5
+ammo_type = 10
+max_reserve_ammo = 2
+fire_mode = 0
+recoil_vertical = 0.0
+recoil_horizontal = 0.0
+recoil_recovery = 0.0
+recoil_kick = 0.0
+hip_spread = 0.0
+ads_spread = 0.0
+spread_increase = 0.0
+spread_decrease = 0.0
+max_spread = 0.0
+ads_speed_multiplier = 1.0
+sprint_to_fire_time = 0.2
+equip_time = 0.3
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_grenade_flash]
+
+[resource]
+weapon_id = "grenade_flash"
+display_name = "M84 Flashbang"
+category = 10
+description = "Non-lethal. Blinds and deafens enemies. 3m radius. Tactical essential."
+damage = 0
+headshot_multiplier = 1.0
+fire_rate = 10.0
+range = 20.0
+magazine_size = 1
+reload_time = 0.5
+reload_time_empty = 0.5
+ammo_type = 10
+max_reserve_ammo = 2
+fire_mode = 0
+recoil_vertical = 0.0
+recoil_horizontal = 0.0
+recoil_recovery = 0.0
+recoil_kick = 0.0
+hip_spread = 0.0
+ads_spread = 0.0
+spread_increase = 0.0
+spread_decrease = 0.0
+max_spread = 0.0
+ads_speed_multiplier = 1.0
+sprint_to_fire_time = 0.15
+equip_time = 0.25
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_grenade_smoke]
+
+[resource]
+weapon_id = "grenade_smoke"
+display_name = "M18 Smoke"
+category = 10
+description = "Screening smoke. 15m radius, 25s duration. Conceal movement, blind optics."
+damage = 0
+headshot_multiplier = 1.0
+fire_rate = 10.0
+range = 20.0
+magazine_size = 1
+reload_time = 0.5
+reload_time_empty = 0.5
+ammo_type = 10
+max_reserve_ammo = 2
+fire_mode = 0
+recoil_vertical = 0.0
+recoil_horizontal = 0.0
+recoil_recovery = 0.0
+recoil_kick = 0.0
+hip_spread = 0.0
+ads_spread = 0.0
+spread_increase = 0.0
+spread_decrease = 0.0
+max_spread = 0.0
+ads_speed_multiplier = 1.0
+sprint_to_fire_time = 0.15
+equip_time = 0.25
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_melee]
+
+[resource]
+weapon_id = "melee_combat"
+display_name = "Combat Knife"
+category = 11
+description = "Tanto blade. Silent takedowns. Last resort when ammo runs dry."
+damage = 80
+headshot_multiplier = 3.0
+fire_rate = 120.0
+range = 2.5
+magazine_size = 1
+reload_time = 0.0
+reload_time_empty = 0.0
+ammo_type = 10
+max_reserve_ammo = 1
+fire_mode = 0
+recoil_vertical = 0.0
+recoil_horizontal = 0.0
+recoil_recovery = 0.0
+recoil_kick = 0.0
+hip_spread = 0.0
+ads_spread = 0.0
+spread_increase = 0.0
+spread_decrease = 0.0
+max_spread = 0.0
+ads_speed_multiplier = 1.0
+sprint_to_fire_time = 0.05
+equip_time = 0.15
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_c4]
+
+[resource]
+weapon_id = "deployable_c4"
+display_name = "C4 Charge"
+category = 12
+description = "Remote detonated plastic explosive. Stick anywhere. Big boom."
+damage = 300
+headshot_multiplier = 1.0
+fire_rate = 5.0
+range = 2.0
+magazine_size = 1
+reload_time = 1.0
+reload_time_empty = 1.0
+ammo_type = 10
+max_reserve_ammo = 2
+fire_mode = 0
+recoil_vertical = 0.0
+recoil_horizontal = 0.0
+recoil_recovery = 0.0
+recoil_kick = 0.0
+hip_spread = 0.0
+ads_spread = 0.0
+spread_increase = 0.0
+spread_decrease = 0.0
+max_spread = 0.0
+ads_speed_multiplier = 1.0
+sprint_to_fire_time = 0.3
+equip_time = 0.5
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []

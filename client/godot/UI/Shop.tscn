@@ -1,0 +1,152 @@
+[gd_scene load_steps=4 format=3 uid://uid_shop]
+
+[node name="Shop" type="Control" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="TextureRect" parent="Shop"]
+anchors_preset = 15
+texture = ExtResource("ui_shop_bg")
+modulate = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="MainContainer" type="HBoxContainer" parent="Shop"]
+anchors_preset = 15
+offset_left = 40
+offset_top = 80
+offset_right = -40
+offset_bottom = -80
+separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="Shop/MainContainer"]
+custom_minimum_size = Vector2(300, 0)
+size_flags_horizontal = 3
+
+[node name="CurrencyBar" type="HBoxContainer" parent="Shop/MainContainer/LeftPanel"]
+separation = 30
+alignment = 2
+
+[node name="CoinsDisplay" type="HBoxContainer" parent="Shop/MainContainer/LeftPanel/CurrencyBar"]
+separation = 8
+
+[node name="CoinsIcon" type="TextureRect" parent="Shop/MainContainer/LeftPanel/CurrencyBar/CoinsDisplay"]
+custom_minimum_size = Vector2(24, 24)
+texture = ExtResource("icon_coins")
+
+[node name="CoinsValue" type="Label" parent="Shop/MainContainer/LeftPanel/CurrencyBar/CoinsDisplay" name="%CoinsValue"]
+text = "0"
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="DiamondsDisplay" type="HBoxContainer" parent="Shop/MainContainer/LeftPanel/CurrencyBar"]
+separation = 8
+
+[node name="DiamondsIcon" type="TextureRect" parent="Shop/MainContainer/LeftPanel/CurrencyBar/DiamondsDisplay"]
+custom_minimum_size = Vector2(24, 24)
+texture = ExtResource("icon_diamonds")
+
+[node name="DiamondsValue" type="Label" parent="Shop/MainContainer/LeftPanel/CurrencyBar/DiamondsDisplay" name="%DiamondsValue"]
+text = "0"
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 1, 1) }
+
+[node name="CategoryTabs" type="TabContainer" parent="Shop/MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 40)
+tab_count = 9
+
+[node name="ItemsList" type="ItemList" parent="Shop/MainContainer/LeftPanel" name="%ItemsList"]
+custom_minimum_size = Vector2(0, 400)
+size_flags_vertical = 3
+select_mode = 1
+
+[node name="CenterPanel" type="VBoxContainer" parent="Shop/MainContainer"]
+custom_minimum_size = Vector2(450, 0)
+size_flags_horizontal = 3
+
+[node name="ItemPreview" type="PanelContainer" parent="Shop/MainContainer/CenterPanel"]
+custom_minimum_size = Vector2(0, 350)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ItemViewport" type="ViewportContainer" parent="Shop/MainContainer/CenterPanel/ItemPreview" name="%ItemViewport"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ItemDetails" type="PanelContainer" parent="Shop/MainContainer/CenterPanel"]
+custom_minimum_size = Vector2(0, 150)
+
+[node name="ItemName" type="Label" parent="Shop/MainContainer/CenterPanel/ItemDetails" name="%ItemName"]
+text = "SELECT AN ITEM"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="ItemDescription" type="Label" parent="Shop/MainContainer/CenterPanel/ItemDetails" name="%ItemDescription"]
+text = ""
+custom_minimum_size = Vector2(0, 80)
+size_flags_vertical = 3
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.8, 0.8, 0.85, 1) }
+autowrap_mode = 2
+
+[node name="ItemStats" type="Label" parent="Shop/MainContainer/CenterPanel/ItemDetails" name="%ItemStats"]
+text = ""
+theme_override_font_sizes = { "font_size": 13 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+
+[node name="RightPanel" type="VBoxContainer" parent="Shop/MainContainer"]
+custom_minimum_size = Vector2(300, 0)
+size_flags_horizontal = 3
+
+[node name="PurchasePanel" type="PanelContainer" parent="Shop/MainContainer/RightPanel"]
+custom_minimum_size = Vector2(0, 200)
+
+[node name="PurchaseTitle" type="Label" parent="Shop/MainContainer/RightPanel/PurchasePanel"]
+text = "PURCHASE OPTIONS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="PriceCoins" type="Button" parent="Shop/MainContainer/RightPanel/PurchasePanel" name="%PriceCoins"]
+text = "BUY FOR 0 COINS"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="PriceDiamonds" type="Button" parent="Shop/MainContainer/RightPanel/PurchasePanel" name="%PriceDiamonds"]
+text = "BUY FOR 0 DIAMONDS"
+custom_minimum_size = Vector2(0, 50)
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 1, 1) }
+
+[node name="BundleSection" type="VBoxContainer" parent="Shop/MainContainer/RightPanel"]
+size_flags_vertical = 3
+separation = 10
+
+[node name="BundlesTitle" type="Label" parent="Shop/MainContainer/RightPanel/BundleSection"]
+text = "BUNDLES"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="BundlesList" type="ItemList" parent="Shop/MainContainer/RightPanel/BundleSection" name="%BundlesList"]
+custom_minimum_size = Vector2(0, 200)
+size_flags_vertical = 3
+select_mode = 1
+
+[node name="DailyDeals" type="PanelContainer" parent="Shop/MainContainer/RightPanel"]
+custom_minimum_size = Vector2(0, 150)
+
+[node name="DailyTitle" type="Label" parent="Shop/MainContainer/RightPanel/DailyDeals"]
+text = "DAILY DEALS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="DailyTimer" type="Label" parent="Shop/MainContainer/RightPanel/DailyDeals" name="%DailyTimer"]
+text = "REFRESHES IN: 23:45:12"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(1, 0.6, 0.2, 1) }
+
+[node name="DailyItems" type="ItemList" parent="Shop/MainContainer/RightPanel/DailyDeals" name="%DailyItems"]
+custom_minimum_size = Vector2(0, 100)
+select_mode = 1

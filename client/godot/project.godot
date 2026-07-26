@@ -1,0 +1,81 @@
+; Engine configuration for Frontline Commando - Death or Survival
+; Godot 4.3+ C# project
+
+[application]
+config/name="Frontline Commando: Death or Survival"
+config/icon="res://Assets/Textures/icon.png"
+config/description="A tactical FPS campaign with deep progression"
+run/main_scene="res://UI/MainMenu.tscn"
+
+[display]
+window/size/viewport_width=1280
+window/size/viewport_height=720
+window/size/resizable=true
+window/size/fullscreen_mode=2
+window/stretch/mode=2
+window/stretch/aspect=1
+rendering/quality/filters/anisotropic_filter_level=8
+rendering/environment/defaults/default_clear_color=Color(0.05, 0.05, 0.07, 1)
+
+[input]
+move_forward = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 26}], "gamepad_axis": {"axis": "LeftY", "deadzone": 0.2} }
+move_backward = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 22}], "gamepad_axis": {"axis": "LeftY", "deadzone": 0.2, "inverted": true} }
+move_left = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 4}], "gamepad_axis": {"axis": "LeftX", "deadzone": 0.2} }
+move_right = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 7}], "gamepad_axis": {"axis": "LeftX", "deadzone": 0.2, "inverted": true} }
+jump = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 44}], "gamepad_button": {"button": "A"} }
+crouch = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 41}], "gamepad_button": {"button": "B"} }
+sprint = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 42, "shift": true}] }
+aim = { "deadzone": 0.5, "events": [{"type": "MouseButton", "button_index": 2}], "gamepad_axis": {"axis": "RightTrigger", "deadzone": 0.2} }
+fire = { "deadzone": 0.5, "events": [{"type": "MouseButton", "button_index": 1}], "gamepad_axis": {"axis": "RightTrigger", "deadzone": 0.2} }
+reload = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 21}] }
+next_weapon = { "deadzone": 0.5, "events": [{"type": "MouseButton", "button_index": 9}] }
+prev_weapon = { "deadzone": 0.5, "events": [{"type": "MouseButton", "button_index": 8}] }
+interact = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 26}], "gamepad_button": {"button": "X"} }
+pause = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 41}], "gamepad_button": {"button": "Start"} }
+lean_left = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 24}] }
+lean_right = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 25}] }
+prone = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 52}] }
+melee = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 47}], "gamepad_button": {"button": "R3"} }
+grenade = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 19}], "gamepad_button": {"button": "L1"} }
+inspect = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 33}] }
+screenshot = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 44, "shift": true}] }
+skip_cutscene = { "deadzone": 0.5, "events": [{"type": "Key", "keycode": 44}] }
+
+[rendering]
+rendering_method=3
+rendering/quality/shadows/quality=3
+rendering/quality/shadows/atlas_size=4096
+rendering/quality/ssao/enabled=true
+rendering/quality/bloom/enabled=true
+rendering/quality/reflections/enabled=true
+rendering/quality/depth_prepass/enabled=true
+rendering/environment/defaults/default_clear_color=Color(0.05, 0.05, 0.07, 1)
+rendering/camera/attributes/physical_camera=true
+rendering/lights_and_shadows/use_contact_shadows=true
+rendering/lights_and_shadows/use_shadow_denoiser=true
+rendering/rendering_device/sync_to_vblank=true
+
+[physics]
+common/physics_ticks_per_second=60
+3d/physics_engine="GodotPhysics3D"
+
+[autoload]
+GameManager="res://Autoload/GameManager.cs"
+NetworkManager="res://Autoload/NetworkManager.cs"
+CampaignManager="res://Autoload/CampaignManager.cs"
+PlayerData="res://Autoload/PlayerData.cs"
+UIManager="res://Autoload/UIManager.cs"
+AudioManager="res://Autoload/AudioManager.cs"
+CutsceneManager="res://Autoload/CutsceneManager.cs"
+EncounterManager="res://Autoload/EncounterManager.cs"
+
+[dotnet]
+build/assembly_name="FrontlineCommando"
+build/target_framework="net8.0"
+
+[editor]
+editor/main_run_args=""
+
+[network]
+network/api_url="http://localhost:8080"
+network/ws_url="ws://localhost:8080/ws"

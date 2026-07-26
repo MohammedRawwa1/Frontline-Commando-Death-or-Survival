@@ -1,0 +1,59 @@
+[gd_resource type="EnemyData" load_steps=1 format=3 uid://uid_enemy_commander]
+
+[resource]
+enemy_id = "commander"
+display_name = "Dawn Commander"
+type = 3
+health = 200
+armor = 100
+move_speed = 3.0
+run_speed = 6.0
+turn_speed = 5.0
+weapon_id = "ar_hk416"
+accuracy = 0.75
+reaction_time = 0.35
+engagement_range = 50.0
+preferred_range = 20.0
+burst_duration = 2.0
+burst_cooldown = 2.0
+default_behavior = 0
+detection_range = 40.0
+hearing_range = 25.0
+fov = 120.0
+can_flank = true
+can_suppress = true
+can_use_cover = true
+grenade_chance = 0.2
+grenade_cooldown = 12.0
+xp_reward = 200
+coin_reward = 50
+loot_table = ["ammo_556", "coin_medium", "keycard", "intel_drive"]
+
+[resource]
+enemy_id = "commander_elite"
+display_name = "First Light Overseer"
+type = 3
+health = 300
+armor = 200
+move_speed = 3.5
+run_speed = 7.0
+turn_speed = 6.0
+weapon_id = "prem_obsidian"
+accuracy = 0.85
+reaction_time = 0.25
+engagement_range = 60.0
+preferred_range = 25.0
+burst_duration = 2.5
+burst_cooldown = 1.5
+default_behavior = 0
+detection_range = 50.0
+hearing_range = 30.0
+fov = 130.0
+can_flank = true
+can_suppress = true
+can_use_cover = true
+grenade_chance = 0.25
+grenade_cooldown = 10.0
+xp_reward = 500
+coin_reward = 150
+loot_table = ["premium_ammo", "coin_large", "keycard_fl", "artifact_fragment"]

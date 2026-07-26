@@ -1,0 +1,10 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_optic_holo]
+
+[resource]
+attachment_id = "optic_holo"
+display_name = "Holographic Sight"
+attachment_slot = 0
+compatible_categories = [1, 2, 3]
+description = "Holographic reticle with 1x magnification. Clear sight picture."
+ads_speed_multiplier = 0.85
+ads_spread_multiplier = 0.9

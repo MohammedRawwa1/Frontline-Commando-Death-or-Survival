@@ -1,0 +1,21 @@
+[gd_resource type="EncounterPreset" load_steps=1 format=3 uid://uid_encounter_outpost]
+
+[resource]
+preset_id = "commander_outpost"
+display_name = "Commander Outpost"
+description = "Fortified position with commander. Heavy resistance."
+spawns = [
+EnemySpawn { enemy_id = "grunt_assault", count = 4, behavior = 1, position = Vector3(-15, 0, 20), spawn_delay = 0.0, wave_index = 0 },
+EnemySpawn { enemy_id = "heavy_gunner", count = 1, behavior = 1, position = Vector3(0, 0, 30), spawn_delay = 0.0, wave_index = 0 },
+EnemySpawn { enemy_id = "sniper", count = 1, behavior = 1, position = Vector3(25, 3, 40), spawn_delay = 0.0, wave_index = 0 },
+EnemySpawn { enemy_id = "commander", count = 1, behavior = 0, position = Vector3(0, 0, 50), spawn_delay = 0.0, wave_index = 1, is_boss = true }
+]
+waves = [
+WaveData { wave_number = 0, spawns = [], delay_before_wave = 0.0, wave_announcement = "OUTPOST ALERT - OUTER PERIMETER BREACHED", is_boss_wave = false },
+WaveData { wave_number = 1, spawns = [ EnemySpawn { enemy_id = "commander_elite", count = 1, behavior = 0, position = Vector3(0, 0, 50), spawn_delay = 0.0, wave_index = 1, is_boss = true } ], delay_before_wave = 15.0, wave_announcement = "COMMANDER ENGAGED - HIGH VALUE TARGET", is_boss_wave = true }
+]
+difficulty_modifiers = { "recruit": { "health": 0.7, "damage": 0.6, "accuracy": 0.5 }, "regular": { "health": 1.0, "damage": 1.0, "accuracy": 0.7 }, "hardened": { "health": 1.3, "damage": 1.2, "accuracy": 0.85 }, "veteran": { "health": 1.6, "damage": 1.5, "accuracy": 0.95 } }
+spawn_points = [ Vector3(-20, 0, 15), Vector3(20, 0, 15), Vector3(-10, 0, 35), Vector3(10, 0, 35), Vector3(-15, 0, 45), Vector3(15, 0, 45) ]
+patrol_points = [ Vector3(-18, 0, 20), Vector3(18, 0, 20), Vector3(-12, 0, 35), Vector3(12, 0, 35) ]
+cover_positions = [ Vector3(-16, 0, 18), Vector3(16, 0, 18), Vector3(-20, 0, 25), Vector3(20, 0, 25), Vector3(-14, 0, 38), Vector3(14, 0, 38), Vector3(-8, 0, 48), Vector3(8, 0, 48) ]
+phase_dialogue = { "sighting": "Outpost ahead. Sandbags, wire, a heavy gunner in the tower. And someone important in the command bunker.", "alarm": "ALARM! ALARM! WE'RE UNDER ATTACK! ALL UNITS TO DEFENSIVE POSITIONS!", "combat": "The commander's directing fire from the bunker. Take him out and the rest will crumble.", "resolved": "Commander's down. Outpost secured. Good work." }

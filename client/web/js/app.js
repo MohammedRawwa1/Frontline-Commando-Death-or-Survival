@@ -255,7 +255,7 @@ async function refreshCrateHistory() {
           btn.disabled = true;
           btn.textContent = "OPENING...";
           try {
-            const result = await api.request("POST", "/crates/open", { json: { crate_id: crateId } });
+            const result = await api.openCrate(crateId);
             if (result?.result) {
               log(`Crate opened: ${result.result.item_id} (${result.result.rarity})${result.result.pity_pull ? ' 🎯 PITY' : ''}`, "ok");
               await crateAnimation.open(result.result, { crateName });
@@ -390,7 +390,7 @@ async function refreshCrateHistory() {
 
 async function refreshShop() {
   try {
-    const data = await api.request("GET", "/shop/items");
+    const data = await api.getShopItems();
     if (!data?.items) return;
     const grid = $("shop-grid");
     grid.innerHTML = "";
@@ -428,18 +428,14 @@ async function refreshShop() {
         try {
           // Detect crate purchases — use /crates/buy endpoint with opening animation
           if (category === "crates" || itemId.startsWith("crate_")) {
-            const result = await api.request("POST", "/crates/buy", {
-              json: { crate_id: itemId },
-            });
+            const result = await api.buyCrate(itemId);
             if (result?.result) {
               log(`Crate opened: ${result.result.item_id} (${result.result.rarity})${result.result.pity_pull ? ' 🎯 PITY' : ''}`, "ok");
               await crateAnimation.open(result.result, { crateName: btn.dataset.itemName || 'Supply Crate' });
               await refreshProfile();
             }
           } else {
-            const result = await api.request("POST", "/shop/buy", {
-              json: { shop_item_id: itemId, currency_type: currency },
-            });
+            const result = await api.buyItem(itemId, currency);
             log(`Purchased ${result.item_name || itemId} for ${result.price_paid} ${currency}`, "ok");
             await refreshProfile();
           }

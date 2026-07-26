@@ -1,0 +1,138 @@
+[gd_scene load_steps=3 format=3 uid://uid_particle_explosion]
+
+[ext_resource type="Texture2D" path="res://Assets/Particles/explosion_smoke.png" id=1_tex]
+[ext_resource type="Texture2D" path="res://Assets/Particles/fire_particle.png" id=2_tex]
+
+[node name="Explosion" type="Node3D" parent="."]
+
+[node name="Fire" type="GpuParticles3D" parent="Explosion"]
+name = "Fire"
+emitting = false
+amount = 30
+lifetime = 0.5
+one_shot = true
+pre_process_time = 0.0
+explosiveness = 1.0
+randomness_ratio = 0.5
+speed_scale = 15.0
+speed_scale_curve = ExtResource("explosion_fire_speed")
+spread = 180.0
+flatness = 0.0
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, 5, 0)
+initial_velocity = Vector3(0, 0, 0)
+angular_velocity = 0.0
+angular_velocity_random = 0.0
+linear_accel = Vector3(0, 0, 0)
+dampening = 0.95
+angle = 0.0
+scale = 1.5
+scale_curve = ExtResource("explosion_fire_scale")
+color = Color(1, 0.5, 0.1, 1)
+color_ramp = ExtResource("explosion_fire_color")
+animation_speed = 0.0
+animation_loop = false
+draw_order = 0
+frame_count = 1
+frame_rate = 0.0
+frame_offset = 0.0
+fixed_fps = 0
+fractional_delta = false
+collision_enabled = false
+local_coords = false
+particle_flag_disable_z = false
+particle_flag_rotate_y = false
+particle_flag_rotate_z = true
+particle_flag_disable_damping = false
+texture = ExtResource("2_tex")
+
+[node name="Smoke" type="GpuParticles3D" parent="Explosion"]
+name = "Smoke"
+emitting = false
+amount = 20
+lifetime = 2.0
+one_shot = true
+pre_process_time = 0.0
+explosiveness = 0.5
+randomness_ratio = 0.4
+speed_scale = 5.0
+speed_scale_curve = ExtResource("explosion_smoke_speed")
+spread = 180.0
+flatness = 0.0
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, 1, 0)
+initial_velocity = Vector3(0, 0, 0)
+angular_velocity = 10.0
+angular_velocity_random = 30.0
+linear_accel = Vector3(0, 0.5, 0)
+dampening = 0.9
+angle = 0.0
+scale = 2.0
+scale_curve = ExtResource("explosion_smoke_scale")
+color = Color(0.3, 0.3, 0.3, 0.6)
+color_ramp = ExtResource("explosion_smoke_color")
+animation_speed = 0.0
+animation_loop = false
+draw_order = 0
+frame_count = 1
+frame_rate = 0.0
+frame_offset = 0.0
+fixed_fps = 0
+fractional_delta = false
+collision_enabled = false
+local_coords = false
+particle_flag_disable_z = false
+particle_flag_rotate_y = false
+particle_flag_rotate_z = true
+particle_flag_disable_damping = false
+texture = ExtResource("1_tex")
+
+[node name="Debris" type="GpuParticles3D" parent="Explosion"]
+name = "Debris"
+emitting = false
+amount = 15
+lifetime = 1.5
+one_shot = true
+pre_process_time = 0.0
+explosiveness = 1.0
+randomness_ratio = 0.6
+speed_scale = 10.0
+speed_scale_curve = ExtResource("explosion_debris_speed")
+spread = 180.0
+flatness = 0.0
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, -9.8, 0)
+initial_velocity = Vector3(0, 0, 0)
+angular_velocity = 360.0
+angular_velocity_random = 720.0
+linear_accel = Vector3(0, -9.8, 0)
+dampening = 0.8
+angle = 0.0
+scale = 0.2
+scale_curve = ExtResource("explosion_debris_scale")
+color = Color(0.5, 0.4, 0.3, 1)
+color_ramp = ExtResource("explosion_debris_color")
+animation_speed = 0.0
+animation_loop = false
+draw_order = 0
+frame_count = 1
+frame_rate = 0.0
+frame_offset = 0.0
+fixed_fps = 0
+fractional_delta = false
+collision_enabled = true
+local_coords = false
+particle_flag_disable_z = false
+particle_flag_rotate_y = true
+particle_flag_rotate_z = true
+particle_flag_disable_damping = false
+texture = ExtResource("1_tex")
+
+[node name="Light" type="OmniLight3D" parent="Explosion"]
+light_color = Color(1, 0.5, 0.1, 1)
+light_energy = 10.0
+light_indirect_energy = 2.0
+light_range = 15.0
+light_attenuation = 1.0
+light_specular = 1.0
+omni_shadow_mode = 0

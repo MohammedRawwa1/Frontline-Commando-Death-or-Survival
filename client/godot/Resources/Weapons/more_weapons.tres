@@ -1,0 +1,215 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_hk416]
+
+[resource]
+weapon_id = "ar_hk416"
+display_name = "HK416"
+category = 2
+description = "Improved AR platform. Better reliability, tighter groups. Special forces favorite."
+damage = 30
+headshot_multiplier = 2.1
+fire_rate = 700.0
+range = 85.0
+magazine_size = 30
+reload_time = 2.0
+reload_time_empty = 2.6
+ammo_type = 2
+max_reserve_ammo = 120
+fire_mode = 1
+recoil_vertical = 0.38
+recoil_horizontal = 0.15
+recoil_recovery = 10.0
+recoil_kick = 0.22
+hip_spread = 2.0
+ads_spread = 0.12
+spread_increase = 0.4
+spread_decrease = 5.0
+max_spread = 7.0
+ads_speed_multiplier = 0.33
+sprint_to_fire_time = 0.16
+equip_time = 0.4
+compatible_optics = ["optic_reddot", "optic_holo", "optic_acog", "optic_magnifier"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator", "barrel_long", "barrel_heavy"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_angled", "underbarrel_bipod", "underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock", "perk_steady"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic", "ammo_tracer"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_scar]
+
+[resource]
+weapon_id = "ar_scar"
+display_name = "SCAR-H"
+category = 2
+description = "7.62mm battle rifle. Heavy hitting, controllable. Versatile at all ranges."
+damage = 42
+headshot_multiplier = 2.0
+fire_rate = 550.0
+range = 100.0
+magazine_size = 20
+reload_time = 2.4
+reload_time_empty = 3.0
+ammo_type = 3
+max_reserve_ammo = 80
+fire_mode = 1
+recoil_vertical = 0.55
+recoil_horizontal = 0.22
+recoil_recovery = 8.0
+recoil_kick = 0.3
+hip_spread = 2.5
+ads_spread = 0.18
+spread_increase = 0.5
+spread_decrease = 4.0
+max_spread = 8.0
+ads_speed_multiplier = 0.38
+sprint_to_fire_time = 0.2
+equip_time = 0.45
+compatible_optics = ["optic_reddot", "optic_holo", "optic_acog", "optic_magnifier"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator", "barrel_long", "barrel_heavy"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_angled", "underbarrel_bipod"]
+compatible_magazines = ["mag_extended", "mag_fast"]
+compatible_perks = ["perk_quickdraw", "perk_stock", "perk_steady"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic", "ammo_tracer"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_vector]
+
+[resource]
+weapon_id = "smg_vector"
+display_name = "KR1SS VECTOR"
+category = 1
+description = ".45 ACP SMG. Insane fire rate, unique recoil system. Melts at close range."
+damage = 28
+headshot_multiplier = 1.8
+fire_rate = 1200.0
+range = 35.0
+magazine_size = 25
+reload_time = 1.7
+reload_time_empty = 2.2
+ammo_type = 1
+max_reserve_ammo = 125
+fire_mode = 1
+recoil_vertical = 0.2
+recoil_horizontal = 0.1
+recoil_recovery = 15.0
+recoil_kick = 0.12
+hip_spread = 1.5
+ads_spread = 0.08
+spread_increase = 0.25
+spread_decrease = 8.0
+max_spread = 5.0
+ads_speed_multiplier = 0.28
+sprint_to_fire_time = 0.12
+equip_time = 0.3
+compatible_optics = ["optic_reddot", "optic_holo"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_angled", "underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_p90]
+
+[resource]
+weapon_id = "sub_p90"
+display_name = "FN P90"
+category = 1
+description = "5.7x28mm PDW. 50-round mag, compact, armor-piercing. CQB specialist."
+damage = 20
+headshot_multiplier = 2.0
+fire_rate = 900.0
+range = 45.0
+magazine_size = 50
+reload_time = 2.5
+reload_time_empty = 3.2
+ammo_type = 0
+max_reserve_ammo = 150
+fire_mode = 1
+recoil_vertical = 0.3
+recoil_horizontal = 0.12
+recoil_recovery = 12.0
+recoil_kick = 0.15
+hip_spread = 1.8
+ads_spread = 0.1
+spread_increase = 0.35
+spread_decrease = 6.0
+max_spread = 6.0
+ads_speed_multiplier = 0.32
+sprint_to_fire_time = 0.14
+equip_time = 0.35
+compatible_optics = ["optic_reddot", "optic_holo"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_ap", "ammo_subsonic", "ammo_tracer"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_mp7]
+
+[resource]
+weapon_id = "sub_mp7"
+display_name = "HK MP7"
+category = 1
+description = "4.6x30mm PDW. Low recoil, high velocity. Excellent armor penetration."
+damage = 22
+headshot_multiplier = 2.1
+fire_rate = 950.0
+range = 50.0
+magazine_size = 40
+reload_time = 2.0
+reload_time_empty = 2.6
+ammo_type = 0
+max_reserve_ammo = 160
+fire_mode = 1
+recoil_vertical = 0.22
+recoil_horizontal = 0.1
+recoil_recovery = 14.0
+recoil_kick = 0.12
+hip_spread = 1.6
+ads_spread = 0.09
+spread_increase = 0.3
+spread_decrease = 7.0
+max_spread = 5.0
+ads_speed_multiplier = 0.3
+sprint_to_fire_time = 0.13
+equip_time = 0.32
+compatible_optics = ["optic_reddot", "optic_holo"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_angled", "underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_ap", "ammo_subsonic", "ammo_tracer"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_m249]
+
+[resource]
+weapon_id = "lmg_m249"
+display_name = "M249 SAW"
+category = 6
+description = "Squad automatic weapon. Sustained fire, massive mag. Suppression king."
+damage = 30
+headshot_multiplier = 1.9
+fire_rate = 850.0
+range = 100.0
+magazine_size = 100
+reload_time = 4.5
+reload_time_empty = 5.5
+ammo_type = 2
+max_reserve_ammo = 200
+fire_mode = 1
+recoil_vertical = 0.5
+recoil_horizontal = 0.25
+recoil_recovery = 6.0
+recoil_kick = 0.28
+hip_spread = 4.0
+ads_spread = 0.3
+spread_increase = 0.6
+spread_decrease = 3.0
+max_spread = 12.0
+ads_speed_multiplier = 0.5
+sprint_to_fire_time = 0.35
+equip_time = 0.7
+compatible_optics = ["optic_reddot", "optic_holo", "optic_acog"]
+compatible_barrels = ["barrel_heavy", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_bipod"]
+compatible_magazines = ["mag_drum"]
+compatible_perks = ["perk_quickdraw"]
+compatible_ammunition = ["ammo_ap", "ammo_tracer", "ammo_incendiary"]

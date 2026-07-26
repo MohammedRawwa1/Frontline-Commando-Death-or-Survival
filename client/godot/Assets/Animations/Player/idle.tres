@@ -1,0 +1,12 @@
+[gd_resource type="Animation" load_steps=1 format=3 uid://uid_anim_idle]
+
+[resource]
+length = 1.0
+loop_mode = 2
+
+[tracks]
+0 = {
+"name": "parameters/playback_speed",
+"type": "value",
+"data": [0.0, 1.0]
+}

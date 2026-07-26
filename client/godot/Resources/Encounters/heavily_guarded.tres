@@ -1,0 +1,113 @@
+[gd_resource type="EncounterPreset" load_steps=2 format=3 uid://e8f9g0h1i2j3k]
+
+[resource]
+preset_id = "heavily_guarded"
+display_name = "Heavily Guarded Facility"
+description = "Standard facility assault with patrols, snipers, and a commander"
+spawns = [
+EnemySpawn {
+enemy_id = "grunt_assault",
+count = 4,
+behavior = 0,
+position = Vector3(-15, 0, 10),
+spawn_delay = 0.0,
+wave_index = 0
+},
+EnemySpawn {
+enemy_id = "grunt_support",
+count = 2,
+behavior = 3,
+position = Vector3(0, 0, 20),
+spawn_delay = 0.0,
+wave_index = 0
+},
+EnemySpawn {
+enemy_id = "sniper",
+count = 1,
+behavior = 1,
+position = Vector3(25, 5, 30),
+spawn_delay = 0.0,
+wave_index = 0
+},
+EnemySpawn {
+enemy_id = "heavy_gunner",
+count = 1,
+behavior = 1,
+position = Vector3(-10, 0, 25),
+spawn_delay = 2.0,
+wave_index = 0
+},
+EnemySpawn {
+enemy_id = "commander",
+count = 1,
+behavior = 1,
+position = Vector3(0, 0, 40),
+spawn_delay = 0.0,
+wave_index = 1,
+is_boss = true
+}
+]
+waves = [
+WaveData {
+wave_number = 0,
+spawns = [],
+delay_before_wave = 0.0,
+wave_announcement = "INITIAL CONTACT - ENEMY PATROL ENGAGED",
+is_boss_wave = false
+},
+WaveData {
+wave_number = 1,
+spawns = [
+EnemySpawn {
+enemy_id = "commander",
+count = 1,
+behavior = 1,
+position = Vector3(0, 0, 40),
+spawn_delay = 0.0,
+wave_index = 1,
+is_boss = true
+}
+],
+delay_before_wave = 10.0,
+wave_announcement = "COMMANDER DETECTED - HIGH VALUE TARGET",
+is_boss_wave = true
+}
+]
+difficulty_modifiers = {
+"recruit": { "health": 0.7, "damage": 0.6, "accuracy": 0.5 },
+"regular": { "health": 1.0, "damage": 1.0, "accuracy": 0.7 },
+"hardened": { "health": 1.3, "damage": 1.2, "accuracy": 0.85 },
+"veteran": { "health": 1.6, "damage": 1.5, "accuracy": 1.0 }
+}
+spawn_points = [
+Vector3(-20, 0, 5),
+Vector3(20, 0, 5),
+Vector3(-15, 0, 25),
+Vector3(15, 0, 25),
+Vector3(-10, 0, 45),
+Vector3(10, 0, 45)
+]
+patrol_points = [
+Vector3(-18, 0, 15),
+Vector3(18, 0, 15),
+Vector3(-12, 0, 30),
+Vector3(12, 0, 30),
+Vector3(-5, 0, 40),
+Vector3(5, 0, 40)
+]
+cover_positions = [
+Vector3(-16, 0, 12),
+Vector3(16, 0, 12),
+Vector3(-20, 0, 20),
+Vector3(20, 0, 20),
+Vector3(-14, 0, 32),
+Vector3(14, 0, 32),
+Vector3(-8, 0, 42),
+Vector3(8, 0, 42)
+]
+phase_dialogue = {
+"sighting": "Ghost freezes mid-step. Three fingers become a fist - hold. He's seen something in the dark between the pillars. The only sound is your heartbeat.",
+"alarm": "A sentry's radio crackles. 'CONTACT! CONTACT AT THE MAIN ENTRANCE!' The station lights up. They know we're here. MOVE!",
+"combat": "The metro station becomes a killbox. Muzzle flashes strobe through the smoke. Doc's calling out targets while Ghost pushes the left flank. Trust your training.",
+"resolved": "The last body hits the floor. The only sound now is the drip of a broken pipe and Viper's quiet footsteps as she checks the corners. The way forward is clear."
+}

@@ -1,0 +1,129 @@
+[gd_scene load_steps=4 format=3 uid://uid_multiplayer_lobby]
+
+[node name="MultiplayerLobby" type="Control" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="TextureRect" parent="MultiplayerLobby"]
+anchors_preset = 15
+texture = ExtResource("ui_lobby_bg")
+modulate = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="MainContainer" type="HBoxContainer" parent="MultiplayerLobby"]
+anchors_preset = 15
+offset_left = 40
+offset_top = 80
+offset_right = -40
+offset_bottom = -80
+separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="MultiplayerLobby/MainContainer"]
+custom_minimum_size = Vector2(400, 0)
+size_flags_horizontal = 3
+
+[node name="LobbyInfo" type="PanelContainer" parent="MultiplayerLobby/MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 120)
+size_flags_vertical = 0
+
+[node name="LobbyTitle" type="Label" parent="MultiplayerLobby/MainContainer/LeftPanel/LobbyInfo" name="%LobbyTitle"]
+text = "LOBBY #A7F3"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="LobbyDetails" type="HBoxContainer" parent="MultiplayerLobby/MainContainer/LeftPanel/LobbyInfo"]
+separation = 20
+
+[node name="ModeLabel" type="Label" parent="MultiplayerLobby/MainContainer/LeftPanel/LobbyInfo/LobbyDetails" name="%ModeLabel"]
+text = "MODE: TEAM DEATHMATCH"
+theme_override_font_sizes = { "font_size": 16 }
+
+[node name="MapLabel" type="Label" parent="MultiplayerLobby/MainContainer/LeftPanel/LobbyInfo/LobbyDetails" name="%MapLabel"]
+text = "MAP: REFINERY"
+theme_override_font_sizes = { "font_size": 16 }
+
+[node name="PlayersLabel" type="Label" parent="MultiplayerLobby/MainContainer/LeftPanel/LobbyInfo/LobbyDetails" name="%PlayersLabel"]
+text = "PLAYERS: 4 / 8"
+theme_override_font_sizes = { "font_size": 16 }
+
+[node name="TeamsContainer" type="VBoxContainer" parent="MultiplayerLobby/MainContainer/LeftPanel"]
+size_flags_vertical = 3
+separation = 15
+
+[node name="TeamAlpha" type="PanelContainer" parent="MultiplayerLobby/MainContainer/LeftPanel/TeamsContainer" name="%TeamAlpha"]
+custom_minimum_size = Vector2(0, 150)
+
+[node name="TeamAlphaTitle" type="Label" parent="MultiplayerLobby/MainContainer/LeftPanel/TeamsContainer/TeamAlpha"]
+text = "TEAM ALPHA (WOLVES)"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 1, 1) }
+
+[node name="TeamAlphaPlayers" type="VBoxContainer" parent="MultiplayerLobby/MainContainer/LeftPanel/TeamsContainer/TeamAlpha" name="%TeamAlphaPlayers"]
+separation = 5
+
+[node name="TeamBravo" type="PanelContainer" parent="MultiplayerLobby/MainContainer/LeftPanel/TeamsContainer" name="%TeamBravo"]
+custom_minimum_size = Vector2(0, 150)
+
+[node name="TeamBravoTitle" type="Label" parent="MultiplayerLobby/MainContainer/LeftPanel/TeamsContainer/TeamBravo"]
+text = "TEAM BRAVO (DAWN)"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.4, 0.2, 1) }
+
+[node name="TeamBravoPlayers" type="VBoxContainer" parent="MultiplayerLobby/MainContainer/LeftPanel/TeamsContainer/TeamBravo" name="%TeamBravoPlayers"]
+separation = 5
+
+[node name="RightPanel" type="VBoxContainer" parent="MultiplayerLobby/MainContainer"]
+custom_minimum_size = Vector2(450, 0)
+size_flags_horizontal = 3
+
+[node name="LoadoutPanel" type="PanelContainer" parent="MultiplayerLobby/MainContainer/RightPanel"]
+custom_minimum_size = Vector2(0, 300)
+
+[node name="LoadoutTitle" type="Label" parent="MultiplayerLobby/MainContainer/RightPanel/LoadoutPanel"]
+text = "YOUR LOADOUT"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 20 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="LoadoutSlots" type="VBoxContainer" parent="MultiplayerLobby/MainContainer/RightPanel/LoadoutPanel" name="%LoadoutSlots"]
+separation = 10
+
+[node name="ChatPanel" type="PanelContainer" parent="MultiplayerLobby/MainContainer/RightPanel"]
+size_flags_vertical = 3
+
+[node name="ChatTitle" type="Label" parent="MultiplayerLobby/MainContainer/RightPanel/ChatPanel"]
+text = "LOBBY CHAT"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+
+[node name="ChatLog" type="RichTextLabel" parent="MultiplayerLobby/MainContainer/RightPanel/ChatPanel" name="%ChatLog"]
+custom_minimum_size = Vector2(0, 150)
+size_flags_vertical = 3
+theme_override_font_sizes = { "font_size": 14 }
+bbcode_enabled = true
+
+[node name="ChatInput" type="LineEdit" parent="MultiplayerLobby/MainContainer/RightPanel/ChatPanel" name="%ChatInput"]
+placeholder_text = "Type message..."
+custom_minimum_size = Vector2(0, 40)
+
+[node name="BottomButtons" type="HBoxContainer" parent="MultiplayerLobby/MainContainer/RightPanel"]
+separation = 15
+alignment = 2
+
+[node name="ReadyButton" type="Button" parent="MultiplayerLobby/MainContainer/RightPanel/BottomButtons" name="%ReadyButton"]
+text = "READY"
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(0.2, 1, 0.2, 1) }
+
+[node name="LoadoutButton" type="Button" parent="MultiplayerLobby/MainContainer/RightPanel/BottomButtons" name="%LoadoutButton"]
+text = "CUSTOMIZE"
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes = { "font_size": 18 }
+
+[node name="LeaveButton" type="Button" parent="MultiplayerLobby/MainContainer/RightPanel/BottomButtons" name="%LeaveButton"]
+text = "LEAVE LOBBY"
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.3, 0.3, 1) }

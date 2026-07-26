@@ -1,0 +1,50 @@
+[gd_scene load_steps=4 format=3 uid://uid_xp_notification]
+
+[node name="XPNotification" type="PanelContainer" parent="."]
+layout_mode = 3
+anchors_preset = 10
+anchor_left = 0.5
+anchor_top = 0.3
+anchor_right = 0.5
+anchor_bottom = 0.3
+offset_left = -150
+offset_top = -30
+offset_right = 150
+offset_bottom = 30
+
+[node name="Bg" type="TextureRect" parent="XPNotification"]
+layout_mode = 3
+anchors_preset = 15
+texture = ExtResource("ui_notification_bg")
+modulate = Color(0.05, 0.05, 0.07, 0.9)
+
+[node name="Container" type="HBoxContainer" parent="XPNotification"]
+layout_mode = 3
+anchors_preset = 15
+offset_left = 15
+offset_top = 5
+offset_right = -15
+offset_bottom = -5
+theme_override_constants = { "separation": 10 }
+alignment = 2
+
+[node name="XPIcon" type="TextureRect" parent="XPNotification/Container"]
+custom_minimum_size = Vector2(24, 24)
+stretch_mode = 2
+texture = ExtResource("icon_xp")
+modulate = Color(0.2, 0.8, 0.2, 1)
+
+[node name="TextContainer" type="VBoxContainer" parent="XPNotification/Container"]
+theme_override_constants = { "separation": 1 }
+
+[node name="XPAmount" type="Label" parent="XPNotification/Container/TextContainer" name="%XPAmount"]
+text = "+250 XP"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(0.2, 1, 0.2, 1) }
+
+[node name="Source" type="Label" parent="XPNotification/Container/TextContainer" name="%Source"]
+text = "ENEMY ELIMINATED"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 12 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }

@@ -1,0 +1,35 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_glock]
+
+[resource]
+weapon_id = "pist_glock"
+display_name = "GLOCK 17"
+category = 0
+description = "Standard sidearm. Reliable, fast draw. Backup when primary runs dry."
+damage = 24
+headshot_multiplier = 2.0
+fire_rate = 450.0
+range = 30.0
+magazine_size = 17
+reload_time = 1.5
+reload_time_empty = 1.9
+ammo_type = 0
+max_reserve_ammo = 68
+fire_mode = 0
+recoil_vertical = 0.4
+recoil_horizontal = 0.15
+recoil_recovery = 10.0
+recoil_kick = 0.2
+hip_spread = 1.5
+ads_spread = 0.2
+spread_increase = 0.4
+spread_decrease = 8.0
+max_spread = 5.0
+ads_speed_multiplier = 0.25
+sprint_to_fire_time = 0.1
+equip_time = 0.25
+compatible_optics = []
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_quickdraw"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic"]

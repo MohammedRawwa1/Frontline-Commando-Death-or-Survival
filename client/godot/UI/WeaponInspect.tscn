@@ -1,0 +1,198 @@
+[gd_scene load_steps=4 format=3 uid://uid_weapon_inspect]
+
+[node name="WeaponInspect" type="Control" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="TextureRect" parent="WeaponInspect"]
+anchors_preset = 15
+texture = ExtResource("ui_inspect_bg")
+modulate = Color(0.03, 0.03, 0.05, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="WeaponInspect"]
+anchors_preset = 15
+offset_left = 40
+offset_top = 60
+offset_right = -40
+offset_bottom = -60
+separation = 30
+
+[node name="LeftPanel" type="VBoxContainer" parent="WeaponInspect/MainContainer"]
+custom_minimum_size = Vector2(300, 0)
+size_flags_horizontal = 3
+
+[node name="WeaponName" type="Label" parent="WeaponInspect/MainContainer/LeftPanel" name="%WeaponName"]
+text = "M4A1"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 32 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="WeaponCategory" type="Label" parent="WeaponInspect/MainContainer/LeftPanel" name="%WeaponCategory"]
+text = "ASSAULT RIFLE"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="WeaponDescription" type="Label" parent="WeaponInspect/MainContainer/LeftPanel" name="%WeaponDescription"]
+text = "Standard issue assault rifle. Reliable, versatile, effective at all ranges."
+custom_minimum_size = Vector2(0, 80)
+size_flags_vertical = 3
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(0.8, 0.8, 0.85, 1) }
+autowrap_mode = 2
+
+[node name="StatsContainer" type="VBoxContainer" parent="WeaponInspect/MainContainer/LeftPanel"]
+separation = 10
+
+[node name="StatsTitle" type="Label" parent="WeaponInspect/MainContainer/LeftPanel/StatsContainer"]
+text = "BASE STATISTICS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="StatsGrid" type="GridContainer" parent="WeaponInspect/MainContainer/LeftPanel/StatsContainer" name="%StatsGrid"]
+columns = 2
+theme_override_constants = { "h_separation": 40, "v_separation": 8 }
+
+[node name="CenterPanel" type="VBoxContainer" parent="WeaponInspect/MainContainer"]
+custom_minimum_size = Vector2(500, 0)
+size_flags_horizontal = 3
+
+[node name="ViewportContainer" type="ViewportContainer" parent="WeaponInspect/MainContainer/CenterPanel" name="%ViewportContainer"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+
+[node name="Viewport" type="Viewport" parent="WeaponInspect/MainContainer/CenterPanel/ViewportContainer"]
+disable_3d = false
+disable_input = true
+canvas_cull_mask = 1
+usage = 2
+render_target_update_mode = 2
+render_target_v_flip = true
+render_target_clear_mode = 1
+
+[node name="World3D" type="World3D" parent="WeaponInspect/MainContainer/CenterPanel/ViewportContainer/Viewport"]
+
+[node name="Camera3D" type="Camera3D" parent="WeaponInspect/MainContainer/CenterPanel/ViewportContainer/Viewport/World3D"]
+fov = 35.0
+near = 0.1
+far = 100.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.5, 1.2)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="WeaponInspect/MainContainer/CenterPanel/ViewportContainer/Viewport/World3D"]
+light_energy = 4.0
+light_shadow_enabled = true
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 0, 2, 0)
+
+[node name="WeaponModelRoot" type="Node3D" parent="WeaponInspect/MainContainer/CenterPanel/ViewportContainer/Viewport/World3D" name="%WeaponModelRoot"]
+
+[node name="RightPanel" type="VBoxContainer" parent="WeaponInspect/MainContainer"]
+custom_minimum_size = Vector2(300, 0)
+size_flags_horizontal = 3
+
+[node name="AttachmentsTitle" type="Label" parent="WeaponInspect/MainContainer/RightPanel"]
+text = "ATTACHMENTS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="AttachmentSlots" type="VBoxContainer" parent="WeaponInspect/MainContainer/RightPanel" name="%AttachmentSlots"]
+separation = 10
+
+[node name="Slot_Optic" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots" name="%Slot_Optic"]
+separation = 10
+
+[node name="SlotLabel_Optic" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Optic"]
+text = "OPTIC"
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="SlotValue_Optic" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Optic" name="%SlotValue_Optic"]
+text = "NONE"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.6) }
+
+[node name="Slot_Barrel" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots" name="%Slot_Barrel"]
+separation = 10
+
+[node name="SlotLabel_Barrel" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Barrel"]
+text = "BARREL"
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="SlotValue_Barrel" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Barrel" name="%SlotValue_Barrel"]
+text = "NONE"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.6) }
+
+[node name="Slot_Underbarrel" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots" name="%Slot_Underbarrel"]
+separation = 10
+
+[node name="SlotLabel_Underbarrel" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Underbarrel"]
+text = "UNDERBARREL"
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="SlotValue_Underbarrel" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Underbarrel" name="%SlotValue_Underbarrel"]
+text = "NONE"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.6) }
+
+[node name="Slot_Magazine" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots" name="%Slot_Magazine"]
+separation = 10
+
+[node name="SlotLabel_Magazine" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Magazine"]
+text = "MAGAZINE"
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="SlotValue_Magazine" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Magazine" name="%SlotValue_Magazine"]
+text = "STANDARD"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.6) }
+
+[node name="Slot_Perk" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots" name="%Slot_Perk"]
+separation = 10
+
+[node name="SlotLabel_Perk" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Perk"]
+text = "PERK"
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="SlotValue_Perk" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Perk" name="%SlotValue_Perk"]
+text = "NONE"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.6) }
+
+[node name="Slot_Ammunition" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots" name="%Slot_Ammunition"]
+separation = 10
+
+[node name="SlotLabel_Ammunition" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Ammunition"]
+text = "AMMO"
+custom_minimum_size = Vector2(100, 0)
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="SlotValue_Ammunition" type="Label" parent="WeaponInspect/MainContainer/RightPanel/AttachmentSlots/Slot_Ammunition" name="%SlotValue_Ammunition"]
+text = "STANDARD"
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 0.6) }
+
+[node name="ButtonContainer" type="HBoxContainer" parent="WeaponInspect/MainContainer/RightPanel"]
+separation = 15
+alignment = 2
+
+[node name="CustomizeButton" type="Button" parent="WeaponInspect/MainContainer/RightPanel/ButtonContainer" name="%CustomizeButton"]
+text = "CUSTOMIZE IN GUNSMITH"
+custom_minimum_size = Vector2(250, 50)
+theme_override_font_sizes = { "font_size": 18 }
+
+[node name="CloseButton" type="Button" parent="WeaponInspect/MainContainer/RightPanel/ButtonContainer" name="%CloseButton"]
+text = "CLOSE"
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes = { "font_size": 18 }

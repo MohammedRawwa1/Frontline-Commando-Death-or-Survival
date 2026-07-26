@@ -1,0 +1,11 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_perk_quickdraw]
+
+[resource]
+attachment_id = "perk_quickdraw"
+display_name = "Quickdraw"
+attachment_slot = 4
+compatible_categories = [0, 1, 2, 4]
+description = "Faster weapon swap and aim down sights."
+ads_speed_multiplier = 0.85
+equip_time_multiplier = 0.75
+sprint_to_fire_multiplier = 0.85

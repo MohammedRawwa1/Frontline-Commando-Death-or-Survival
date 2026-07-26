@@ -1,0 +1,35 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_ak]
+
+[resource]
+weapon_id = "ar_ak47"
+display_name = "AK-47"
+category = 2
+description = "Iconic assault rifle. High damage, strong recoil. Dominates close-medium range."
+damage = 36
+headshot_multiplier = 2.0
+fire_rate = 600.0
+range = 70.0
+magazine_size = 30
+reload_time = 2.5
+reload_time_empty = 3.1
+ammo_type = 3
+max_reserve_ammo = 120
+fire_mode = 1
+recoil_vertical = 0.65
+recoil_horizontal = 0.35
+recoil_recovery = 7.0
+recoil_kick = 0.35
+hip_spread = 3.0
+ads_spread = 0.25
+spread_increase = 0.6
+spread_decrease = 3.5
+max_spread = 10.0
+ads_speed_multiplier = 0.4
+sprint_to_fire_time = 0.22
+equip_time = 0.5
+compatible_optics = ["optic_reddot", "optic_holo", "optic_acog"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator", "barrel_long"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_angled"]
+compatible_magazines = ["mag_extended", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic"]

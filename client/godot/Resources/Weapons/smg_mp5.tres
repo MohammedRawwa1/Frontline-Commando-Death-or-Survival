@@ -1,0 +1,35 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_mp5]
+
+[resource]
+weapon_id = "smg_mp5"
+display_name = "MP5"
+category = 1
+description = "Classic 9mm SMG. Low recoil, high fire rate. Excellent for CQB."
+damage = 22
+headshot_multiplier = 1.9
+fire_rate = 800.0
+range = 40.0
+magazine_size = 30
+reload_time = 1.8
+reload_time_empty = 2.3
+ammo_type = 0
+max_reserve_ammo = 150
+fire_mode = 1
+recoil_vertical = 0.25
+recoil_horizontal = 0.12
+recoil_recovery = 12.0
+recoil_kick = 0.15
+hip_spread = 1.8
+ads_spread = 0.1
+spread_increase = 0.3
+spread_decrease = 6.0
+max_spread = 6.0
+ads_speed_multiplier = 0.3
+sprint_to_fire_time = 0.15
+equip_time = 0.35
+compatible_optics = ["optic_reddot", "optic_holo"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_angled", "underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock", "perk_steady"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic"]

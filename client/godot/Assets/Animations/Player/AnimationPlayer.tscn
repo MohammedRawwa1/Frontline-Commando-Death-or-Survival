@@ -1,0 +1,105 @@
+[gd_scene load_steps=12 format=3 uid://uid_anim_player]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+
+[node name="AnimLib" type="AnimationLibrary" parent="."]
+
+[node name="idle" type="Animation" parent="AnimLib" name="idle"]
+length = 1.0
+loop_mode = 2
+
+[node name="walk" type="Animation" parent="AnimLib" name="walk"]
+length = 0.8
+loop_mode = 2
+
+[node name="run" type="Animation" parent="AnimLib" name="run"]
+length = 0.6
+loop_mode = 2
+
+[node name="crouch_idle" type="Animation" parent="AnimLib" name="crouch_idle"]
+length = 1.0
+loop_mode = 2
+
+[node name="crouch_walk" type="Animation" parent="AnimLib" name="crouch_walk"]
+length = 1.0
+loop_mode = 2
+
+[node name="prone_idle" type="Animation" parent="AnimLib" name="prone_idle"]
+length = 1.0
+loop_mode = 2
+
+[node name="prone_crawl" type="Animation" parent="AnimLib" name="prone_crawl"]
+length = 1.2
+loop_mode = 2
+
+[node name="aim_idle" type="Animation" parent="AnimLib" name="aim_idle"]
+length = 1.0
+loop_mode = 2
+
+[node name="aim_walk" type="Animation" parent="AnimLib" name="aim_walk"]
+length = 0.8
+loop_mode = 2
+
+[node name="jump" type="Animation" parent="AnimLib" name="jump"]
+length = 1.0
+loop_mode = 0
+
+[node name="land" type="Animation" parent="AnimLib" name="land"]
+length = 0.4
+loop_mode = 0
+
+[node name="stand_to_crouch" type="Animation" parent="AnimLib" name="stand_to_crouch"]
+length = 0.3
+loop_mode = 0
+
+[node name="crouch_to_stand" type="Animation" parent="AnimLib" name="crouch_to_stand"]
+length = 0.3
+loop_mode = 0
+
+[node name="crouch_to_prone" type="Animation" parent="AnimLib" name="crouch_to_prone"]
+length = 0.4
+loop_mode = 0
+
+[node name="prone_to_crouch" type="Animation" parent="AnimLib" name="prone_to_crouch"]
+length = 0.4
+loop_mode = 0
+
+[node name="reload_rifle" type="Animation" parent="AnimLib" name="reload_rifle"]
+length = 2.2
+loop_mode = 0
+
+[node name="reload_rifle_empty" type="Animation" parent="AnimLib" name="reload_rifle_empty"]
+length = 2.8
+loop_mode = 0
+
+[node name="reload_pistol" type="Animation" parent="AnimLib" name="reload_pistol"]
+length = 1.5
+loop_mode = 0
+
+[node name="reload_shotgun" type="Animation" parent="AnimLib" name="reload_shotgun"]
+length = 0.5
+loop_mode = 2
+
+[node name="equip_rifle" type="Animation" parent="AnimLib" name="equip_rifle"]
+length = 0.45
+loop_mode = 0
+
+[node name="equip_pistol" type="Animation" parent="AnimLib" name="equip_pistol"]
+length = 0.35
+loop_mode = 0
+
+[node name="fire_rifle" type="Animation" parent="AnimLib" name="fire_rifle"]
+length = 0.08
+loop_mode = 0
+
+[node name="fire_pistol" type="Animation" parent="AnimLib" name="fire_pistol"]
+length = 0.06
+loop_mode = 0
+
+[node name="hit_reaction" type="Animation" parent="AnimLib" name="hit_reaction"]
+length = 0.3
+loop_mode = 0
+
+[node name="death" type="Animation" parent="AnimLib" name="death"]
+length = 2.0
+loop_mode = 0

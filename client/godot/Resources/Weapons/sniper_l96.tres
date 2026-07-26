@@ -1,0 +1,35 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_l96]
+
+[resource]
+weapon_id = "sniper_l96"
+display_name = "L96A1"
+category = 4
+description = "Bolt-action sniper rifle. Extreme range, one-shot kills. Slow cycle time."
+damage = 95
+headshot_multiplier = 2.5
+fire_rate = 40.0
+range = 300.0
+magazine_size = 5
+reload_time = 3.2
+reload_time_empty = 4.0
+ammo_type = 3
+max_reserve_ammo = 20
+fire_mode = 0
+recoil_vertical = 2.0
+recoil_horizontal = 0.2
+recoil_recovery = 3.0
+recoil_kick = 1.2
+hip_spread = 15.0
+ads_spread = 0.02
+spread_increase = 0.0
+spread_decrease = 2.0
+max_spread = 5.0
+ads_speed_multiplier = 0.5
+sprint_to_fire_time = 0.4
+equip_time = 0.7
+compatible_optics = ["optic_sniper", "optic_acog"]
+compatible_barrels = ["barrel_suppressor", "barrel_long", "barrel_heavy"]
+compatible_underbarrels = ["underbarrel_bipod"]
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_steady", "perk_quickdraw"]
+compatible_ammunition = ["ammo_ap", "ammo_explosive", "ammo_subsonic"]

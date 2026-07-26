@@ -1,0 +1,57 @@
+[gd_scene load_steps=3 format=3 uid://d7j8k9l0m1n2t]
+
+[node name="Mission_Refinery" type="Node3D" parent="."]
+meta = {
+"description": "Act II Refinery Mission - Serpent's Nest"
+}
+
+[node name="Environment" type="WorldEnvironment" parent="."]
+environment = ExtResource("environment_refinery")
+
+[node name="SunLight" type="DirectionalLight3D" parent="."]
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 0, 80, 0)
+light_color = Color(1, 0.95, 0.8)
+light_energy = 2.5
+light_shadow_enabled = true
+light_shadow_max_distance = 300.0
+
+[node name="NavigationRegion3D" type="NavigationRegion3D" parent="."]
+navigation_layers = 1
+
+[node name="CoverPositions" type="Node3D" parent="."]
+meta = { "positions": [] }
+
+[node name="EnemySpawnPoints" type="Node3D" parent="."]
+meta = { "spawns": [] }
+
+[node name="PatrolRoutes" type="Node3D" parent="."]
+meta = { "routes": [] }
+
+[node name="Objectives" type="Node3D" parent="."]
+
+[node name="Objective_FuelTruck" type="Area3D" parent="Objectives"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -120, 0, 45)
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Objectives/Objective_FuelTruck"]
+shape = ExtResource("box_shape_objective")
+
+[node name="Objective_ControlRoom" type="Area3D" parent="Objectives"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 15, 5, -80)
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D2" type="CollisionShape3D" parent="Objectives/Objective_ControlRoom"]
+shape = ExtResource("box_shape_objective")
+
+[node name="Intel_Locations" type="Node3D" parent="."]
+meta = { "intel_positions": [] }
+
+[node name="ExtractionPoint" type="Area3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 200, 10, 0)
+monitoring = true
+monitorable = false
+
+[node name="CollisionShape3D3" type="CollisionShape3D" parent="ExtractionPoint"]
+shape = ExtResource("cylinder_shape_extraction")

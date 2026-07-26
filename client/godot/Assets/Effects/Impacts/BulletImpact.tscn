@@ -1,0 +1,43 @@
+[gd_scene load_steps=3 format=3 uid://uid_particle_bullet_impact]
+
+[ext_resource type="Texture2D" path="res://Assets/Particles/impact_spark.png" id=1_tex]
+
+[node name="BulletImpact" type="GpuParticles3D" parent="."]
+emitting = false
+amount = 12
+lifetime = 0.3
+one_shot = true
+pre_process_time = 0.0
+explosiveness = 0.8
+randomness_ratio = 0.6
+speed_scale = 8.0
+speed_scale_curve = ExtResource("impact_speed_curve")
+spread = 45.0
+flatness = 0.3
+direction = Vector3(0, 1, 0)
+gravity = Vector3(0, -9.8, 0)
+initial_velocity = Vector3(0, 0, 0)
+angular_velocity = 0.0
+angular_velocity_random = 0.0
+linear_accel = Vector3(0, -20, 0)
+dampening = 0.8
+angle = 0.0
+scale = 0.1
+scale_curve = ExtResource("impact_scale_curve")
+color = Color(1, 0.8, 0.4, 1)
+color_ramp = ExtResource("impact_color_ramp")
+animation_speed = 0.0
+animation_loop = false
+draw_order = 0
+frame_count = 1
+frame_rate = 0.0
+frame_offset = 0.0
+fixed_fps = 0
+fractional_delta = false
+collision_enabled = true
+local_coords = false
+particle_flag_disable_z = false
+particle_flag_rotate_y = false
+particle_flag_rotate_z = false
+particle_flag_disable_damping = false
+texture = ExtResource("1_tex")

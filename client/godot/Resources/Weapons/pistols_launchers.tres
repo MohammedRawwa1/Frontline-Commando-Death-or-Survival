@@ -1,0 +1,215 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_desert]
+
+[resource]
+weapon_id = "pist_desert"
+display_name = "Desert Eagle"
+category = 0
+description = ".50 AE hand cannon. Massive damage, heavy recoil. One shot stop."
+damage = 65
+headshot_multiplier = 2.2
+fire_rate = 200.0
+range = 40.0
+magazine_size = 7
+reload_time = 2.0
+reload_time_empty = 2.5
+ammo_type = 4
+max_reserve_ammo = 28
+fire_mode = 0
+recoil_vertical = 1.5
+recoil_horizontal = 0.4
+recoil_recovery = 5.0
+recoil_kick = 0.8
+hip_spread = 2.5
+ads_spread = 0.3
+spread_increase = 0.5
+spread_decrease = 4.0
+max_spread = 8.0
+ads_speed_multiplier = 0.3
+sprint_to_fire_time = 0.18
+equip_time = 0.35
+compatible_optics = []
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_quickdraw"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_beretta]
+
+[resource]
+weapon_id = "pist_beretta"
+display_name = "M9 Beretta"
+category = 0
+description = "Classic 9mm sidearm. Accurate, reliable, standard issue."
+damage = 22
+headshot_multiplier = 2.0
+fire_rate = 350.0
+range = 35.0
+magazine_size = 15
+reload_time = 1.6
+reload_time_empty = 2.0
+ammo_type = 0
+max_reserve_ammo = 60
+fire_mode = 0
+recoil_vertical = 0.35
+recoil_horizontal = 0.12
+recoil_recovery = 11.0
+recoil_kick = 0.18
+hip_spread = 1.4
+ads_spread = 0.18
+spread_increase = 0.35
+spread_decrease = 7.0
+max_spread = 5.0
+ads_speed_multiplier = 0.25
+sprint_to_fire_time = 0.1
+equip_time = 0.25
+compatible_optics = []
+compatible_barrels = ["barrel_suppressor"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended"]
+compatible_perks = ["perk_quickdraw"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_rex]
+
+[resource]
+weapon_id = "pist_rex"
+display_name = "REx Zero 1"
+category = 0
+description = "Modern polymer frame. Low bore axis, flat shooting. Competition ready."
+damage = 26
+headshot_multiplier = 2.1
+fire_rate = 400.0
+range = 38.0
+magazine_size = 18
+reload_time = 1.4
+reload_time_empty = 1.8
+ammo_type = 0
+max_reserve_ammo = 72
+fire_mode = 0
+recoil_vertical = 0.3
+recoil_horizontal = 0.1
+recoil_recovery = 12.0
+recoil_kick = 0.15
+hip_spread = 1.2
+ads_spread = 0.15
+spread_increase = 0.3
+spread_decrease = 8.0
+max_spread = 4.0
+ads_speed_multiplier = 0.22
+sprint_to_fire_time = 0.09
+equip_time = 0.22
+compatible_optics = ["optic_reddot"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast"]
+compatible_perks = ["perk_quickdraw"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic", "ammo_tracer"]
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_at4]
+
+[resource]
+weapon_id = "launcher_at4"
+display_name = "AT4 CS"
+category = 7
+description = "Disposable anti-tank launcher. Fire and forget. One shot, one kill."
+damage = 500
+headshot_multiplier = 1.0
+fire_rate = 10.0
+range = 300.0
+magazine_size = 1
+reload_time = 4.0
+reload_time_empty = 4.0
+ammo_type = 7
+max_reserve_ammo = 3
+fire_mode = 0
+recoil_vertical = 2.0
+recoil_horizontal = 0.0
+recoil_recovery = 1.0
+recoil_kick = 1.5
+hip_spread = 0.5
+ads_spread = 0.1
+spread_increase = 0.0
+spread_decrease = 1.0
+max_spread = 1.0
+ads_speed_multiplier = 0.6
+sprint_to_fire_time = 0.5
+equip_time = 1.0
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_stinger]
+
+[resource]
+weapon_id = "launcher_stinger"
+display_name = "FIM-92 Stinger"
+category = 7
+description = "MANPADS. Lock-on air defense. Tracks jets, helos, drones."
+damage = 800
+headshot_multiplier = 1.0
+fire_rate = 8.0
+range = 500.0
+magazine_size = 1
+reload_time = 5.0
+reload_time_empty = 5.0
+ammo_type = 8
+max_reserve_ammo = 2
+fire_mode = 0
+recoil_vertical = 1.5
+recoil_horizontal = 0.0
+recoil_recovery = 1.0
+recoil_kick = 1.0
+hip_spread = 0.3
+ads_spread = 0.05
+spread_increase = 0.0
+spread_decrease = 1.0
+max_spread = 0.5
+ads_speed_multiplier = 0.7
+sprint_to_fire_time = 0.6
+equip_time = 1.2
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []
+
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_javelin]
+
+[resource]
+weapon_id = "launcher_javelin"
+display_name = "FGM-148 Javelin"
+category = 7
+description = "Top-attack ATGM. Fire-and-forget. Destroys any armor."
+damage = 1200
+headshot_multiplier = 1.0
+fire_rate = 6.0
+range = 400.0
+magazine_size = 1
+reload_time = 6.0
+reload_time_empty = 6.0
+ammo_type = 8
+max_reserve_ammo = 2
+fire_mode = 0
+recoil_vertical = 1.0
+recoil_horizontal = 0.0
+recoil_recovery = 1.0
+recoil_kick = 0.8
+hip_spread = 0.2
+ads_spread = 0.02
+spread_increase = 0.0
+spread_decrease = 1.0
+max_spread = 0.3
+ads_speed_multiplier = 0.8
+sprint_to_fire_time = 0.8
+equip_time = 1.5
+compatible_optics = []
+compatible_barrels = []
+compatible_underbarrels = []
+compatible_magazines = []
+compatible_perks = []
+compatible_ammunition = []

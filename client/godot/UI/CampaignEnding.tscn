@@ -1,0 +1,100 @@
+[gd_scene load_steps=4 format=3 uid://uid_campaign_ending]
+
+[node name="CampaignEnding" type="PanelContainer" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="TextureRect" parent="CampaignEnding"]
+anchors_preset = 15
+texture = ExtResource("ui_ending_bg")
+modulate = Color(0.03, 0.03, 0.05, 1)
+
+[node name="Vignette" type="TextureRect" parent="CampaignEnding"]
+anchors_preset = 15
+texture = ExtResource("vignette")
+modulate = Color(0, 0, 0, 0.7)
+
+[node name="MainContainer" type="VBoxContainer" parent="CampaignEnding"]
+anchors_preset = 15
+offset_left = 100
+offset_top = 100
+offset_right = -100
+offset_bottom = -100
+separation = 30
+
+[node name="EndingType" type="Label" parent="CampaignEnding/MainContainer" name="%EndingType"]
+text = "SURVIVAL ENDING"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 48 }
+theme_override_colors = { "font_color": Color(0.2, 1, 0.2, 1) }
+
+[node name="EndingTitle" type="Label" parent="CampaignEnding/MainContainer" name="%EndingTitle"]
+text = "THE WAR IS OVER. FOR NOW."
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 28 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="EndingBriefing" type="RichTextLabel" parent="CampaignEnding/MainContainer" name="%EndingBriefing"]
+text = "The uplink dish crackles to life as Wolf engineers restore the connection. Colonel Hayes' voice comes through, clear as a bell: 'You did it. The Dawn is broken. The ridge is ours.' Ghost leans against the dish support, chest heaving. Doc works on the wounded, her hands steady. Viper stands apart, watching the horizon, her expression unreadable. You've survived. But the war is far from over."
+custom_minimum_size = Vector2(0, 250)
+size_flags_vertical = 3
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(0.9, 0.9, 0.95, 1) }
+bbcode_enabled = true
+
+[node name="StatsContainer" type="HBoxContainer" parent="CampaignEnding/MainContainer"]
+separation = 40
+alignment = 2
+
+[node name="FinalXP" type="VBoxContainer" parent="CampaignEnding/MainContainer/StatsContainer"]
+theme_override_constants = { "separation": 5 }
+alignment = 2
+
+[node name="XPLabel" type="Label" parent="CampaignEnding/MainContainer/StatsContainer/FinalXP"]
+text = "FINAL XP"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+
+[node name="XPValue" type="Label" parent="CampaignEnding/MainContainer/StatsContainer/FinalXP" name="%XPValue"]
+text = "+2,500 XP"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 32 }
+theme_override_colors = { "font_color": Color(0.2, 1, 0.2, 1) }
+
+[node name="IntelFound" type="VBoxContainer" parent="CampaignEnding/MainContainer/StatsContainer"]
+theme_override_constants = { "separation": 5 }
+alignment = 2
+
+[node name="IntelLabel" type="Label" parent="CampaignEnding/MainContainer/StatsContainer/IntelFound"]
+text = "INTEL COLLECTED"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+
+[node name="IntelValue" type="Label" parent="CampaignEnding/MainContainer/StatsContainer/IntelFound" name="%IntelValue"]
+text = "42 / 42"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 32 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="SquadSurvived" type="VBoxContainer" parent="CampaignEnding/MainContainer/StatsContainer"]
+theme_override_constants = { "separation": 5 }
+alignment = 2
+
+[node name="SquadLabel" type="Label" parent="CampaignEnding/MainContainer/StatsContainer/SquadSurvived"]
+text = "SQUAD SURVIVED"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+
+[node name="SquadValue" type="Label" parent="CampaignEnding/MainContainer/StatsContainer/SquadSurvived" name="%SquadValue"]
+text = "GHOST, VIPER, DOC"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 20 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="ContinueButton" type="Button" parent="CampaignEnding/MainContainer" name="%ContinueButton"]
+text = "CONTINUE"
+custom_minimum_size = Vector2(250, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 0.2, 1) }

@@ -1,0 +1,59 @@
+[gd_resource type="EnemyData" load_steps=1 format=3 uid://uid_enemy_sniper]
+
+[resource]
+enemy_id = "sniper"
+display_name = "Dawn Marksman"
+type = 2
+health = 80
+armor = 0
+move_speed = 2.5
+run_speed = 5.0
+turn_speed = 3.5
+weapon_id = "sniper_l96"
+accuracy = 0.9
+reaction_time = 0.4
+engagement_range = 200.0
+preferred_range = 100.0
+burst_duration = 1.0
+burst_cooldown = 5.0
+default_behavior = 1
+detection_range = 80.0
+hearing_range = 25.0
+fov = 45.0
+can_flank = true
+can_suppress = false
+can_use_cover = true
+grenade_chance = 0.0
+grenade_cooldown = 30.0
+xp_reward = 100
+coin_reward = 25
+loot_table = ["ammo_762", "coin_small", "optic_acog"]
+
+[resource]
+enemy_id = "sniper_elite"
+display_name = "Dawn Elite Sniper"
+type = 2
+health = 100
+armor = 20
+move_speed = 3.0
+run_speed = 6.0
+turn_speed = 4.0
+weapon_id = "sniper_l96"
+accuracy = 0.95
+reaction_time = 0.3
+engagement_range = 250.0
+preferred_range = 120.0
+burst_duration = 1.0
+burst_cooldown = 4.0
+default_behavior = 1
+detection_range = 100.0
+hearing_range = 30.0
+fov = 40.0
+can_flank = true
+can_suppress = false
+can_use_cover = true
+grenade_chance = 0.05
+grenade_cooldown = 25.0
+xp_reward = 200
+coin_reward = 50
+loot_table = ["ammo_762", "coin_medium", "optic_sniper", "suppressor"]

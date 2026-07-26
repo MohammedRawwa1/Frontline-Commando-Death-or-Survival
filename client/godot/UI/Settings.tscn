@@ -1,0 +1,110 @@
+[gd_scene load_steps=3 format=3 uid://uid_settings]
+
+[node name="Settings" type="PanelContainer" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="Settings"]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.85)
+
+[node name="Container" type="VBoxContainer" parent="Settings"]
+anchors_preset = 13
+anchor_left = 0.25
+anchor_top = 0.2
+anchor_right = 0.75
+anchor_bottom = 0.8
+separation = 20
+
+[node name="Title" type="Label" parent="Settings/Container"]
+text = "SETTINGS"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 32 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="Tabs" type="TabContainer" parent="Settings/Container"]
+size_flags_vertical = 3
+tabs_visible = true
+
+[node name="AudioTab" type="VBoxContainer" parent="Settings/Container/Tabs"]
+title = "AUDIO"
+separation = 15
+
+[node name="MasterVolume" type="HSlider" parent="Settings/Container/Tabs/AudioTab" name="%MasterVolume"]
+custom_minimum_size = Vector2(0, 30)
+min_value = 0
+max_value = 1
+step = 0.01
+value = 1.0
+
+[node name="MusicVolume" type="HSlider" parent="Settings/Container/Tabs/AudioTab" name="%MusicVolume"]
+custom_minimum_size = Vector2(0, 30)
+min_value = 0
+max_value = 1
+step = 0.01
+value = 0.7
+
+[node name="SFXVolume" type="HSlider" parent="Settings/Container/Tabs/AudioTab" name="%SFXVolume"]
+custom_minimum_size = Vector2(0, 30)
+min_value = 0
+max_value = 1
+step = 0.01
+value = 1.0
+
+[node name="UIVolume" type="HSlider" parent="Settings/Container/Tabs/AudioTab" name="%UIVolume"]
+custom_minimum_size = Vector2(0, 30)
+min_value = 0
+max_value = 1
+step = 0.01
+value = 0.8
+
+[node name="GraphicsTab" type="VBoxContainer" parent="Settings/Container/Tabs"]
+title = "GRAPHICS"
+separation = 15
+
+[node name="Resolution" type="OptionButton" parent="Settings/Container/Tabs/GraphicsTab" name="%Resolution"]
+items = [ "1920x1080", "1600x900", "1366x768", "1280x720" ]
+selected = 0
+
+[node name="Fullscreen" type="CheckBox" parent="Settings/Container/Tabs/GraphicsTab" name="%Fullscreen"]
+text = "Fullscreen"
+pressed = true
+
+[node name="VSync" type="CheckBox" parent="Settings/Container/Tabs/GraphicsTab" name="%VSync"]
+text = "VSync"
+pressed = true
+
+[node name="ShadowQuality" type="OptionButton" parent="Settings/Container/Tabs/GraphicsTab" name="%ShadowQuality"]
+items = [ "Low", "Medium", "High", "Ultra" ]
+selected = 2
+
+[node name="TextureQuality" type="OptionButton" parent="Settings/Container/Tabs/GraphicsTab" name="%TextureQuality"]
+items = [ "Low", "Medium", "High", "Ultra" ]
+selected = 2
+
+[node name="GameplayTab" type="VBoxContainer" parent="Settings/Container/Tabs"]
+title = "GAMEPLAY"
+separation = 15
+
+[node name="MouseSensitivity" type="HSlider" parent="Settings/Container/Tabs/GameplayTab" name="%MouseSensitivity"]
+custom_minimum_size = Vector2(0, 30)
+min_value = 0.1
+max_value = 5.0
+step = 0.05
+value = 1.0
+
+[node name="InvertY" type="CheckBox" parent="Settings/Container/Tabs/GameplayTab" name="%InvertY"]
+text = "Invert Y Axis"
+
+[node name="AutoReload" type="CheckBox" parent="Settings/Container/Tabs/GameplayTab" name="%AutoReload"]
+text = "Auto Reload When Empty"
+
+[node name="ShowDamageNumbers" type="CheckBox" parent="Settings/Container/Tabs/GameplayTab" name="%ShowDamageNumbers"]
+text = "Show Damage Numbers"
+
+[node name="ControlsTab" type="VBoxContainer" parent="Settings/Container/Tabs"]
+title = "CONTROLS"
+separation = 10
+
+[node name="KeybindList" type="ItemList" parent="Settings/Container/Tabs/ControlsTab" name="%KeybindList"]
+size_flags_vertical = 3
+items = [ "Move Forward: W", "Move Backward: S", "Move Left: A", "Move Right: D", "Jump: Space", "Crouch: Ctrl", "Prone: Z", "Sprint: Shift", "Aim: Right Click", "Fire: Left Click", "Reload: R", "Weapon Switch: Scroll", "Interact: F", "Lean Left: Q", "Lean Right: E", "Pause: Escape" ]

@@ -1,0 +1,13 @@
+[gd_resource type="EncounterPreset" load_steps=1 format=3 uid://uid_encounter_tank]
+
+[resource]
+preset_id = "tank_assault"
+display_name = "Armor Assault"
+description = "Enemy armored vehicles supported by infantry. Requires anti-tank weapons."
+spawns = [ EnemySpawn { enemy_id = "vehicle_apc", count = 1, behavior = 0, position = Vector3(0, 0, 50), spawn_delay = 0.0, wave_index = 0 }, EnemySpawn { enemy_id = "grunt_at", count = 4, behavior = 1, position = Vector3(-10, 0, 55), spawn_delay = 0.0, wave_index = 0 }, EnemySpawn { enemy_id = "grunt_at", count = 4, behavior = 1, position = Vector3(10, 0, 55), spawn_delay = 0.0, wave_index = 0 } ]
+waves = [ WaveData { wave_number = 0, spawns = [], delay_before_wave = 0.0, wave_announcement = "ARMOR CONTACT - BRADLEY APC INBOUND", is_boss_wave = false }, WaveData { wave_number = 1, spawns = [ EnemySpawn { enemy_id = "vehicle_tank", count = 1, behavior = 0, position = Vector3(0, 0, 80), spawn_delay = 0.0, wave_index = 1, is_boss = true } ], delay_before_wave = 20.0, wave_announcement = "MAIN BATTLE TANK DEPLOYING - PRIORITY TARGET", is_boss_wave = true } ]
+difficulty_modifiers = { "recruit": { "health": 0.7, "damage": 0.6, "accuracy": 0.5 }, "regular": { "health": 1.0, "damage": 1.0, "accuracy": 0.7 }, "hardened": { "health": 1.3, "damage": 1.2, "accuracy": 0.85 }, "veteran": { "health": 1.6, "damage": 1.5, "accuracy": 0.95 } }
+spawn_points = [ Vector3(-25, 0, 40), Vector3(25, 0, 40), Vector3(-15, 0, 60), Vector3(15, 0, 60) ]
+patrol_points = []
+cover_positions = [ Vector3(-20, 0, 45), Vector3(20, 0, 45), Vector3(-10, 0, 65), Vector3(10, 0, 65) ]
+phase_dialogue = { "sighting": "Dust on the horizon. Engine noise. Tracks. APC rolling up the road with infantry escort.", "alarm": "ARMOR! THEY'VE GOT ARMOR! GET THE AT4s READY!", "combat": "APC's 25mm chain gun is tearing up our cover. Hit it with everything you've got!", "resolved": "APC's burning. Tank's withdrawing. Armor threat neutralized." }

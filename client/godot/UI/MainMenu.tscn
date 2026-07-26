@@ -1,0 +1,269 @@
+[gd_scene load_steps=2 format=3 uid://d4hmvx5cz0z4u]
+
+[ext_resource type="PackedScene" path="res://UI/HUD.tscn" id="1_hud"]
+
+[node name="MainMenu" type="Control" layout_mode=3 anchors_preset=15]
+
+[node name="Background" type="TextureRect" parent="MainMenu" layout_mode=3 anchors_preset=15]
+stretch_mode = 2
+
+[node name="Overlay" type="ColorRect" parent="MainMenu" layout_mode=3 anchors_preset=15]
+color = Color(0, 0, 0, 0.6)
+
+[node name="TitleArea" type="VBoxContainer" parent="MainMenu" layout_mode=3 anchor_left=0.05 anchor_top=0.1 anchor_right=0.45 anchor_bottom=0.45 margin_left=40 margin_top=80 margin_right=-40 margin_bottom=-40]
+theme_override_constants = { "separation": 15 }
+
+[node name="GameTitle" type="Label" parent="MainMenu/TitleArea" name="%GameTitle"]
+text = "FRONTLINE COMMANDO"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 48 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+theme_override_fonts = { "font": SubResource("DynamicFont_title") }
+
+[node name="Subtitle" type="Label" parent="MainMenu/TitleArea" name="%Subtitle"]
+text = "DEATH OR SURVIVAL"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 20 }
+theme_override_colors = { "font_color": Color(0.9, 0.9, 0.95, 1) }
+
+[node name="VersionLabel" type="Label" parent="MainMenu/TitleArea" name="%VersionLabel"]
+text = "PRE-ALPHA v0.1.0"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+
+[node name="MenuButtons" type="VBoxContainer" parent="MainMenu" layout_mode=3 anchor_left=0.05 anchor_top=0.5 anchor_right=0.45 anchor_bottom=0.95 margin_left=40 margin_top=0 margin_right=-40 margin_bottom=-40]
+theme_override_constants = { "separation": 12 }
+
+[node name="CampaignButton" type="Button" parent="MainMenu/MenuButtons" name="%CampaignButton"]
+text = "CAMPAIGN"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn"), "hover": SubResource("StyleBoxFlat_menu_btn_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="MultiplayerButton" type="Button" parent="MainMenu/MenuButtons" name="%MultiplayerButton"]
+text = "MULTIPLAYER"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn"), "hover": SubResource("StyleBoxFlat_menu_btn_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="SurvivalButton" type="Button" parent="MainMenu/MenuButtons" name="%SurvivalButton"]
+text = "SURVIVAL MODE"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn"), "hover": SubResource("StyleBoxFlat_menu_btn_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="GunsmithButton" type="Button" parent="MainMenu/MenuButtons" name="%GunsmithButton"]
+text = "GUNSMITH"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn"), "hover": SubResource("StyleBoxFlat_menu_btn_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="ShopButton" type="Button" parent="MainMenu/MenuButtons" name="%ShopButton"]
+text = "ARMORY"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn"), "hover": SubResource("StyleBoxFlat_menu_btn_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="SettingsButton" type="Button" parent="MainMenu/MenuButtons" name="%SettingsButton"]
+text = "SETTINGS"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn"), "hover": SubResource("StyleBoxFlat_menu_btn_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="QuitButton" type="Button" parent="MainMenu/MenuButtons" name="%QuitButton"]
+text = "QUIT TO DESKTOP"
+custom_minimum_size = Vector2(0, 60)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_styles = { "normal": SubResource("StyleBoxFlat_menu_btn_quit"), "hover": SubResource("StyleBoxFlat_menu_btn_quit_hover"), "pressed": SubResource("StyleBoxFlat_menu_btn_pressed") }
+
+[node name="ProfilePanel" type="PanelContainer" parent="MainMenu" layout_mode=3 anchor_left=0.55 anchor_top=0.1 anchor_right=0.98 anchor_bottom=0.45 margin_left=20 margin_top=80 margin_right=-20 margin_bottom=-20 name="%ProfilePanel"]
+theme_override_styles = { "panel": SubResource("StyleBoxFlat_profile_panel") }
+
+[node name="ProfileContent" type="VBoxContainer" parent="MainMenu/ProfilePanel" layout_mode=3 anchors_preset=15 margin_left=20 margin_top=20 margin_right=-20 margin_bottom=-20]
+theme_override_constants = { "separation": 10 }
+
+[node name="UsernameLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent" name="%UsernameLabel"]
+text = "OPERATOR: GHOST-7"
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="StatsContainer" type="HBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent"]
+theme_override_constants = { "separation": 20 }
+
+[node name="LevelStat" type="VBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent/StatsContainer"]
+theme_override_constants = { "separation": 2 }
+
+[node name="LevelLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/StatsContainer/LevelStat" name="%LevelLabel"]
+text = "LEVEL 1"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 28 }
+theme_override_colors = { "font_color": Color(1, 1, 1, 1) }
+
+[node name="LevelSubLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/StatsContainer/LevelStat"]
+text = "RANK: RECRUIT"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="PrestigeStat" type="VBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent/StatsContainer"]
+theme_override_constants = { "separation": 2 }
+
+[node name="PrestigeLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/StatsContainer/PrestigeStat" name="%PrestigeLabel"]
+text = "PRESTIGE 0"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 28 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="PrestigeSubLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/StatsContainer/PrestigeStat"]
+text = "LEGACY: NONE"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="CurrencyContainer" type="HBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent" layout_mode=3 anchors_preset=10 margin_left=0 margin_top=10 margin_right=0 margin_bottom=0]
+theme_override_constants = { "separation": 30 }
+
+[node name="CoinsStat" type="VBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent/CurrencyContainer"]
+theme_override_constants = { "separation": 2 }
+
+[node name="CoinsLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/CurrencyContainer/CoinsStat" name="%CoinsLabel"]
+text = "0"
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="CoinsSubLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/CurrencyContainer/CoinsStat"]
+text = "COINS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 12 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="DiamondsStat" type="VBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent/CurrencyContainer"]
+theme_override_constants = { "separation": 2 }
+
+[node name="DiamondsLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/CurrencyContainer/DiamondsStat" name="%DiamondsLabel"]
+text = "0"
+theme_override_font_sizes = { "font_size": 24 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 1, 1) }
+
+[node name="DiamondsSubLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/CurrencyContainer/DiamondsStat"]
+text = "DIAMONDS"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 12 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="XPContainer" type="VBoxContainer" parent="MainMenu/ProfilePanel/ProfileContent" layout_mode=3 anchors_preset=10 margin_left=0 margin_top=10 margin_right=0 margin_bottom=0]
+theme_override_constants = { "separation": 5 }
+
+[node name="XPLabel" type="Label" parent="MainMenu/ProfilePanel/ProfileContent/XPContainer" name="%XPLabel"]
+text = "XP TO NEXT LEVEL"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.7, 0.7, 0.8, 1) }
+
+[node name="XPBar" type="ProgressBar" parent="MainMenu/ProfilePanel/ProfileContent/XPContainer" name="%XPBar"]
+min_value = 0
+max_value = 1000
+value = 0
+custom_minimum_size = Vector2(0, 12)
+theme_override_styles = { "progress": SubResource("StyleBoxFlat_xp_fill"), "background": SubResource("StyleBoxFlat_xp_bg") }
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn"]
+bg_color = Color(0.1, 0.1, 0.12, 0.9)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.2, 0.2, 0.25, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 2)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_hover"]
+bg_color = Color(0.15, 0.15, 0.18, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.4, 0.35, 0.1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 2)
+shadow_size = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_pressed"]
+bg_color = Color(0.2, 0.18, 0.12, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.6, 0.5, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_quit"]
+bg_color = Color(0.2, 0.05, 0.05, 0.9)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.4, 0.1, 0.1, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_menu_btn_quit_hover"]
+bg_color = Color(0.3, 0.08, 0.08, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.6, 0.2, 0.2, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_left = 6
+corner_radius_bottom_right = 6
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_profile_panel"]
+bg_color = Color(0.05, 0.05, 0.07, 0.9)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.15, 0.15, 0.2, 1)
+corner_radius_top_left = 8
+corner_radius_top_right = 8
+corner_radius_bottom_left = 8
+corner_radius_bottom_right = 8
+shadow_color = Color(0, 0, 0, 0.5)
+shadow_offset = Vector2(0, 4)
+shadow_size = 8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_bg"]
+bg_color = Color(0.1, 0.1, 0.12, 1)
+border_width_top = 1
+border_width_bottom = 1
+border_width_left = 1
+border_width_right = 1
+border_color = Color(0.2, 0.2, 0.25, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xp_fill"]
+bg_color = Color(0.2, 0.7, 0.2, 1)
+corner_radius_top_left = 4
+corner_radius_top_right = 4
+corner_radius_bottom_left = 4
+corner_radius_bottom_right = 4

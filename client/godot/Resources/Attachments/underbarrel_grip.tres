@@ -1,0 +1,11 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_underbarrel_grip]
+
+[resource]
+attachment_id = "underbarrel_grip"
+display_name = "Vertical Grip"
+attachment_slot = 2
+compatible_categories = [2, 6]
+description = "Improves recoil control. Slower ADS speed."
+recoil_vertical_multiplier = 0.85
+recoil_horizontal_multiplier = 0.9
+ads_speed_multiplier = 1.05

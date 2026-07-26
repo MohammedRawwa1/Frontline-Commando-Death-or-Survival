@@ -153,9 +153,21 @@ export class ApiClient {
     return this.request("GET", "/shop/items");
   }
 
-  async buyItem(itemType, itemId) {
+  async buyItem(shopItemId, currencyType = "war-cn") {
     return this.request("POST", "/shop/buy", {
-      json: { item_type: itemType, item_id: itemId },
+      json: { shop_item_id: shopItemId, currency_type: currencyType },
+    });
+  }
+
+  async claimMission(missionId) {
+    return this.request("POST", "/missions/claim", {
+      json: { mission_id: missionId },
+    });
+  }
+
+  async exchangeCurrency(from, amount) {
+    return this.request("POST", "/economy/exchange", {
+      json: { from, amount },
     });
   }
 

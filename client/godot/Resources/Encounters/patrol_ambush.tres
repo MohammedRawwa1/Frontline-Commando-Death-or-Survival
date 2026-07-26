@@ -1,0 +1,13 @@
+[gd_resource type="EncounterPreset" load_steps=1 format=3 uid://uid_encounter_patrol_ambush]
+
+[resource]
+preset_id = "patrol_ambush"
+display_name = "Patrol Ambush"
+description = "Enemy patrol caught in the open. Quick engagement."
+spawns = [ EnemySpawn { enemy_id = "grunt_scout", count = 3, behavior = 0, position = Vector3(0, 0, 20), spawn_delay = 0.0, wave_index = 0 }, EnemySpawn { enemy_id = "grunt_support", count = 1, behavior = 3, position = Vector3(5, 0, 25), spawn_delay = 0.0, wave_index = 0 } ]
+waves = [ WaveData { wave_number = 0, spawns = [], delay_before_wave = 0.0, wave_announcement = "PATROL SPOTTED - ENGAGE AT WILL", is_boss_wave = false } ]
+difficulty_modifiers = { "recruit": { "health": 0.7, "damage": 0.6, "accuracy": 0.5 }, "regular": { "health": 1.0, "damage": 1.0, "accuracy": 0.7 }, "hardened": { "health": 1.3, "damage": 1.2, "accuracy": 0.85 }, "veteran": { "health": 1.6, "damage": 1.5, "accuracy": 0.95 } }
+spawn_points = [ Vector3(-15, 0, 15), Vector3(15, 0, 15), Vector3(-10, 0, 30), Vector3(10, 0, 30) ]
+patrol_points = [ Vector3(-20, 0, 10), Vector3(0, 0, 20), Vector3(20, 0, 10), Vector3(0, 0, 30) ]
+cover_positions = [ Vector3(-12, 0, 18), Vector3(12, 0, 18), Vector3(-8, 0, 28), Vector3(8, 0, 28) ]
+phase_dialogue = { "sighting": "Dawn patrol moving through the sector. Three grunts, one support gunner. They haven't spotted us yet.", "alarm": "CONTACT! AMBUSH! THEY'RE EVERYWHERE!", "combat": "Keep them pinned! Don't let them call for reinforcements!", "resolved": "Patrol eliminated. No distress call went out. Good." }

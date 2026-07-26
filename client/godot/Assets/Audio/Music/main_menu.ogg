@@ -1,0 +1,12 @@
+[gd_resource type="AudioStreamWAV" load_steps=1 format=3 uid://uid_audio_silence]
+
+[resource]
+format = 1
+loop_mode = 0
+loop_begin = 0
+loop_end = 0
+loop = false
+bpm = 0
+beat_count = 0
+bar_beats = 0
+data = PackedByteArray(82, 73, 70, 70, 36, 0, 0, 0, 87, 65, 86, 69, 102, 109, 116, 32, 16, 0, 0, 0, 1, 0, 1, 0, 128, 62, 0, 0, 0, 125, 0, 0, 0, 2, 0, 16, 0, 100, 97, 116, 97, 0, 0, 0, 0)

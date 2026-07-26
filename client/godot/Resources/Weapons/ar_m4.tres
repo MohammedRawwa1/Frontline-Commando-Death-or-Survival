@@ -1,0 +1,37 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_m4]
+
+[resource]
+weapon_id = "ar_m4"
+display_name = "M4A1"
+category = 2
+description = "Standard issue assault rifle. Reliable, versatile, effective at all ranges."
+damage = 28
+headshot_multiplier = 2.1
+fire_rate = 750.0
+range = 80.0
+magazine_size = 30
+reload_time = 2.2
+reload_time_empty = 2.8
+ammo_type = 2
+max_reserve_ammo = 120
+fire_mode = 1
+burst_count = 3
+burst_delay = 0.065
+recoil_vertical = 0.45
+recoil_horizontal = 0.18
+recoil_recovery = 9.0
+recoil_kick = 0.25
+hip_spread = 2.2
+ads_spread = 0.15
+spread_increase = 0.45
+spread_decrease = 4.5
+max_spread = 8.0
+ads_speed_multiplier = 0.35
+sprint_to_fire_time = 0.18
+equip_time = 0.45
+compatible_optics = ["optic_reddot", "optic_holo", "optic_acog", "optic_magnifier"]
+compatible_barrels = ["barrel_suppressor", "barrel_compensator", "barrel_long", "barrel_heavy"]
+compatible_underbarrels = ["underbarrel_grip", "underbarrel_angled", "underbarrel_bipod", "underbarrel_laser"]
+compatible_magazines = ["mag_extended", "mag_fast", "mag_drum"]
+compatible_perks = ["perk_quickdraw", "perk_stock", "perk_steady"]
+compatible_ammunition = ["ammo_hollow", "ammo_ap", "ammo_subsonic", "ammo_tracer"]

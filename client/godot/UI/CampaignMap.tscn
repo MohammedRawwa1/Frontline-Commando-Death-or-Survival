@@ -1,0 +1,112 @@
+[gd_scene load_steps=2 format=3 uid://d4j5k6l7m8n9q]
+
+[ext_resource type="Script" path="res://Scripts/UI/CampaignMap.cs" id="1_0"]
+
+[node name="CampaignMap" type="Control" parent="."]
+script = ExtResource("1_0")
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="."]
+anchors_preset = 15
+color = Color(0.03, 0.03, 0.05, 1)
+
+[node name="MainContainer" type="HBoxContainer" parent="."]
+anchors_preset = 15
+offset_left = 20
+offset_top = 80
+offset_right = -20
+offset_bottom = -80
+separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="MainContainer"]
+custom_minimum_size = Vector2(350, 0)
+size_flags_horizontal = 3
+
+[node name="ActsLabel" type="Label" parent="LeftPanel"]
+text = "CAMPAIGN MISSIONS"
+theme_override_font_size = 22
+theme_override_font_color = Color(1, 0.85, 0.2, 1)
+
+[node name="ActList" type="VBoxContainer" parent="LeftPanel"]
+name = "%ActList"
+size_flags_vertical = 3
+separation = 5
+
+[node name="RightPanel" type="VBoxContainer" parent="MainContainer"]
+custom_minimum_size = Vector2(500, 0)
+size_flags_horizontal = 3
+
+[node name="MissionDetails" type="PanelContainer" parent="RightPanel"]
+name = "%MissionDetails"
+visible = false
+size_flags_vertical = 3
+
+[node name="DetailsContainer" type="VBoxContainer" parent="MissionDetails"]
+offset_left = 20
+offset_top = 20
+offset_right = -20
+offset_bottom = -20
+
+[node name="MissionTitle" type="Label" parent="DetailsContainer"]
+name = "%MissionTitle"
+text = "MISSION TITLE"
+theme_override_font_size = 24
+theme_override_font_color = Color(1, 0.85, 0.2, 1)
+
+[node name="MissionDescription" type="RichTextLabel" parent="DetailsContainer"]
+name = "%MissionDescription"
+text = "Mission briefing text goes here..."
+custom_minimum_size = Vector2(0, 200)
+size_flags_vertical = 3
+theme_override_font_size = 16
+theme_override_font_color = Color(1, 1, 1, 0.9)
+
+[node name="InfoContainer" type="HBoxContainer" parent="DetailsContainer"]
+separation = 20
+
+[node name="MissionDifficulty" type="Label" parent="InfoContainer"]
+name = "%MissionDifficulty"
+text = "Difficulty: REGULAR"
+theme_override_font_size = 16
+theme_override_font_color = Color(1, 0.6, 0.2, 1)
+
+[node name="MissionTimer" type="ProgressBar" parent="InfoContainer"]
+name = "%MissionTimer"
+custom_minimum_size = Vector2(200, 20)
+visible = false
+
+[node name="Spacer1" type="Control" parent="DetailsContainer"]
+custom_minimum_size = Vector2(0, 20)
+
+[node name="IntelLabel" type="Label" parent="DetailsContainer"]
+text = "INTEL PROGRESS"
+theme_override_font_size = 18
+theme_override_font_color = Color(1, 0.85, 0.2, 1)
+
+[node name="IntelProgress" type="HBoxContainer" parent="DetailsContainer"]
+name = "%IntelProgress"
+separation = 5
+
+[node name="Spacer2" type="Control" parent="DetailsContainer"]
+custom_minimum_size = Vector2(0, 20)
+
+[node name="ButtonContainer" type="HBoxContainer" parent="DetailsContainer"]
+separation = 15
+
+[node name="StartMissionButton" type="Button" parent="ButtonContainer"]
+name = "%StartMissionButton"
+text = "START MISSION"
+custom_minimum_size = Vector2(180, 50)
+theme_override_font_size = 20
+
+[node name="LoadoutButton" type="Button" parent="ButtonContainer"]
+name = "%LoadoutButton"
+text = "LOADOUT"
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_size = 18
+
+[node name="IntelButton" type="Button" parent="ButtonContainer"]
+name = "%IntelButton"
+text = "INTEL"
+custom_minimum_size = Vector2(120, 50)
+theme_override_font_size = 18

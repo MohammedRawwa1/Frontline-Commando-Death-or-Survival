@@ -1,0 +1,49 @@
+[gd_scene load_steps=3 format=3 uid://uid_pause_menu]
+
+[node name="PauseMenu" type="PanelContainer" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="ColorRect" parent="PauseMenu"]
+anchors_preset = 15
+color = Color(0, 0, 0, 0.8)
+
+[node name="Container" type="VBoxContainer" parent="PauseMenu"]
+anchors_preset = 13
+anchor_left = 0.4
+anchor_top = 0.3
+anchor_right = 0.6
+anchor_bottom = 0.7
+separation = 15
+
+[node name="Title" type="Label" parent="PauseMenu/Container"]
+text = "PAUSED"
+horizontal_alignment = 2
+theme_override_font_sizes = { "font_size": 36 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="ResumeButton" type="Button" parent="PauseMenu/Container" name="%ResumeButton"]
+text = "RESUME"
+custom_minimum_size = Vector2(0, 55)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="LoadoutButton" type="Button" parent="PauseMenu/Container" name="%LoadoutButton"]
+text = "LOADOUT"
+custom_minimum_size = Vector2(0, 55)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="SettingsButton" type="Button" parent="PauseMenu/Container" name="%SettingsButton"]
+text = "SETTINGS"
+custom_minimum_size = Vector2(0, 55)
+theme_override_font_sizes = { "font_size": 22 }
+
+[node name="RestartButton" type="Button" parent="PauseMenu/Container" name="%RestartButton"]
+text = "RESTART MISSION"
+custom_minimum_size = Vector2(0, 55)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(1, 0.6, 0.2, 1) }
+
+[node name="QuitButton" type="Button" parent="PauseMenu/Container" name="%QuitButton"]
+text = "QUIT TO MENU"
+custom_minimum_size = Vector2(0, 55)
+theme_override_font_sizes = { "font_size": 22 }
+theme_override_colors = { "font_color": Color(1, 0.3, 0.3, 1) }

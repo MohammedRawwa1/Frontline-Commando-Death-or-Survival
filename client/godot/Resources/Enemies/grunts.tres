@@ -1,0 +1,59 @@
+[gd_resource type="EnemyData" load_steps=1 format=3 uid://uid_enemy_grunt]
+
+[resource]
+enemy_id = "grunt_assault"
+display_name = "Dawn Grunt"
+type = 0
+health = 100
+armor = 0
+move_speed = 3.0
+run_speed = 6.0
+turn_speed = 5.0
+weapon_id = "ar_m4"
+accuracy = 0.65
+reaction_time = 0.6
+engagement_range = 40.0
+preferred_range = 15.0
+burst_duration = 1.5
+burst_cooldown = 2.5
+default_behavior = 0
+detection_range = 30.0
+hearing_range = 18.0
+fov = 110.0
+can_flank = true
+can_suppress = true
+can_use_cover = true
+grenade_chance = 0.08
+grenade_cooldown = 15.0
+xp_reward = 50
+coin_reward = 10
+loot_table = ["ammo_556", "coin_small"]
+
+[resource]
+enemy_id = "grunt_support"
+display_name = "Dawn Support Gunner"
+type = 0
+health = 100
+armor = 0
+move_speed = 2.5
+run_speed = 5.0
+turn_speed = 4.0
+weapon_id = "lmg_m249"
+accuracy = 0.55
+reaction_time = 0.7
+engagement_range = 60.0
+preferred_range = 25.0
+burst_duration = 3.0
+burst_cooldown = 4.0
+default_behavior = 3
+detection_range = 35.0
+hearing_range = 20.0
+fov = 100.0
+can_flank = false
+can_suppress = true
+can_use_cover = true
+grenade_chance = 0.05
+grenade_cooldown = 20.0
+xp_reward = 75
+coin_reward = 15
+loot_table = ["ammo_556", "coin_small"]

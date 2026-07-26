@@ -1,0 +1,14 @@
+[gd_resource type="AttachmentData" load_steps=1 format=3 uid://uid_att_barrel_suppressor]
+
+[resource]
+attachment_id = "barrel_suppressor"
+display_name = "Suppressor"
+attachment_slot = 1
+compatible_categories = [0, 1, 2, 4, 5]
+description = "Reduces muzzle flash and sound signature. Slight velocity loss."
+damage_multiplier = 0.9
+range_multiplier = 0.9
+recoil_vertical_multiplier = 0.9
+ads_speed_multiplier = 1.1
+suppressor = true
+no_muzzle_flash = true

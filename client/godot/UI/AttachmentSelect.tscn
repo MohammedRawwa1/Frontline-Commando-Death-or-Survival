@@ -1,0 +1,137 @@
+[gd_scene load_steps=4 format=3 uid://uid_attachment_select]
+
+[node name="AttachmentSelect" type="PanelContainer" parent="."]
+anchors_preset = 15
+
+[node name="Background" type="TextureRect" parent="AttachmentSelect"]
+anchors_preset = 15
+texture = ExtResource("ui_attachment_bg")
+modulate = Color(0.05, 0.05, 0.07, 0.95)
+
+[node name="MainContainer" type="HBoxContainer" parent="AttachmentSelect"]
+anchors_preset = 15
+offset_left = 40
+offset_top = 80
+offset_right = -40
+offset_bottom = -80
+separation = 20
+
+[node name="LeftPanel" type="VBoxContainer" parent="AttachmentSelect/MainContainer"]
+custom_minimum_size = Vector2(350, 0)
+size_flags_horizontal = 3
+
+[node name="CurrentWeapon" type="PanelContainer" parent="AttachmentSelect/MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 100)
+
+[node name="WeaponNameLabel" type="Label" parent="AttachmentSelect/MainContainer/LeftPanel/CurrentWeapon" name="%WeaponNameLabel"]
+text = "SELECTING FOR: M4A1"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="SlotTabs" type="TabContainer" parent="AttachmentSelect/MainContainer/LeftPanel"]
+custom_minimum_size = Vector2(0, 40)
+tab_count = 6
+
+[node name="AttachmentsList" type="ItemList" parent="AttachmentSelect/MainContainer/LeftPanel" name="%AttachmentsList"]
+custom_minimum_size = Vector2(0, 400)
+size_flags_vertical = 3
+select_mode = 1
+allow_rmb_select = true
+
+[node name="CenterPanel" type="VBoxContainer" parent="AttachmentSelect/MainContainer"]
+custom_minimum_size = Vector2(450, 0)
+size_flags_horizontal = 3
+
+[node name="AttachmentPreview" type="PanelContainer" parent="AttachmentSelect/MainContainer/CenterPanel"]
+custom_minimum_size = Vector2(0, 350)
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="PreviewViewport" type="ViewportContainer" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentPreview" name="%PreviewViewport"]
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="Viewport" type="Viewport" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentPreview/PreviewViewport"]
+disable_3d = false
+disable_input = true
+canvas_cull_mask = 1
+usage = 2
+render_target_update_mode = 2
+render_target_v_flip = true
+render_target_clear_mode = 1
+
+[node name="World3D" type="World3D" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentPreview/PreviewViewport/Viewport"]
+
+[node name="Camera3D" type="Camera3D" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentPreview/PreviewViewport/Viewport/World3D"]
+fov = 40.0
+near = 0.1
+far = 100.0
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 1.0)
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentPreview/PreviewViewport/Viewport/World3D"]
+light_energy = 3.0
+light_shadow_enabled = true
+transform = Transform3D(0.707, 0, -0.707, 0, 1, 0, 0.707, 0, 0.707, 0, 2, 0)
+
+[node name="AttachmentModelRoot" type="Node3D" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentPreview/PreviewViewport/Viewport/World3D" name="%AttachmentModelRoot"]
+
+[node name="AttachmentDetails" type="PanelContainer" parent="AttachmentSelect/MainContainer/CenterPanel"]
+custom_minimum_size = Vector2(0, 200)
+
+[node name="AttachName" type="Label" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentDetails" name="%AttachName"]
+text = "SELECT AN ATTACHMENT"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 20 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="AttachDesc" type="Label" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentDetails" name="%AttachDesc"]
+text = ""
+custom_minimum_size = Vector2(0, 80)
+size_flags_vertical = 3
+theme_override_font_sizes = { "font_size": 14 }
+theme_override_colors = { "font_color": Color(0.8, 0.8, 0.85, 1) }
+autowrap_mode = 2
+
+[node name="AttachStats" type="Label" parent="AttachmentSelect/MainContainer/CenterPanel/AttachmentDetails" name="%AttachStats"]
+text = ""
+theme_override_font_sizes = { "font_size": 13 }
+theme_override_colors = { "font_color": Color(0.6, 0.6, 0.7, 1) }
+autowrap_mode = 2
+
+[node name="RightPanel" type="VBoxContainer" parent="AttachmentSelect/MainContainer"]
+custom_minimum_size = Vector2(300, 0)
+size_flags_horizontal = 3
+
+[node name="CurrentLoadout" type="PanelContainer" parent="AttachmentSelect/MainContainer/RightPanel"]
+custom_minimum_size = Vector2(0, 250)
+
+[node name="LoadoutTitle" type="Label" parent="AttachmentSelect/MainContainer/RightPanel/CurrentLoadout"]
+text = "CURRENT LOADOUT"
+horizontal_alignment = 0
+theme_override_font_sizes = { "font_size": 16 }
+theme_override_colors = { "font_color": Color(1, 0.85, 0.1, 1) }
+
+[node name="LoadoutSlots" type="VBoxContainer" parent="AttachmentSelect/MainContainer/RightPanel/CurrentLoadout" name="%LoadoutSlots"]
+separation = 8
+
+[node name="ActionButtons" type="HBoxContainer" parent="AttachmentSelect/MainContainer/RightPanel"]
+separation = 15
+alignment = 2
+
+[node name="EquipButton" type="Button" parent="AttachmentSelect/MainContainer/RightPanel/ActionButtons" name="%EquipButton"]
+text = "EQUIP ATTACHMENT"
+custom_minimum_size = Vector2(200, 50)
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(0.2, 0.8, 0.2, 1) }
+
+[node name="UnequipButton" type="Button" parent="AttachmentSelect/MainContainer/RightPanel/ActionButtons" name="%UnequipButton"]
+text = "UNEQUIP"
+custom_minimum_size = Vector2(150, 50)
+theme_override_font_sizes = { "font_size": 18 }
+theme_override_colors = { "font_color": Color(1, 0.6, 0.2, 1) }
+
+[node name="BackButton" type="Button" parent="AttachmentSelect/MainContainer/RightPanel/ActionButtons" name="%BackButton"]
+text = "BACK"
+custom_minimum_size = Vector2(120, 50)
+theme_override_font_sizes = { "font_size": 18 }

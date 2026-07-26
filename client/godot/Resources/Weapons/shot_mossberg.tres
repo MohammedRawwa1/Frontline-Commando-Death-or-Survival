@@ -1,0 +1,35 @@
+[gd_resource type="WeaponData" load_steps=1 format=3 uid://uid_weapon_mossberg]
+
+[resource]
+weapon_id = "shot_mossberg"
+display_name = "Mossberg 590"
+category = 3
+description = "Pump-action 12 gauge. Devastating at close range. One-shot potential."
+damage = 18
+headshot_multiplier = 1.8
+fire_rate = 80.0
+range = 25.0
+magazine_size = 7
+reload_time = 0.5
+reload_time_empty = 0.5
+ammo_type = 6
+max_reserve_ammo = 32
+fire_mode = 3
+recoil_vertical = 1.5
+recoil_horizontal = 0.5
+recoil_recovery = 5.0
+recoil_kick = 0.8
+hip_spread = 5.0
+ads_spread = 2.5
+spread_increase = 0.0
+spread_decrease = 10.0
+max_spread = 8.0
+ads_speed_multiplier = 0.45
+sprint_to_fire_time = 0.25
+equip_time = 0.5
+compatible_optics = ["optic_reddot"]
+compatible_barrels = ["barrel_choke", "barrel_long"]
+compatible_underbarrels = ["underbarrel_laser"]
+compatible_magazines = []
+compatible_perks = ["perk_quickdraw", "perk_stock"]
+compatible_ammunition = ["ammo_slug", "ammo_dragon", "ammo_flechette"]
